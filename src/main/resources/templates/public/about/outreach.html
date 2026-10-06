@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      lang="en"
+      layout:decorate="~{layout/base-layout}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+          content="Outreach and engagement portfolio — international residencies, national school mentorship, university facilitation, and pastoral ministry.">
+    <title>Outreach Gallery</title>
+</head>
+
+<body>
+
+<div layout:fragment="content">
+
+    <!-- ============================================================
+         GLOBAL HEADER
+         ============================================================ -->
+    <section class="w-full bg-gradient-to-r from-royal-950 via-royal-900 to-royal-950
+                    text-white py-14 px-6 md:px-12 text-center
+                    border-b border-gold-500/20">
+
+        <span class="text-xs font-semibold tracking-[0.2em] uppercase text-gold-400">
+            Visual Archive
+        </span>
+
+        <h1 class="mt-4 text-3xl sm:text-4xl md:text-5xl font-extrabold
+                   tracking-tight leading-tight">
+            Outreach &amp; Engagement Portfolio
+        </h1>
+
+        <div class="w-16 h-0.5 bg-gold-500 mx-auto mt-6"></div>
+
+        <p class="mt-6 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed text-white/70">
+            A curated record of Dr. Wafula's international residencies, national school
+            mentorship tours, university leadership, and pastoral ministry.
+        </p>
+    </section>
+
+
+    <!-- ============================================================
+         SECTION 1 — INTERNATIONAL EVENTS
+         ============================================================ -->
+    <section class="py-16">
+
+        <h2 class="text-2xl font-bold text-royal-950 border-b border-slate-200 pb-2 mb-6
+                   max-w-7xl mx-auto px-4">
+            International Events
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6
+                    max-w-7xl mx-auto px-4">
+
+            <!-- Card 1.1 — Haggai Gala -->
+            <article class="carousel-card group relative
+                            bg-white border border-slate-200 rounded-2xl overflow-hidden
+                            shadow-sm flex flex-col justify-between"
+                     data-images='[
+                        "/images/gallery/Haggai.jpg",
+                        "/images/gallery/Haggai1.jpg",
+                        "/images/gallery/Haggai2.jpg",
+                        "/images/gallery/Haggai4.jpg",
+                        "/images/gallery/Haggai5.jpg"
+                     ]'>
+
+                <div class="relative w-full aspect-[4/3] overflow-hidden bg-slate-100">
+                    <img src="/images/gallery/Haggai.jpg"
+                         alt="Haggai Gala, Atlanta, Georgia, USA"
+                         class="carousel-image w-full h-full object-cover
+                                transition-transform duration-500">
+
+                    <button type="button"
+                            class="carousel-prev absolute inset-y-0 left-0 flex items-center
+                                   bg-black/20 text-white px-2.5
+                                   opacity-0 group-hover:opacity-100
+                                   transition duration-200 cursor-pointer
+                                   text-xl font-black"
+                            aria-label="Previous image">
+                        &#10094;
+                    </button>
+
+                    <button type="button"
+                            class="carousel-next absolute inset-y-0 right-0 flex items-center
+                                   bg-black/20 text-white px-2.5
+                                   opacity-0 group-hover:opacity-100
+                                   transition duration-200 cursor-pointer
+                                   text-xl font-black"
+                            aria-label="Next image">
+                        &#10095;
+                    </button>
+
+                    <span class="carousel-counter absolute bottom-2 right-2
+                                 bg-black/60 text-white text-xs font-semibold
+                                 px-2 py-0.5 rounded">
+                        1 / 5
+                    </span>
+                </div>
+
+                <div class="p-5 flex-1 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-semibold tracking-[0.15em] uppercase text-gold-600">
+                            Atlanta, Georgia · 2023
+                        </span>
+                        <h3 class="mt-2 text-base font-bold text-royal-950">
+                            Haggai Gala
+                        </h3>
+                        <p class="mt-2 text-sm text-slate-500 leading-relaxed">
+                            International leadership convening and partnership engagement
+                            in the United States.
+                        </p>
+                    </div>
+                    <a href="https://www.facebook.com/"
+                       target="_blank" rel="noopener noreferrer"
+                       class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold
+                              text-royal-700 hover:text-gold-600 transition-colors duration-300">
+                        View Original Post <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
+            </article>
+
+            <!-- Card 1.2 — MASHAV Jerusalem -->
+            <article class="carousel-card group relative
+                            bg-white border border-slate-200 rounded-2xl overflow-hidden
+                            shadow-sm flex flex-col justify-between"
+                     data-images='[
+                        "/images/gallery/Mashav5.jpg",
+                        "/images/gallery/Mashav2.jpg",
+                        "/images/gallery/Mashav11.jpg",
+                        "/images/gallery/Mashav3.jpg",
+                        "/images/gallery/Mashav8.jpg"
+                     ]'>
+
+                <div class="relative w-full aspect-[4/3] overflow-hidden bg-slate-100">
+                    <img src="/images/gallery/Mashav5.jpg"
+                         alt="MASHAV pedagogy training, Jerusalem, Israel"
+                         class="carousel-image w-full h-full object-cover
+                                transition-transform duration-500">
+
+                    <button type="button"
+                            class="carousel-prev absolute inset-y-0 left-0 flex items-center
+                                   bg-black/20 text-white px-2.5
+                                   opacity-0 group-hover:opacity-100
+                                   transition duration-200 cursor-pointer
+                                   text-xl font-black"
+                            aria-label="Previous image">
+                        &#10094;
+                    </button>
+                    <button type="button"
+                            class="carousel-next absolute inset-y-0 right-0 flex items-center
+                                   bg-black/20 text-white px-2.5
+                                   opacity-0 group-hover:opacity-100
+                                   transition duration-200 cursor-pointer
+                                   text-xl font-black"
+                            aria-label="Next image">
+                        &#10095;
+                    </button>
+                    <span class="carousel-counter absolute bottom-2 right-2
+                                 bg-black/60 text-white text-xs font-semibold
+                                 px-2 py-0.5 rounded">
+                        1 / 5
+                    </span>
+                </div>
+
+                <div class="p-5 flex-1 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-semibold tracking-[0.15em] uppercase text-gold-600">
+                            Jerusalem · 2017
+                        </span>
+                        <h3 class="mt-2 text-base font-bold text-royal-950">
+                            MASHAV Advanced Pedagogy
+                        </h3>
+                        <p class="mt-2 text-sm text-slate-500 leading-relaxed">
+                            Training under MASHAV at Ramat Rachel on 21st-century
+                            pedagogical skills and student resilience.
+                        </p>
+                    </div>
+                    <a href="https://www.facebook.com/"
+                       target="_blank" rel="noopener noreferrer"
+                       class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold
+                              text-royal-700 hover:text-gold-600 transition-colors duration-300">
+                        View Original Post <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
+            </article>
+
+            <!-- Card 1.3 — Lahore Residency -->
+            <article class="carousel-card group relative
+                            bg-white border border-slate-200 rounded-2xl overflow-hidden
+                            shadow-sm flex flex-col justify-between"
+                     data-images='[
+                        "/images/gallery/Lahore.jpg",
+                        "/images/gallery/Lahore1.jpg",
+                        "/images/gallery/Lahore6.jpg",
+                        "/images/gallery/Lahore5.jpg",
+                        "/images/gallery/Lahore3.jpg"
+                     ]'>
+
+                <div class="relative w-full aspect-[4/3] overflow-hidden bg-slate-100">
+                    <img src="/images/gallery/Lahore.jpg"
+                         alt="Academic residency and mentorship, Lahore, Pakistan"
+                         class="carousel-image w-full h-full object-cover
+                                transition-transform duration-500">
+
+                    <button type="button"
+                            class="carousel-prev absolute inset-y-0 left-0 flex items-center
+                                   bg-black/20 text-white px-2.5
+                                   opacity-0 group-hover:opacity-100
+                                   transition duration-200 cursor-pointer
+                                   text-xl font-black"
+                            aria-label="Previous image">
+                        &#10094;
+                    </button>
+                    <button type="button"
+                            class="carousel-next absolute inset-y-0 right-0 flex items-center
+                                   bg-black/20 text-white px-2.5
+                                   opacity-0 group-hover:opacity-100
+                                   transition duration-200 cursor-pointer
+                                   text-xl font-black"
+                            aria-label="Next image">
+                        &#10095;
+                    </button>
+                    <span class="carousel-counter absolute bottom-2 right-2
+                                 bg-black/60 text-white text-xs font-semibold
+                                 px-2 py-0.5 rounded">
+                        1 / 5
+                    </span>
+                </div>
+
+                <div class="p-5 flex-1 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-semibold tracking-[0.15em] uppercase text-gold-600">
+                            Lahore · 2024
+                        </span>
+                        <h3 class="mt-2 text-base font-bold text-royal-950">
+                            Academic Residency &amp; Mentorship
+                        </h3>
+                        <p class="mt-2 text-sm text-slate-500 leading-relaxed">
+                            Cross-institutional mentorship residency supporting
+                            academic development in Pakistan.
+                        </p>
+                    </div>
+                    <a href="https://www.facebook.com/"
+                       target="_blank" rel="noopener noreferrer"
+                       class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold
+                              text-royal-700 hover:text-gold-600 transition-colors duration-300">
+                        View Original Post <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+
+    <!-- ============================================================
+         SECTION 2 — LOCAL OUTREACH
+         ============================================================ -->
+    <section class="py-16 bg-slate-50/60 border-t border-slate-200">
+
+        <h2 class="text-2xl font-bold text-royal-950 border-b border-slate-200 pb-2 mb-6
+                   max-w-7xl mx-auto px-4">
+            Local Outreach
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-7xl mx-auto px-4">
+
+            <!-- Card 2.1 — Emusire -->
+            <article class="carousel-card group relative
+                            bg-white border border-slate-200 rounded-2xl overflow-hidden
+                            shadow-sm flex flex-col justify-between"
+                     data-images='[
+                        "/images/gallery/Emusire1.jpg",
+                        "/images/gallery/Emusire2.jpg",
+                        "/images/gallery/Emusire3.jpg",
+                        "/images/gallery/Emusire4.jpg",
+                        "/images/gallery/Emusire5.jpg"
+                     ]'>
+
+                <div class="relative w-full aspect-[4/3] overflow-hidden bg-slate-100">
+                    <img src="/images/gallery/Emusire1.jpg"
+                         alt="Mentorship session at Emusire High School, Vihiga"
+                         class="carousel-image w-full h-full object-cover
+                                transition-transform duration-500">
+
+                    <button type="button"
+                            class="carousel-prev absolute inset-y-0 left-0 flex items-center
+                                   bg-black/20 text-white px-2.5
+                                   opacity-0 group-hover:opacity-100
+                                   transition duration-200 cursor-pointer
+                                   text-xl font-black"
+                            aria-label="Previous image">
+                        &#10094;
+                    </button>
+                    <button type="button"
+                            class="carousel-next absolute inset-y-0 right-0 flex items-center
+                                   bg-black/20 text-white px-2.5
+                                   opacity-0 group-hover:opacity-100
+                                   transition duration-200 cursor-pointer
+                                   text-xl font-black"
+                            aria-label="Next image">
+                        &#10095;
+                    </button>
+                    <span class="carousel-counter absolute bottom-2 right-2
+                                 bg-black/60 text-white text-xs font-semibold
+                                 px-2 py-0.5 rounded">
+                        1 / 5
+                    </span>
+                </div>
+
+                <div class="p-5 flex-1 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-semibold tracking-[0.15em] uppercase text-gold-600">
+                            Vihiga County
+                        </span>
+                        <h3 class="mt-2 text-base font-bold text-royal-950">
+                            Emusire High School
+                        </h3>
+                        <p class="mt-2 text-sm text-slate-500 leading-relaxed">
+                            The Power of a Vision — guiding students to unlock hidden
+                            potentials and construct the mindset of giants.
+                        </p>
+                    </div>
+                    <a href="https://www.facebook.com/"
+                       target="_blank" rel="noopener noreferrer"
+                       class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold
+                              text-royal-700 hover:text-gold-600 transition-colors duration-300">
+                        View Original Post <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
+            </article>
+
+            <!-- Card 2.2 — Kolanya -->
+            <article class="carousel-card group relative
+                            bg-white border border-slate-200 rounded-2xl overflow-hidden
+                            shadow-sm flex flex-col justify-between"
+                     data-images='[
+                        "/images/gallery/Kolanya1.jpg",
+                        "/images/gallery/Kolanya2.jpg",
+                        "/images/gallery/Kolanya3.jpg",
+                        "/images/gallery/Kolanya4.jpg",
+                        "/images/gallery/Kolanya5.jpg"
+                     ]'>
+
+                <div class="relative w-full aspect-[4/3] overflow-hidden bg-slate-100">
+                    <img src="/images/gallery/Kolanya1.jpg"
+                         alt="Mentorship session at Kolanya Girls National School"
+                         class="carousel-image w-full h-full object-cover
+                                transition-transform duration-500">
+
+                    <button type="button"
+                            class="carousel-prev absolute inset-y-0 left-0 flex items-center
+                                   bg-black/20 text-white px-2.5
+                                   opacity-0 group-hover:opacity-100
+                                   transition duration-200 cursor-pointer
+                                   text-xl font-black"
+                            aria-label="Previous image">
+                        &#10094;
+                    </button>
+                    <button type="button"
+                            class="carousel-next absolute inset-y-0 right-0 flex items-center
+                                   bg-black/20 text-white px-2.5
+                                   opacity-0 group-hover:opacity-100
+                                   transition duration-200 cursor-pointer
+                                   text-xl font-black"
+                            aria-label="Next image">
+                        &#10095;
+                    </button>
+                    <span class="carousel-counter absolute bottom-2 right-2
+                                 bg-black/60 text-white text-xs font-semibold
+                                 px-2 py-0.5 rounded">
+                        1 / 5
+                    </span>
+                </div>
+
+                <div class="p-5 flex-1 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-semibold tracking-[0.15em] uppercase text-gold-600">
+                            National School
+                        </span>
+                        <h3 class="mt-2 text-base font-bold text-royal-950">
+                            Kolanya Girls National School
+                        </h3>
+                        <p class="mt-2 text-sm text-slate-500 leading-relaxed">
+                            Wholesome mentorship — instilling academic excellence and
+                            mental resilience in young ladies.
+                        </p>
+                    </div>
+                    <a href="https://www.facebook.com/"
+                       target="_blank" rel="noopener noreferrer"
+                       class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold
+                              text-royal-700 hover:text-gold-600 transition-colors duration-300">
+                        View Original Post <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
+            </article>
+
+            <!-- Card 2.3 — Matili -->
+            <article class="carousel-card group relative
+                            bg-white border border-slate-200 rounded-2xl overflow-hidden
+                            shadow-sm flex flex-col justify-between"
+                     data-index="0"
+                     data-images='[
+                        "/images/gallery/matili1.jpg",
+                        "/images/gallery/matili2.jpg",
+                        "/images/gallery/matili3.jpg",
+                        "/images/gallery/matili4.jpg",
+                        "/images/gallery/matili5.jpg"
+                     ]'>
+
+                <div class="relative w-full aspect-[4/3] overflow-hidden bg-slate-100">
+                    <img src="/images/gallery/matili1.jpg"
+                         alt="Matili Technical and Vocational Circuit visit"
+                         class="carousel-image w-full h-full object-cover
+                                transition-transform duration-500">
+
+                    <button type="button"
+                            class="carousel-prev absolute inset-y-0 left-0 flex items-center
+                                   bg-black/20 text-white px-2.5
+                                   opacity-0 group-hover:opacity-100
+                                   transition duration-200 cursor-pointer
+                                   text-xl font-black"
+                            aria-label="Previous image">
+                        &#10094;
+                    </button>
+                    <button type="button"
+                            class="carousel-next absolute inset-y-0 right-0 flex items-center
+                                   bg-black/20 text-white px-2.5
+                                   opacity-0 group-hover:opacity-100
+                                   transition duration-200 cursor-pointer
+                                   text-xl font-black"
+                            aria-label="Next image">
+                        &#10095;
+                    </button>
+                    <span class="carousel-counter absolute bottom-2 right-2
+                                 bg-black/60 text-white text-xs font-semibold
+                                 px-2 py-0.5 rounded">
+                        1 / 5
+                    </span>
+                </div>
+
+                <div class="p-5 flex-1 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-semibold tracking-[0.15em] uppercase text-gold-600">
+                            High School
+                        </span>
+                        <h3 class="mt-2 text-base font-bold text-royal-950">
+                            Matili Friends Secondary School
+                        </h3>
+                        <p class="mt-2 text-sm text-slate-500 leading-relaxed">
+                            Christian Union Mentorship on The Theme, Is There Hope For a Dead Dog Like Me?
+                        </p>
+                    </div>
+                    <a href="https://www.facebook.com/"
+                       target="_blank" rel="noopener noreferrer"
+                       class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold
+                              text-royal-700 hover:text-gold-600 transition-colors duration-300">
+                        View Original Post <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
+            </article>
+
+            <!-- Card 2.4 — St. Mathias -->
+            <article class="carousel-card group relative
+                            bg-white border border-slate-200 rounded-2xl overflow-hidden
+                            shadow-sm flex flex-col justify-between"
+                     data-index="0"
+                     data-images='[
+                        "/images/gallery/Mathais1.jpg",
+                        "/images/gallery/mathais2.jpg",
+                        "/images/gallery/mathais3.jpg"
+                        ]'>
+
+                <div class="relative w-full aspect-[4/3] overflow-hidden bg-slate-100">
+                    <img src="/images/gallery/Mathais1.jpg"
+                         alt="Mentorship session at St. Mathias Secondary School, Busia"
+                         class="carousel-image w-full h-full object-cover
+                                transition-transform duration-500">
+
+                    <button type="button"
+                            class="carousel-prev absolute inset-y-0 left-0 flex items-center
+                                   bg-black/20 text-white px-2.5
+                                   opacity-0 group-hover:opacity-100
+                                   transition duration-200 cursor-pointer
+                                   text-xl font-black"
+                            aria-label="Previous image">
+                        &#10094;
+                    </button>
+                    <button type="button"
+                            class="carousel-next absolute inset-y-0 right-0 flex items-center
+                                   bg-black/20 text-white px-2.5
+                                   opacity-0 group-hover:opacity-100
+                                   transition duration-200 cursor-pointer
+                                   text-xl font-black"
+                            aria-label="Next image">
+                        &#10095;
+                    </button>
+                    <span class="carousel-counter absolute bottom-2 right-2
+                                 bg-black/60 text-white text-xs font-semibold
+                                 px-2 py-0.5 rounded">
+                        1 / 3
+                    </span>
+                </div>
+
+                <div class="p-5 flex-1 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-semibold tracking-[0.15em] uppercase text-gold-600">
+                            Busia County
+                        </span>
+                        <h3 class="mt-2 text-base font-bold text-royal-950">
+                            St. Mathias Secondary School
+                        </h3>
+                        <p class="mt-2 text-sm text-slate-500 leading-relaxed">
+                            School mentorship session focused on having a vision
+                            -the intrinsic ability that powers one to become their inner conceived version.
+                        </p>
+                    </div>
+                    <a href="https://www.facebook.com/"
+                       target="_blank" rel="noopener noreferrer"
+                       class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold
+                              text-royal-700 hover:text-gold-600 transition-colors duration-300">
+                        View Original Post <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+
+    <!-- ============================================================
+         SECTION 3 — UNIVERSITY FACILITATIONS
+         ============================================================ -->
+    <section class="py-16 border-t border-slate-200">
+
+        <h2 class="text-2xl font-bold text-royal-950 border-b border-slate-200 pb-2 mb-6
+                   max-w-7xl mx-auto px-4">
+            University Facilitations
+        </h2>
+
+        <div class="max-w-7xl mx-auto px-4">
+
+            <!-- Master carousel card -->
+            <article class="carousel-card group relative
+                            bg-white border border-slate-200 rounded-2xl overflow-hidden
+                            shadow-sm flex flex-col justify-between"
+                     data-index="0"
+                     data-images='[
+                        "/images/gallery/KIBU11.jpg",
+                        "/images/gallery/KIBU1.jpg",
+                        "/images/gallery/KIBU2.jpg",
+                        "/images/gallery/KIBU3.jpg",
+                        "/images/gallery/KIBU4.jpg",
+                        "/images/gallery/KIBU5.jpg",
+                        "/images/gallery/KIBU6.jpg",
+                        "/images/gallery/KIBU7.jpg",
+                        "/images/gallery/KIBU9.jpg",
+                        "/images/gallery/KIBU.jpg"
+                     ]'>
+
+                <div class="relative w-full aspect-[16/9] overflow-hidden bg-slate-100">
+                    <img src="/images/gallery/KIBU11.jpg"
+                         alt="Kibabii University Executive Administration and Leadership"
+                         class="carousel-image w-full h-full object-cover
+                                transition-transform duration-500">
+
+                    <button type="button"
+                            class="carousel-prev absolute inset-y-0 left-0 flex items-center
+                                   bg-black/20 text-white px-2.5
+                                   opacity-0 group-hover:opacity-100
+                                   transition duration-200 cursor-pointer
+                                   text-xl font-black"
+                            aria-label="Previous image">
+                        &#10094;
+                    </button>
+                    <button type="button"
+                            class="carousel-next absolute inset-y-0 right-0 flex items-center
+                                   bg-black/20 text-white px-2.5
+                                   opacity-0 group-hover:opacity-100
+                                   transition duration-200 cursor-pointer
+                                   text-xl font-black"
+                            aria-label="Next image">
+                        &#10095;
+                    </button>
+                    <span class="carousel-counter absolute bottom-2 right-2
+                                 bg-black/60 text-white text-xs font-semibold
+                                 px-2 py-0.5 rounded">
+                        1 / 10
+                    </span>
+                </div>
+
+                <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-semibold tracking-[0.15em] uppercase text-gold-600">
+                            Kibabii University · 2019 – Present
+                        </span>
+                        <h3 class="mt-2 text-lg sm:text-xl font-bold text-royal-950">
+                            Kibabii University Executive Administration &amp; Leadership
+                        </h3>
+                        <p class="mt-3 text-sm sm:text-base text-slate-500 leading-relaxed max-w-3xl">
+                            A composite record of Dr. Wafula's institutional leadership.
+                        </p>
+                    </div>
+                    <a href="https://www.facebook.com/"
+                       target="_blank" rel="noopener noreferrer"
+                       class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold
+                              text-royal-700 hover:text-gold-600 transition-colors duration-300">
+                        View Original Post <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+
+    <!-- ============================================================
+         SECTION 4 — PASTORAL MINISTRY & PREACHING
+         ============================================================ -->
+    <section class="py-16 bg-slate-50/60 border-t border-slate-200">
+
+        <h2 class="text-2xl font-bold text-royal-950 border-b border-slate-200 pb-2 mb-6
+                   max-w-7xl mx-auto px-4">
+            Pastoral Ministry &amp; Preaching
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-7xl mx-auto px-4">
+
+            <!-- Card 4.1 — KBCU -->
+            <article class="carousel-card group relative
+                            bg-white border border-slate-200 rounded-2xl overflow-hidden
+                            shadow-sm flex flex-col justify-between"
+                     data-index="0"
+                     data-images='[
+                        "/images/gallery/KCU1.jpg",
+                        "/images/gallery/KCU2.jpg",
+                        "/images/gallery/KCU3.jpg",
+                        "/images/gallery/KCU4.jpg",
+                        "/images/gallery/KCU5.jpg"
+                     ]'>
+
+                <div class="relative w-full aspect-[4/3] overflow-hidden bg-slate-100">
+                    <img src="/images/gallery/KCU1.jpg"
+                         alt="Kibabii University Christian Union conventions"
+                         class="carousel-image w-full h-full object-cover
+                                transition-transform duration-500">
+
+                    <button type="button"
+                            class="carousel-prev absolute inset-y-0 left-0 flex items-center
+                                   bg-black/20 text-white px-2.5
+                                   opacity-0 group-hover:opacity-100
+                                   transition duration-200 cursor-pointer
+                                   text-xl font-black"
+                            aria-label="Previous image">
+                        &#10094;
+                    </button>
+                    <button type="button"
+                            class="carousel-next absolute inset-y-0 right-0 flex items-center
+                                   bg-black/20 text-white px-2.5
+                                   opacity-0 group-hover:opacity-100
+                                   transition duration-200 cursor-pointer
+                                   text-xl font-black"
+                            aria-label="Next image">
+                        &#10095;
+                    </button>
+                    <span class="carousel-counter absolute bottom-2 right-2
+                                 bg-black/60 text-white text-xs font-semibold
+                                 px-2 py-0.5 rounded">
+                        1 / 5
+                    </span>
+                </div>
+
+                <div class="p-5 flex-1 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-semibold tracking-[0.15em] uppercase text-gold-600">
+                            Kibabii University
+                        </span>
+                        <h3 class="mt-2 text-base font-bold text-royal-950">
+                            Kibabii University Christian Union (KBCU) Conventions
+                        </h3>
+                        <p class="mt-2 text-sm text-slate-500 leading-relaxed">
+                            Ministering and fellowship assemblies with the student
+                            body during major youth rallies and conferences.
+                        </p>
+                    </div>
+                    <a href="https://www.facebook.com/"
+                       target="_blank" rel="noopener noreferrer"
+                       class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold
+                              text-royal-700 hover:text-gold-600 transition-colors duration-300">
+                        View Original Post <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
+            </article>
+
+            <!-- Card 4.2 — Word of Life -->
+            <article class="carousel-card group relative
+                            bg-white border border-slate-200 rounded-2xl overflow-hidden
+                            shadow-sm flex flex-col justify-between"
+                     data-index="0"
+                     data-images='[
+                        "/images/gallery/WOLF1.jpg",
+                        "/images/gallery/WOLF2.jpg",
+                        "/images/gallery/WOLF3.jpg",
+                        "/images/gallery/OTHER1.jpg",
+                        "/images/gallery/OTHER2.jpg"
+                     ]'>
+
+                <div class="relative w-full aspect-[4/3] overflow-hidden bg-slate-100">
+                    <img src="/images/gallery/WOLF1.jpg"
+                         alt="Word of Life Christian Fellowship services"
+                         class="carousel-image w-full h-full object-cover
+                                transition-transform duration-500">
+
+                    <button type="button"
+                            class="carousel-prev absolute inset-y-0 left-0 flex items-center
+                                   bg-black/20 text-white px-2.5
+                                   opacity-0 group-hover:opacity-100
+                                   transition duration-200 cursor-pointer
+                                   text-xl font-black"
+                            aria-label="Previous image">
+                        &#10094;
+                    </button>
+                    <button type="button"
+                            class="carousel-next absolute inset-y-0 right-0 flex items-center
+                                   bg-black/20 text-white px-2.5
+                                   opacity-0 group-hover:opacity-100
+                                   transition duration-200 cursor-pointer
+                                   text-xl font-black"
+                            aria-label="Next image">
+                        &#10095;
+                    </button>
+                    <span class="carousel-counter absolute bottom-2 right-2
+                                 bg-black/60 text-white text-xs font-semibold
+                                 px-2 py-0.5 rounded">
+                        1 / 5
+                    </span>
+                </div>
+
+                <div class="p-5 flex-1 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-semibold tracking-[0.15em] uppercase text-gold-600">
+                            Community Ministry
+                        </span>
+                        <h3 class="mt-2 text-base font-bold text-royal-950">
+                            Word of Life Christian Fellowship Services And Other Ministries
+                        </h3>
+                        <p class="mt-2 text-sm text-slate-500 leading-relaxed">
+                            Ministry and Fellowship at Word of Lfe Christian Fellowship and at Joint Outreach Evangelism Ministry
+                        </p>
+                    </div>
+                    <a href="https://www.facebook.com/"
+                       target="_blank" rel="noopener noreferrer"
+                       class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold
+                              text-royal-700 hover:text-gold-600 transition-colors duration-300">
+                        View Original Post <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+
+    <!-- ============================================================
+         SECTION 5 — UNLIMITED FIELD SNAPSHOT PHOTO DUMP
+         ============================================================ -->
+    <section class="bg-slate-50 border-t border-slate-200 py-16 px-4">
+
+        <h2 class="text-xl font-bold text-royal-950 text-center mb-8 tracking-wide">
+            Snapshots &amp; Field Moments (Photo Dump)
+        </h2>
+
+        <div class="columns-1 sm:columns-2 md:columns-4 gap-4 space-y-4
+                    max-w-7xl mx-auto">
+
+            <img src="https://picsum.photos/seed/dump-01/600/800"
+                 alt=""
+                 loading="lazy"
+                 class="w-full rounded-xl break-inside-avoid
+                        hover:scale-[1.02] hover:shadow-lg
+                        transition-all duration-300 object-cover">
+
+            <img src="https://picsum.photos/seed/dump-02/600/600"
+                 alt=""
+                 loading="lazy"
+                 class="w-full rounded-xl break-inside-avoid
+                        hover:scale-[1.02] hover:shadow-lg
+                        transition-all duration-300 object-cover">
+
+            <img src="https://picsum.photos/seed/dump-03/600/900"
+                 alt=""
+                 loading="lazy"
+                 class="w-full rounded-xl break-inside-avoid
+                        hover:scale-[1.02] hover:shadow-lg
+                        transition-all duration-300 object-cover">
+
+            <img src="https://picsum.photos/seed/dump-04/600/700"
+                 alt=""
+                 loading="lazy"
+                 class="w-full rounded-xl break-inside-avoid
+                        hover:scale-[1.02] hover:shadow-lg
+                        transition-all duration-300 object-cover">
+
+            <img src="https://picsum.photos/seed/dump-05/600/600"
+                 alt=""
+                 loading="lazy"
+                 class="w-full rounded-xl break-inside-avoid
+                        hover:scale-[1.02] hover:shadow-lg
+                        transition-all duration-300 object-cover">
+
+            <img src="https://picsum.photos/seed/dump-06/600/800"
+                 alt=""
+                 loading="lazy"
+                 class="w-full rounded-xl break-inside-avoid
+                        hover:scale-[1.02] hover:shadow-lg
+                        transition-all duration-300 object-cover">
+
+            <img src="https://picsum.photos/seed/dump-07/600/650"
+                 alt=""
+                 loading="lazy"
+                 class="w-full rounded-xl break-inside-avoid
+                        hover:scale-[1.02] hover:shadow-lg
+                        transition-all duration-300 object-cover">
+
+            <img src="https://picsum.photos/seed/dump-08/600/850"
+                 alt=""
+                 loading="lazy"
+                 class="w-full rounded-xl break-inside-avoid
+                        hover:scale-[1.02] hover:shadow-lg
+                        transition-all duration-300 object-cover">
+
+            <img src="https://picsum.photos/seed/dump-09/600/600"
+                 alt=""
+                 loading="lazy"
+                 class="w-full rounded-xl break-inside-avoid
+                        hover:scale-[1.02] hover:shadow-lg
+                        transition-all duration-300 object-cover">
+
+            <img src="https://picsum.photos/seed/dump-10/600/750"
+                 alt=""
+                 loading="lazy"
+                 class="w-full rounded-xl break-inside-avoid
+                        hover:scale-[1.02] hover:shadow-lg
+                        transition-all duration-300 object-cover">
+
+            <img src="https://picsum.photos/seed/dump-11/600/600"
+                 alt=""
+                 loading="lazy"
+                 class="w-full rounded-xl break-inside-avoid
+                        hover:scale-[1.02] hover:shadow-lg
+                        transition-all duration-300 object-cover">
+
+            <img src="https://picsum.photos/seed/dump-12/600/900"
+                 alt=""
+                 loading="lazy"
+                 class="w-full rounded-xl break-inside-avoid
+                        hover:scale-[1.02] hover:shadow-lg
+                        transition-all duration-300 object-cover">
+
+        </div>
+    </section>
+
+
+    <!-- ============================================================
+         CAROUSEL SCRIPT — vanilla, no dependencies, event delegation
+         ============================================================ -->
+    <script>
+        (function () {
+            'use strict';
+
+            document.addEventListener('click', function (event) {
+                const btn = event.target.closest('.carousel-prev, .carousel-next');
+                if (!btn) return;
+
+                const card = btn.closest('.carousel-card');
+                if (!card) return;
+
+                const img = card.querySelector('.carousel-image');
+                const counter = card.querySelector('.carousel-counter');
+                if (!img || !counter) return;
+
+                let images;
+                try {
+                    images = JSON.parse(card.dataset.images || '[]');
+                } catch (e) {
+                    console.warn('Malformed data-images on carousel card', card);
+                    return;
+                }
+                if (!images.length) return;
+
+                // Current index comes from the card's own data attribute, not
+                // from matching img.src -- that comparison never worked because
+                // the browser resolves src to an absolute URL.
+                let current = parseInt(card.dataset.index, 10);
+                if (isNaN(current) || current < 0 || current >= images.length) {
+                    current = 0;
+                }
+
+                const isNext = btn.classList.contains('carousel-next');
+                const next = (current + (isNext ? 1 : -1) + images.length) % images.length;
+
+                card.dataset.index = String(next);
+                img.src = images[next];
+                counter.textContent = (next + 1) + ' / ' + images.length;
+            });
+        })();
+    </script>
+
+</div>
+</body>
+</html>

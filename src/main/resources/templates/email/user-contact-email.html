@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Appointment Request Received</title>
+</head>
+<body style="margin:0; padding:20px; background:#f8fafc;
+             font-family:Arial, Helvetica, sans-serif;">
+
+<div style="max-width:550px; margin:0 auto;
+                border:1px solid #e2e8f0; border-radius:8px;
+                padding:35px; background:#ffffff; color:#334155;">
+
+    <!-- Brand -->
+    <div style="font-size:20px; font-weight:800; color:#1e2d8a;
+                    margin-bottom:28px;">
+        Prof. Robert Wafula<span style="color:#d4af37;">.</span>
+    </div>
+
+    <p style="font-size:15px; font-weight:600; color:#0f172a;
+                  margin:0 0 14px 0;">
+        Dear <span th:text="${userName}">Client</span>,
+    </p>
+
+    <p style="font-size:14px; line-height:1.7; margin:0 0 20px 0;">
+        Your office appointment request has been securely logged and
+        forwarded to the secretariat for processing. Your inquiry has
+        been filed under the service branch:
+    </p>
+
+    <div style="background:#eff4ff; border-left:3px solid #d4af37;
+                    padding:14px 18px; border-radius:4px;
+                    font-size:14px; font-weight:700; color:#1e2d8a;
+                    margin-bottom:20px;"
+         th:text="${inquiryIntent}">
+        Student Career Screening Follow-up
+    </div>
+
+    <!-- Status box -->
+    <div style="background:#f8fafc; border-radius:6px;
+                    padding:18px 20px; margin-bottom:24px;">
+        <div style="font-size:11px; font-weight:700; color:#64748b;
+                        letter-spacing:2px; text-transform:uppercase;
+                        margin-bottom:8px;">
+            Tracking Status
+        </div>
+        <div style="font-size:14px; font-weight:600; color:#0f172a;">
+            Pending Review / Secretariat Queue Assignment
+        </div>
+    </div>
+
+    <p style="font-size:14px; line-height:1.7; margin:0 0 24px 0;">
+        The secretariat will coordinate within <strong>24 working
+        hours</strong> to assign a secure calendar schedule window for
+        your session. You will receive a follow-up email confirming your
+        appointment slot once it has been scheduled.
+    </p>
+
+    <p style="font-size:13px; line-height:1.6; color:#64748b;
+                  margin:0 0 28px 0;">
+        If your matter is urgent, please contact the office directly at
+        <a href="mailto:rwafula@kibu.ac.ke"
+           style="color:#1e2d8a; text-decoration:none; font-weight:600;">
+            rwafula@kibu.ac.ke
+        </a>.
+    </p>
+
+    <div style="border-top:1px solid #e2e8f0; padding-top:20px;
+                    font-size:12px; color:#94a3b8; line-height:1.6;">
+        Kind regards,<br>
+        <strong style="color:#334155;">Office of Career Services</strong><br>
+        Kibabii University
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      lang="en"
+      layout:decorate="~{layout/base-layout}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+          content="Professional services and specialized consultancies by Dr. Wafula Robert Wekesa — leadership, career analysis, and five clinical psychological branches.">
+    <title>Services</title>
+</head>
+
+<body>
+
+<div layout:fragment="content">
+
+    <!-- ============================================================
+         SECTION 1 — PAGE HEADER
+         ============================================================ -->
+    <section class="w-full bg-gradient-to-r from-royal-950 to-royal-900
+                    text-white py-12 px-6 md:px-12
+                    border-b border-gold-500/20">
+
+        <div class="max-w-7xl mx-auto">
+
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight leading-tight">
+                Professional Services &amp; Specialized Consultancies
+            </h1>
+
+            <div class="w-16 h-0.5 bg-gold-500 mt-6 mb-6"></div>
+
+            <nav aria-label="Breadcrumb" class="text-xs sm:text-sm font-medium tracking-wide">
+                <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 text-white/60">
+                    <li>
+                        <a th:href="@{/}"
+                           class="hover:text-gold-400 transition-colors duration-300
+                                  focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 rounded">
+                            Home
+                        </a>
+                    </li>
+                    <li aria-hidden="true" class="text-white/30">/</li>
+                    <li>
+                        <span class="text-gold-400 font-semibold" aria-current="page">Services</span>
+                    </li>
+                </ol>
+            </nav>
+        </div>
+    </section>
+
+
+    <!-- ============================================================
+         SECTION A — LEADERSHIP & CAREER SERVICES
+         ============================================================ -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+
+            <h2 class="text-2xl font-bold text-royal-950 mb-6 border-b border-slate-200 pb-2">
+                Leadership &amp; Career Services
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+                <!-- ---------- Card A1: Leadership & Mentorship ---------- -->
+                <article class="bg-white border border-slate-200 rounded-2xl p-8
+                                flex flex-col justify-between
+                                hover:shadow-md transition duration-200">
+
+                    <div>
+                        <h3 class="text-xl font-bold text-royal-950 mb-4">
+                            Leadership &amp; Mentorship
+                        </h3>
+
+                        <ul class="space-y-3 text-sm text-slate-600">
+                            <li>&bull; Executive Leadership Training</li>
+                            <li>&bull; Structured Youth &amp; Corporate Mentorship</li>
+                            <li>&bull; Capacity Building &amp; Team Coaching</li>
+                        </ul>
+                    </div>
+
+                    <a th:href="@{/contact}"
+                       class="text-sm font-bold text-royal-700 hover:text-gold-600
+                              transition mt-6 block
+                              focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2 rounded">
+                        How to Book Your Session &rarr;
+                    </a>
+                </article>
+
+                <!-- ---------- Card A2: Career Analysis & Guidance ---------- -->
+                <article class="bg-white border border-slate-200 rounded-2xl p-8
+                                flex flex-col justify-between
+                                hover:shadow-md transition duration-200">
+
+                    <div>
+                        <h3 class="text-xl font-bold text-royal-950 mb-4">
+                            Career Screening, Analysis &amp; Guidance
+                        </h3>
+
+                        <ul class="space-y-3 text-sm text-slate-600">
+                            <li>&bull; Career Analysis &amp; Aptitude Screening</li>
+                            <li>&bull; Vocational Guidance &amp; Career Coaching</li>
+                            <li>&bull; High School Course Preference Mapping</li>
+                        </ul>
+                    </div>
+
+                    <a th:href="@{/contact}"
+                       class="text-sm font-bold text-royal-700 hover:text-gold-600
+                              transition mt-6 block
+                              focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2 rounded">
+                        How to Book Your Session &rarr;
+                    </a>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ============================================================
+         SECTION B — PSYCHOLOGICAL & CLINICAL INTERVENTION BRANCHES
+         ============================================================ -->
+    <section class="pb-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+
+            <h2 class="text-2xl font-bold text-royal-950 mb-6 border-b border-slate-200 pb-2">
+                Psychological &amp; Clinical Intervention Branches
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+
+                <!-- ---------- Branch 1: Mental Health Therapy ---------- -->
+                <article class="bg-white border border-slate-200 p-6 rounded-2xl
+                                flex flex-col justify-between
+                                hover:shadow-md transition duration-200">
+
+                    <div>
+                        <h3 class="text-lg font-bold text-royal-950 mb-2">
+                            Mental Health Therapy
+                        </h3>
+
+                        <ul class="space-y-3 text-sm text-slate-600">
+                            <li>&bull; Generalized Therapeutic Care</li>
+                            <li>&bull; Psycho-Social Stabilization Support</li>
+                            <li>&bull; Stress &amp; Anxiety Management</li>
+                        </ul>
+                    </div>
+
+                    <a th:href="@{/contact}"
+                       class="text-sm font-bold text-royal-700 hover:text-gold-600
+                              transition mt-6 block
+                              focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2 rounded">
+                        How to Book Your Session &rarr;
+                    </a>
+                </article>
+
+
+                <!-- ---------- Branch 2: Trauma Counselling (SE) ---------- -->
+                <article class="bg-white border border-slate-200 p-6 rounded-2xl
+                                flex flex-col justify-between
+                                hover:shadow-md transition duration-200">
+
+                    <div>
+                        <h3 class="text-lg font-bold text-royal-950 mb-2">
+                            Trauma Counselling (SE)
+                        </h3>
+
+                        <ul class="space-y-3 text-sm text-slate-600">
+                            <li>&bull; Somatic Experiencing (SE) Frameworks</li>
+                            <li>&bull; Crisis Mitigation &amp; Post-Traumatic Support</li>
+                        </ul>
+                    </div>
+
+                    <a th:href="@{/contact}"
+                       class="text-sm font-bold text-royal-700 hover:text-gold-600
+                              transition mt-6 block
+                              focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2 rounded">
+                        How to Book Your Session &rarr;
+                    </a>
+                </article>
+
+
+                <!-- ---------- Branch 3: Spiritual Counselling ---------- -->
+                <article class="bg-white border border-slate-200 p-6 rounded-2xl
+                                flex flex-col justify-between
+                                hover:shadow-md transition duration-200">
+
+                    <div>
+                        <h3 class="text-lg font-bold text-royal-950 mb-2">
+                            Spiritual Counselling &amp; Preaching Services
+                        </h3>
+
+                        <ul class="space-y-3 text-sm text-slate-600">
+                            <li>&bull; Faith-Based Character Alignment</li>
+                            <li>&bull; Pastoral Guidance &amp; Family Devotionals</li>
+                        </ul>
+                    </div>
+
+                    <a th:href="@{/contact}"
+                       class="text-sm font-bold text-royal-700 hover:text-gold-600
+                              transition mt-6 block
+                              focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2 rounded">
+                        How to Book Your Session &rarr;
+                    </a>
+                </article>
+
+
+                <!-- ---------- Branch 4: Youth & Family Counselling ---------- -->
+                <article class="bg-white border border-slate-200 p-6 rounded-2xl
+                                flex flex-col justify-between
+                                hover:shadow-md transition duration-200">
+
+                    <div>
+                        <h3 class="text-lg font-bold text-royal-950 mb-2">
+                            Youth &amp; Family Counselling
+                        </h3>
+
+                        <ul class="space-y-3 text-sm text-slate-600">
+                            <li>&bull; Adolescent Behavioral Guidance</li>
+                            <li>&bull; Academic Transition &amp; Stress Coaching</li>
+                            <li>&bull; Marital &amp; Family Systems Counselling</li>
+                        </ul>
+                    </div>
+
+                    <a th:href="@{/contact}"
+                       class="text-sm font-bold text-royal-700 hover:text-gold-600
+                              transition mt-6 block
+                              focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2 rounded">
+                        How to Book Your Session &rarr;
+                    </a>
+                </article>
+
+
+                <!-- ---------- Branch 5: Addiction & Rehab Support ---------- -->
+                <article class="bg-white border border-slate-200 p-6 rounded-2xl
+                                flex flex-col justify-between
+                                hover:shadow-md transition duration-200">
+
+                    <div>
+                        <h3 class="text-lg font-bold text-royal-950 mb-2">
+                            Rehab &amp; Support for Substance Abuse
+                        </h3>
+
+                        <ul class="space-y-3 text-sm text-slate-600">
+                            <li>&bull; Substance Abuse Counselling</li>
+                            <li>&bull; Rehabilitation Guidance Interventions</li>
+                        </ul>
+                    </div>
+
+                    <a th:href="@{/contact}"
+                       class="text-sm font-bold text-royal-700 hover:text-gold-600
+                              transition mt-6 block
+                              focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2 rounded">
+                        How to Book Your Session &rarr;
+                    </a>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+</div>
+
+</body>
+</html>

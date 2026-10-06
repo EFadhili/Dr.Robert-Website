@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      lang="en"
+      layout:decorate="~{layout/base-layout}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${testSession.testName} + ' — Assessment'">Assessment</title>
+</head>
+
+<body>
+
+<div layout:fragment="content">
+
+    <!-- SVG scaling — one rule, applied once for both prompt SVGs and option SVGs -->
+    <style>
+        .svg-question svg {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .option-svg svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+    </style>
+
+    <!-- ============================================================
+         STICKY STEP + PROGRESS BAR
+         ============================================================ -->
+    <div class="sticky top-16 z-40 bg-white/95 backdrop-blur-md
+                border-b border-slate-200 shadow-sm">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3">
+
+            <div class="flex items-center justify-between gap-3 mb-2">
+
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                    Step
+                    <span id="currentStep" class="text-royal-900">1</span>
+                    <span class="text-slate-300">/</span>
+                    <span th:text="${totalPages}">1</span>
+                </p>
+
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                    <span id="answeredCount" class="text-royal-900">0</span>
+                    <span class="text-slate-300">/</span>
+                    <span th:text="${#lists.size(testSession.questions)}">0</span>
+                    answered
+                </p>
+
+                <div th:if="${testSession.testCode != null and #strings.startsWith(testSession.testCode, 'IQ')}"
+                     id="timerBox"
+                     class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md
+                            bg-royal-50 text-royal-800
+                            font-bold text-xs tabular-nums
+                            transition-colors duration-300">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor"
+                         stroke-width="2.25" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                              d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    <span id="timerDisplay">20:00</span>
+                </div>
+
+            </div>
+
+            <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                <div id="pageProgressBar"
+                     class="h-full bg-gradient-to-r from-royal-800 to-gold-500
+                            rounded-full transition-all duration-500 ease-out"
+                     style="width: 0%"></div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- ============================================================
+         PAGE HEADER
+         ============================================================ -->
+    <section class="w-full bg-gradient-to-r from-royal-950 to-royal-900
+                    text-white py-10 px-6 md:px-12
+                    border-b border-gold-500/20">
+        <div class="max-w-4xl mx-auto">
+
+            <span class="text-xs font-semibold tracking-[0.2em] uppercase text-gold-400">
+                Assessment in Progress
+            </span>
+
+            <h1 class="mt-3 text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight leading-tight"
+                th:text="${testSession.testName}">
+                Assessment Title
+            </h1>
+
+            <div class="w-16 h-0.5 bg-gold-500 mt-5 mb-6"></div>
+
+            <p class="text-sm sm:text-base leading-relaxed text-white/75"
+               th:text="${testSession.instructionText}">
+                Instructions text.
+            </p>
+        </div>
+    </section>
+
+
+    <!-- ============================================================
+         ERROR BANNER
+         ============================================================ -->
+    <div id="errorBanner"
+         class="hidden max-w-4xl mx-auto mt-6 px-4 sm:px-6">
+        <div class="rounded-xl border border-red-200 bg-red-50 px-5 py-4
+                    text-sm text-red-800">
+            <span id="errorMessage">An error occurred.</span>
+        </div>
+    </div>
+
+
+    <!-- ============================================================
+         PAGINATED QUESTION FORM
+         ============================================================ -->
+    <section class="py-10 px-4 sm:px-6">
+        <div class="max-w-4xl mx-auto">
+
+            <form id="testForm"
+                  th:attr="data-access-token=${accessToken},data-scale-min=${testSession.scaleMinValue},data-scale-max=${testSession.scaleMaxValue}"
+                  novalidate>
+
+                <!-- Page slices: 5 questions per slice -->
+                <div th:each="pageIndex : ${#numbers.sequence(0, totalPages - 1)}"
+                     class="page-slice"
+                     th:attr="data-page=${pageIndex}"
+                     th:classappend="${pageIndex > 0} ? 'hidden' : ''">
+
+                    <fieldset th:each="i : ${#numbers.sequence(pageIndex * 5, pageIndex * 5 + 4)}"
+                              th:if="${i < #lists.size(testSession.questions)}"
+                              th:with="q=${testSession.questions[i]}"
+                              class="bg-white border border-slate-200 rounded-2xl
+                                     p-6 sm:p-7 mb-5
+                                     transition-shadow duration-200
+                                     has-[:checked]:border-royal-800/30">
+
+                        <legend class="sr-only"
+                                th:text="'Item ' + ${q.order}">Item</legend>
+
+                        <p class="text-xs font-semibold uppercase tracking-wider text-gold-600 mb-2">
+                            Item <span th:text="${q.order}">1</span>
+                        </p>
+
+
+                        <!-- ============================================
+                             PROMPT
+                             Three cases:
+                             - image prompt: render SVG inline, full width
+                             - text prompt: rendered as pre-line so \n is honoured
+                             ============================================ -->
+
+                        <!-- Image prompt (reasoning visual items) -->
+                        <div th:if="${q.promptType != null and q.promptType == 'image'}"
+                             class="svg-question mb-5 rounded-xl bg-white overflow-hidden">
+                            <div th:utext="${q.promptContent}"></div>
+                        </div>
+
+                        <!-- Text prompt (reasoning verbal/numerical/logical + Likert) -->
+                        <p th:if="${q.promptType == null or q.promptType == 'text'}"
+                           class="text-base sm:text-lg font-semibold text-royal-950
+                                  mb-5 leading-relaxed whitespace-pre-line"
+                           th:text="${q.promptContent}">
+                            Question prompt.
+                        </p>
+
+
+                        <!-- ============================================
+                             OPTIONS
+                             Two branches:
+                             - per-question options (reasoning): q.options is non-empty
+                             - shared scale options (Likert): fall back to testSession.scaleOptions
+                             ============================================ -->
+
+                        <!-- Reasoning options: each is its own tappable card -->
+                        <div th:if="${q.options != null and !q.options.isEmpty()}"
+                             class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+
+                            <label th:each="opt, iter : ${q.options}"
+                                   class="relative bg-white border border-slate-200
+                                          rounded-xl cursor-pointer overflow-hidden
+                                          hover:border-royal-800/40 hover:bg-royal-50/30
+                                          has-[:checked]:border-royal-800
+                                          has-[:checked]:ring-2 has-[:checked]:ring-royal-800
+                                          has-[:checked]:bg-royal-50
+                                          transition-all duration-200">
+
+                                <input type="radio"
+                                       th:name="'q_' + ${q.id}"
+                                       th:value="${iter.index}"
+                                       th:attr="data-question-id=${q.id}"
+                                       class="peer sr-only">
+
+                                <!-- Letter badge -->
+                                <span class="absolute top-2 left-2 z-10
+                                             w-6 h-6 rounded-md
+                                             bg-white/95 border border-slate-300 shadow-sm
+                                             flex items-center justify-center
+                                             text-[10px] font-bold text-slate-600
+                                             peer-checked:bg-royal-800
+                                             peer-checked:text-white
+                                             peer-checked:border-royal-800
+                                             transition-colors duration-200"
+                                      th:text="${opt.id}">A</span>
+
+                                <!-- Image content -->
+                                <div th:if="${opt.contentType == 'image'}"
+                                     class="option-svg aspect-square
+                                            flex items-center justify-center p-3"
+                                     th:utext="${opt.content}"></div>
+
+                                <!-- Text content -->
+                                <div th:if="${opt.contentType == 'text'}"
+                                     class="min-h-[5rem] flex items-center justify-center p-4">
+                                    <span th:text="${opt.content}"
+                                          class="text-sm font-medium text-slate-700
+                                                 text-center leading-snug">
+                                        Option
+                                    </span>
+                                </div>
+                            </label>
+
+                        </div>
+
+                        <!-- Likert options: shared radio scale (No/Maybe/Yes, etc.) -->
+                        <div th:if="${q.options == null or q.options.isEmpty()}"
+                             class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+
+                            <label th:each="opt : ${testSession.scaleOptions}"
+                                   class="bg-slate-50 border border-slate-200 p-4 rounded-xl
+                                          flex items-center gap-3 cursor-pointer
+                                          hover:bg-royal-50/50
+                                          has-[:checked]:bg-royal-50
+                                          has-[:checked]:border-royal-800
+                                          has-[:checked]:ring-1 has-[:checked]:ring-royal-800
+                                          transition-all duration-200">
+
+                                <input type="radio"
+                                       th:name="'q_' + ${q.id}"
+                                       th:value="${opt.value}"
+                                       th:attr="data-question-id=${q.id}"
+                                       class="peer sr-only">
+
+                                <span class="w-5 h-5 rounded-full border-2 border-slate-300
+                                             shrink-0
+                                             peer-checked:border-royal-800
+                                             peer-checked:bg-royal-800
+                                             peer-checked:ring-4 peer-checked:ring-royal-800/20
+                                             transition-all duration-200"></span>
+
+                                <span class="text-sm font-medium text-slate-700
+                                             peer-checked:text-royal-900
+                                             transition-colors duration-200"
+                                      th:text="${opt.label}">
+                                    Option
+                                </span>
+                            </label>
+
+                        </div>
+
+                    </fieldset>
+
+                </div>
+
+
+                <!-- ============================================================
+                     NAVIGATION PANEL
+                     ============================================================ -->
+                <div class="mt-8 mb-12">
+
+                    <div class="grid grid-cols-2 gap-3">
+
+                        <button type="button"
+                                id="prevButton"
+                                class="inline-flex items-center justify-center gap-2
+                                       px-5 py-4 rounded-xl text-sm font-bold
+                                       bg-white text-royal-900 ring-2 ring-royal-800/20
+                                       hover:ring-gold-500 hover:text-gold-600
+                                       disabled:opacity-40 disabled:cursor-not-allowed
+                                       disabled:hover:ring-royal-800/20 disabled:hover:text-royal-900
+                                       focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500
+                                       transition-all duration-300">
+                            <span aria-hidden="true">←</span>
+                            Previous
+                        </button>
+
+                        <button type="button"
+                                id="nextButton"
+                                class="inline-flex items-center justify-center gap-2
+                                       px-5 py-4 rounded-xl text-sm font-bold
+                                       bg-royal-900 text-white
+                                       hover:bg-royal-800 hover:text-gold-400
+                                       focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500
+                                       transition-all duration-300">
+                            Next Page
+                            <span aria-hidden="true">→</span>
+                        </button>
+
+                    </div>
+
+                    <button type="submit"
+                            id="submitButton"
+                            class="hidden w-full mt-3 inline-flex items-center justify-center gap-2
+                                   bg-royal-900 text-white font-bold
+                                   py-4 rounded-xl text-sm
+                                   hover:bg-royal-800 hover:text-gold-400
+                                   disabled:opacity-60 disabled:cursor-not-allowed
+                                   focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2
+                                   transition-all duration-300">
+
+                        <span id="btnLabel" class="inline-flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor"
+                                 stroke-width="2.25" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                      d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            Submit for Scientific Evaluation
+                        </span>
+
+                        <span id="btnLoading" class="hidden items-center gap-2">
+                            <svg class="w-4 h-4 animate-spin" fill="none"
+                                 stroke="currentColor" stroke-width="2.25" viewBox="0 0 24 24"
+                                 aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                      d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                            </svg>
+                            Evaluating your responses…
+                        </span>
+                    </button>
+
+                </div>
+
+            </form>
+        </div>
+    </section>
+
+
+    <!-- ============================================================
+         SCRIPT — unchanged
+         ============================================================ -->
+    <script th:inline="javascript">
+        (function () {
+            'use strict';
+
+            const form            = document.getElementById('testForm');
+            const prevBtn         = document.getElementById('prevButton');
+            const nextBtn         = document.getElementById('nextButton');
+            const submitBtn       = document.getElementById('submitButton');
+            const btnLabel        = document.getElementById('btnLabel');
+            const btnLoading      = document.getElementById('btnLoading');
+            const errorBanner     = document.getElementById('errorBanner');
+            const errorMessage    = document.getElementById('errorMessage');
+            const pageProgressBar = document.getElementById('pageProgressBar');
+            const answeredCountEl = document.getElementById('answeredCount');
+            const currentStepEl   = document.getElementById('currentStep');
+            const timerBox        = document.getElementById('timerBox');
+            const timerDisplay    = document.getElementById('timerDisplay');
+
+            if (!form) return;
+
+            const ACCESS_TOKEN    = /*[[${accessToken}]]*/ '';
+            const TOTAL_QUESTIONS = /*[[${#lists.size(testSession.questions)}]]*/ 0;
+            const TOTAL_PAGES     = /*[[${totalPages}]]*/ 1;
+            const SCALE_MIN       = parseInt(form.dataset.scaleMin || '0', 10);
+            const IS_TIMED        = !!timerBox;
+
+            const slices = Array.from(document.querySelectorAll('.page-slice'));
+            let currentPage = 0;
+
+            const QUESTION_IDS = Array.from(new Set(
+                Array.from(form.querySelectorAll('input[type="radio"][data-question-id]'))
+                    .map(el => el.dataset.questionId)
+            ));
+
+            function render() {
+                slices.forEach((el, idx) => {
+                    el.classList.toggle('hidden', idx !== currentPage);
+                });
+
+                prevBtn.disabled = currentPage === 0;
+
+                const isLast = currentPage === TOTAL_PAGES - 1;
+                nextBtn.classList.toggle('hidden', isLast);
+                submitBtn.classList.toggle('hidden', !isLast);
+
+                currentStepEl.textContent = String(currentPage + 1);
+
+                const pct = Math.round(((currentPage + 1) / TOTAL_PAGES) * 100);
+                pageProgressBar.style.width = pct + '%';
+
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            function updateAnsweredCount() {
+                const answered = form.querySelectorAll('input[type="radio"]:checked').length;
+                answeredCountEl.textContent = answered;
+            }
+
+            function validateCurrentPage() {
+                const slice = slices[currentPage];
+                const radiosInSlice = slice.querySelectorAll('input[type="radio"]');
+                const questionIdsInSlice = new Set(
+                    Array.from(radiosInSlice).map(r => r.dataset.questionId)
+                );
+
+                const unanswered = [];
+                questionIdsInSlice.forEach(qid => {
+                    if (!slice.querySelector(`input[data-question-id="${qid}"]:checked`)) {
+                        unanswered.push(qid);
+                    }
+                });
+
+                if (unanswered.length > 0) {
+                    showError(`Please answer all ${questionIdsInSlice.size} questions on this page before continuing. `
+                        + `${unanswered.length} remaining.`);
+                    return false;
+                }
+                clearError();
+                return true;
+            }
+
+            nextBtn.addEventListener('click', () => {
+                if (!validateCurrentPage()) return;
+                if (currentPage < TOTAL_PAGES - 1) {
+                    currentPage += 1;
+                    render();
+                }
+            });
+
+            prevBtn.addEventListener('click', () => {
+                clearError();
+                if (currentPage > 0) {
+                    currentPage -= 1;
+                    render();
+                }
+            });
+
+            form.addEventListener('change', updateAnsweredCount);
+
+            function showError(msg) {
+                errorMessage.textContent = msg;
+                errorBanner.classList.remove('hidden');
+                errorBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+
+            function clearError() {
+                errorBanner.classList.add('hidden');
+            }
+
+            function setLoading(loading) {
+                submitBtn.disabled = loading;
+                if (loading) {
+                    btnLabel.classList.add('hidden');
+                    btnLabel.classList.remove('inline-flex');
+                    btnLoading.classList.remove('hidden');
+                    btnLoading.classList.add('inline-flex');
+                } else {
+                    btnLabel.classList.remove('hidden');
+                    btnLabel.classList.add('inline-flex');
+                    btnLoading.classList.add('hidden');
+                    btnLoading.classList.remove('inline-flex');
+                }
+            }
+
+            async function submitAnswers(forceSubmit) {
+                clearError();
+
+                const answers = [];
+                const unanswered = [];
+
+                QUESTION_IDS.forEach(id => {
+                    const checked = form.querySelector(`input[name="q_${id}"]:checked`);
+                    if (checked) {
+                        answers.push({ questionId: id, value: parseInt(checked.value, 10) });
+                    } else if (forceSubmit) {
+                        answers.push({ questionId: id, value: SCALE_MIN });
+                    } else {
+                        unanswered.push(id);
+                    }
+                });
+
+                if (!forceSubmit && unanswered.length > 0) {
+                    const firstUnansweredId = unanswered[0];
+                    const offendingInput = form.querySelector(
+                        `input[data-question-id="${firstUnansweredId}"]`);
+                    const offendingSlice = offendingInput?.closest('.page-slice');
+                    if (offendingSlice) {
+                        const idx = slices.indexOf(offendingSlice);
+                        if (idx >= 0) {
+                            currentPage = idx;
+                            render();
+                        }
+                    }
+
+                    showError(`Please answer every question before submitting. `
+                        + `${unanswered.length} item${unanswered.length === 1 ? '' : 's'} remaining.`);
+                    return;
+                }
+
+                setLoading(true);
+
+                try {
+                    const response = await fetch(`/api/attempts/${encodeURIComponent(ACCESS_TOKEN)}/submit`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ answers })
+                    });
+
+                    if (!response.ok) {
+                        let detail = 'Submission failed. Please try again.';
+                        try {
+                            const err = await response.json();
+                            if (err && (err.error || err.message)) detail = err.error || err.message;
+                        } catch (_) {}
+                        showError(detail);
+                        setLoading(false);
+                        return;
+                    }
+
+                    window.location.href = `/test/${encodeURIComponent(ACCESS_TOKEN)}/results`;
+
+                } catch (networkError) {
+                    showError('Could not reach the server. Check your connection and try again.');
+                    setLoading(false);
+                }
+            }
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                submitAnswers(false);
+            });
+
+            if (IS_TIMED) {
+                let secondsRemaining = 20 * 60;
+
+                function paintTimer() {
+                    const m = Math.floor(secondsRemaining / 60);
+                    const s = secondsRemaining % 60;
+                    timerDisplay.textContent =
+                        String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+
+                    if (secondsRemaining <= 120) {
+                        timerBox.classList.remove('bg-royal-50', 'text-royal-800');
+                        timerBox.classList.add('bg-red-50', 'text-red-700', 'animate-pulse');
+                    }
+                }
+
+                paintTimer();
+
+                const interval = setInterval(() => {
+                    secondsRemaining -= 1;
+                    if (secondsRemaining <= 0) {
+                        clearInterval(interval);
+                        timerDisplay.textContent = '00:00';
+                        submitAnswers(true);
+                        return;
+                    }
+                    paintTimer();
+                }, 1000);
+
+                window.addEventListener('beforeunload', (e) => {
+                    if (!submitBtn.disabled && secondsRemaining > 0) {
+                        e.preventDefault();
+                        e.returnValue = '';
+                    }
+                });
+            }
+
+            render();
+            updateAnsweredCount();
+
+        })();
+    </script>
+
+</div>
+</body>
+</html>

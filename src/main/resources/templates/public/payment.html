@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      lang="en"
+      layout:decorate="~{layout/base-layout}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment</title>
+</head>
+<body>
+
+<div layout:fragment="content">
+
+  <section class="w-full bg-gradient-to-r from-royal-950 to-royal-900
+                    text-white py-10 px-6 md:px-12 border-b border-gold-500/20">
+    <div class="max-w-2xl mx-auto">
+            <span class="text-xs font-semibold tracking-[0.2em] uppercase text-gold-400">
+                Secure Payment
+            </span>
+      <h1 class="mt-3 text-2xl sm:text-3xl font-extrabold">
+        Choose Your Payment Method
+      </h1>
+    </div>
+  </section>
+
+  <section class="py-12 px-4 sm:px-6">
+    <div class="max-w-2xl mx-auto">
+
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 mb-8">
+        <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">
+          Order
+        </div>
+        <div class="text-lg font-bold text-royal-950"
+             th:text="${testName}">Assessment</div>
+        <div class="mt-4 flex items-baseline justify-between
+                            pt-4 border-t border-slate-100">
+                    <span class="text-sm font-bold uppercase tracking-wider text-royal-950">
+                        Total Due
+                    </span>
+          <span class="text-2xl font-black text-royal-950"
+                th:text="'Ksh ' + ${testPrice}">Ksh 500</span>
+        </div>
+      </div>
+
+      <div id="errorBanner"
+           class="hidden mb-6 rounded-xl border border-red-200 bg-red-50
+                        px-5 py-4 text-sm text-red-800">
+        <span id="errorMessage"></span>
+      </div>
+
+      <div id="methodPicker" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+        <button type="button" id="choose-mpesa"
+                class="bg-white border-2 border-slate-200 rounded-2xl p-6
+                               text-left hover:border-royal-800 hover:shadow-md
+                               focus:outline-none focus:ring-2 focus:ring-royal-800
+                               transition-all duration-200">
+          <div class="w-12 h-12 rounded-xl bg-royal-50 text-royal-800
+                                flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor"
+                 stroke-width="1.75" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3"/>
+            </svg>
+          </div>
+          <div class="font-bold text-royal-950">M-Pesa</div>
+          <div class="mt-1 text-xs text-slate-500">
+            Pay instantly from your Safaricom line.
+          </div>
+        </button>
+
+        <button type="button" id="choose-paypal"
+                class="bg-white border-2 border-slate-200 rounded-2xl p-6
+                               text-left hover:border-royal-800 hover:shadow-md
+                               focus:outline-none focus:ring-2 focus:ring-royal-800
+                               transition-all duration-200">
+          <div class="w-12 h-12 rounded-xl bg-royal-50 text-royal-800
+                                flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor"
+                 stroke-width="1.75" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z"/>
+            </svg>
+          </div>
+          <div class="font-bold text-royal-950">PayPal / Card</div>
+          <div class="mt-1 text-xs text-slate-500">
+            International cards and PayPal balance.
+          </div>
+        </button>
+
+      </div>
+
+      <div id="mpesaPanel"
+           class="hidden mt-6 bg-white border border-slate-200 rounded-2xl p-6">
+        <label for="mpesaPhone" class="block text-sm font-semibold text-royal-950 mb-2">
+          M-Pesa Phone Number
+        </label>
+        <input type="tel" id="mpesaPhone"
+               th:value="${pending != null ? pending.takerPhone() : ''}"
+               placeholder="+254712345678"
+               class="border border-slate-300 p-3 rounded-xl bg-white w-full
+                              text-slate-700 text-sm
+                              focus:border-royal-500 focus:ring-1 focus:ring-royal-500
+                              focus:outline-none transition-colors duration-200">
+        <p class="mt-2 text-xs text-slate-400">
+          You'll receive an STK push. Enter your PIN to confirm.
+        </p>
+        <button type="button" id="pay-mpesa"
+                class="mt-5 w-full inline-flex items-center justify-center gap-2
+                               bg-royal-900 text-white font-bold py-4 rounded-xl text-sm
+                               hover:bg-royal-800 hover:text-gold-400
+                               focus:outline-none focus:ring-2 focus:ring-gold-500
+                               transition-all duration-300">
+          Pay <span th:text="'Ksh ' + ${testPrice}">Ksh 500</span> via M-Pesa
+        </button>
+      </div>
+
+      <div id="paypalPanel"
+           class="hidden mt-6 bg-white border border-slate-200 rounded-2xl p-6">
+        <p class="text-sm text-slate-600 mb-5">
+          You'll be redirected to PayPal to complete the payment securely.
+          Once approved, you'll return here automatically.
+        </p>
+        <p class="text-xs text-slate-400 mb-5">
+          PayPal charges in USD. The equivalent amount is shown on the PayPal
+          checkout page.
+        </p>
+        <button type="button" id="pay-paypal"
+                class="w-full inline-flex items-center justify-center gap-2
+                               bg-royal-900 text-white font-bold py-4 rounded-xl text-sm
+                               hover:bg-royal-800 hover:text-gold-400
+                               focus:outline-none focus:ring-2 focus:ring-gold-500
+                               transition-all duration-300">
+          Continue with PayPal
+        </button>
+      </div>
+
+      <div id="pendingPanel"
+           class="hidden mt-6 bg-royal-50 border border-royal-200
+                        rounded-2xl p-6 text-center">
+        <div class="inline-block w-8 h-8 border-2 border-royal-900
+                            border-t-transparent rounded-full animate-spin mb-4"></div>
+        <div class="text-sm font-bold text-royal-950">Check your phone</div>
+        <div class="mt-2 text-xs text-slate-500">
+          Enter your M-Pesa PIN to complete the payment.
+          This page will update automatically.
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <script th:inline="javascript">
+    (function () {
+      'use strict';
+
+      const TEST_CODE = /*[[${testCode}]]*/ '';
+      const NAME      = /*[[${pending != null ? pending.takerName()  : ''}]]*/ '';
+      const EMAIL     = /*[[${pending != null ? pending.takerEmail() : ''}]]*/ '';
+      const AMOUNT    = /*[[${testPrice}]]*/ 0;
+
+      const methodPicker = document.getElementById('methodPicker');
+      const mpesaPanel   = document.getElementById('mpesaPanel');
+      const paypalPanel  = document.getElementById('paypalPanel');
+      const pendingPanel = document.getElementById('pendingPanel');
+      const errorBanner  = document.getElementById('errorBanner');
+      const errorMessage = document.getElementById('errorMessage');
+
+      function showError(msg) {
+        errorMessage.textContent = msg;
+        errorBanner.classList.remove('hidden');
+        errorBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      function clearError() { errorBanner.classList.add('hidden'); }
+
+      document.getElementById('choose-mpesa').addEventListener('click', () => {
+        mpesaPanel.classList.remove('hidden');
+        paypalPanel.classList.add('hidden');
+      });
+      document.getElementById('choose-paypal').addEventListener('click', () => {
+        paypalPanel.classList.remove('hidden');
+        mpesaPanel.classList.add('hidden');
+      });
+
+      document.getElementById('pay-mpesa').addEventListener('click', async () => {
+        clearError();
+        const phone = document.getElementById('mpesaPhone').value.trim();
+        if (!/^\+[1-9]\d{1,14}$/.test(phone)) {
+          showError('Enter a valid phone number in international format, e.g. +254712345678.');
+          return;
+        }
+
+        try {
+          const res = await fetch('/api/v1/payment/initiate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              userName: NAME, userEmail: EMAIL, userPhone: phone,
+              amount: AMOUNT, paymentGateway: 'MPESA',
+              paymentType: 'ASSESSMENT', targetReference: TEST_CODE
+            })
+          });
+
+          if (!res.ok) {
+            const err = await res.json().catch(() => ({}));
+            showError(err.error || err.message || 'Could not start payment.');
+            return;
+          }
+
+          const data = await res.json();
+          startPolling(data.paymentReference);
+
+        } catch (e) {
+          showError('Could not reach the server. Check your connection.');
+        }
+      });
+
+      function startPolling(reference) {
+        methodPicker.classList.add('hidden');
+        mpesaPanel.classList.add('hidden');
+        paypalPanel.classList.add('hidden');
+        pendingPanel.classList.remove('hidden');
+
+        const interval = setInterval(async () => {
+          try {
+            const res = await fetch('/api/v1/payment/status/'
+                    + encodeURIComponent(reference));
+            if (!res.ok) return;
+            const data = await res.json();
+
+            if (data.status === 'COMPLETED') {
+              clearInterval(interval);
+              const token = data.bundleToken || data.accessToken;
+              window.location.href = data.bundleToken
+                      ? '/bundle/' + token
+                      : '/test/' + token;
+            } else if (data.status === 'FAILED' || data.status === 'CANCELLED') {
+              clearInterval(interval);
+              pendingPanel.classList.add('hidden');
+              methodPicker.classList.remove('hidden');
+              showError(data.failureReason || 'Payment was not completed.');
+            }
+          } catch (e) { /* retry next tick */ }
+        }, 3000);
+
+        setTimeout(() => {
+          clearInterval(interval);
+          pendingPanel.classList.add('hidden');
+          methodPicker.classList.remove('hidden');
+          showError('Payment timed out. Please try again.');
+        }, 180000);
+      }
+
+      document.getElementById('pay-paypal').addEventListener('click', async () => {
+        clearError();
+        try {
+          const res = await fetch('/api/v1/payment/initiate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              userName: NAME, userEmail: EMAIL,
+              userPhone: /*[[${pending != null ? pending.takerPhone() : ''}]]*/ '',
+              amount: AMOUNT, paymentGateway: 'PAYPAL',
+              paymentType: 'ASSESSMENT', targetReference: TEST_CODE
+            })
+          });
+
+          if (!res.ok) {
+            const err = await res.json().catch(() => ({}));
+            showError(err.error || err.message || 'Could not start PayPal payment.');
+            return;
+          }
+
+          const data = await res.json();
+          if (data.redirectUrl) window.location.href = data.redirectUrl;
+          else showError('PayPal did not return a redirect URL.');
+
+        } catch (e) {
+          showError('Could not reach the server. Check your connection.');
+        }
+      });
+    })();
+  </script>
+
+</div>
+</body>
+</html>

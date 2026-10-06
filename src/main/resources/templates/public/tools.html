@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      lang="en"
+      layout:decorate="~{layout/base-layout}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+        content="The Talent GPS assessment suite — four evidence-based instruments for learners, families, and institutions, by Dr. Wafula Robert Wekesa.">
+  <title>Assessment Tools</title>
+</head>
+
+<body>
+
+<div layout:fragment="content">
+
+  <!-- ============================================================
+       SECTION 1 — PAGE HEADER
+       ============================================================ -->
+  <section class="w-full bg-gradient-to-r from-royal-950 to-royal-900
+                    text-white py-14 px-6 md:px-12
+                    border-b border-gold-500/20">
+
+    <div class="max-w-7xl mx-auto">
+
+            <span class="text-xs font-semibold tracking-[0.2em] uppercase text-gold-400">
+                The Talent GPS
+            </span>
+
+      <h1 class="mt-4 text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight leading-tight">
+        Assessment Tools
+      </h1>
+
+      <div class="w-16 h-0.5 bg-gold-500 mt-6 mb-6"></div>
+
+      <p class="max-w-3xl text-sm sm:text-base leading-relaxed text-white/70">
+        Four scientifically grounded instruments drawn from Dr. Wafula's book
+        <em class="text-white/90 not-italic font-semibold">The Talent GPS</em> —
+        each scored against its own published framework and delivered with a
+        full interpretation report.
+      </p>
+
+      <nav aria-label="Breadcrumb" class="mt-6 text-xs sm:text-sm font-medium tracking-wide">
+        <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 text-white/60">
+          <li>
+            <a th:href="@{/}"
+               class="hover:text-gold-400 transition-colors duration-300
+                                  focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 rounded">
+              Home
+            </a>
+          </li>
+          <li aria-hidden="true" class="text-white/30">/</li>
+          <li>
+            <span class="text-gold-400 font-semibold" aria-current="page">Tools</span>
+          </li>
+        </ol>
+      </nav>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SECTION 2 — 4-COLUMN ASSESSMENT DIRECTORY
+       ============================================================ -->
+  <section class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-slate-50/60">
+    <div class="max-w-7xl mx-auto">
+
+      <!-- ============================================================
+     ALL-ACCESS BUNDLE — full-width premium card
+     ============================================================ -->
+      <div class="mb-10 bg-gradient-to-r from-royal-950 via-royal-900 to-royal-950
+            text-white rounded-3xl p-8 border-2 border-gold-500
+            relative overflow-hidden shadow-xl">
+
+        <!-- Decorative gold glow -->
+        <div class="absolute -top-32 -right-32 w-96 h-96 rounded-full
+                bg-gold-500/10 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-32 -left-32 w-96 h-96 rounded-full
+                bg-royal-800/30 blur-3xl pointer-events-none"></div>
+
+        <div class="relative grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+
+          <!-- Left: description -->
+          <div class="lg:col-span-2">
+
+            <span class="inline-flex items-center gap-2
+                         bg-gold-500/15 ring-1 ring-gold-500/40
+                         text-gold-400
+                         text-xs font-bold tracking-[0.2em] uppercase
+                         px-4 py-1.5 rounded-full">
+                Best Value · Save Ksh 300
+            </span>
+
+            <h2 class="mt-5 text-2xl sm:text-3xl md:text-4xl font-extrabold
+                       tracking-tight leading-tight">
+              Complete Your Assessment
+              <span class="text-gold-500">(4-in-1 Bundle)</span>
+            </h2>
+
+            <div class="w-16 h-0.5 bg-gold-500 mt-5 mb-6"></div>
+
+            <ul class="space-y-2.5 text-sm sm:text-base text-white/80">
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 mt-0.5 shrink-0 text-gold-500"
+                     fill="none" stroke="currentColor" stroke-width="2.5"
+                     viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M4.5 12.75l6 6 9-13.5"/>
+                </svg>
+                <span>Unlocks all four assessment instruments in one payment</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 mt-0.5 shrink-0 text-gold-500"
+                     fill="none" stroke="currentColor" stroke-width="2.5"
+                     viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M4.5 12.75l6 6 9-13.5"/>
+                </svg>
+                <span>Guided sequential order — from temperament through career interest</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 mt-0.5 shrink-0 text-gold-500"
+                     fill="none" stroke="currentColor" stroke-width="2.5"
+                     viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M4.5 12.75l6 6 9-13.5"/>
+                </svg>
+                <span>Full interpretation report dispatched for each completed test</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 mt-0.5 shrink-0 text-gold-500"
+                     fill="none" stroke="currentColor" stroke-width="2.5"
+                     viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M4.5 12.75l6 6 9-13.5"/>
+                </svg>
+                <span>One private bundle link — take them at your own pace</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Right: price + CTA -->
+          <div class="lg:col-span-1 text-center lg:text-right">
+
+            <div class="inline-block text-center lg:text-right">
+                <span class="text-xs font-bold uppercase tracking-wider text-gold-400">
+                    Package Price
+                </span>
+
+              <p class="mt-2 text-4xl sm:text-5xl font-black
+                          text-gold-500 tracking-tight leading-none">
+                Ksh 1,700
+              </p>
+
+              <p class="mt-2 text-xs text-white/50 line-through">
+                Ksh 2,000 when bought individually
+              </p>
+            </div>
+
+            <a th:href="@{/checkout(test='BUNDLE')}"
+               class="mt-6 inline-flex items-center justify-center gap-2 w-full
+                      px-7 py-4 rounded-xl text-sm font-bold
+                      bg-gold-500 text-royal-950
+                      hover:bg-gold-400 hover:shadow-lg hover:shadow-gold-500/40
+                      hover:scale-[1.02] active:scale-100
+                      focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2 focus-visible:ring-offset-royal-950
+                      transition-all duration-300 ease-out">
+              Unlock All Assessments Now &rarr;
+            </a>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
+
+
+        <!-- ============================================================
+             CARD 1 — Temperament Test Blend
+             ============================================================ -->
+        <article class="relative bg-white border border-slate-200 p-8 rounded-2xl shadow-sm
+                                flex flex-col justify-between
+                                hover:shadow-md hover:border-gold-500/40
+                                transition-all duration-300">
+
+          <!-- Price badge -->
+          <span class="absolute top-5 right-5
+                                 inline-flex items-center justify-center
+                                 bg-gold-500 text-royal-950 text-xs font-black
+                                 tracking-wider uppercase
+                                 px-3 py-1.5 rounded-full
+                                 shadow-sm shadow-gold-500/30">
+                        Ksh 500
+                    </span>
+
+          <div>
+                        <span class="text-xs font-semibold tracking-[0.15em] uppercase text-gold-600">
+                            Blend Profile
+                        </span>
+
+            <h2 class="mt-3 text-lg font-bold text-royal-950 leading-snug">
+              Temperament Test Blend
+            </h2>
+
+            <p class="mt-3 text-sm leading-relaxed text-slate-600">
+              Maps a learner's full percentage spectrum across the four
+              classical temperaments — Sanguine, Choleric, Melancholic,
+              and Phlegmatic.
+            </p>
+
+            <ul class="mt-5 space-y-2.5 text-sm text-slate-600">
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 mt-0.5 shrink-0 text-gold-500"
+                     fill="none" stroke="currentColor" stroke-width="2.5"
+                     viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M4.5 12.75l6 6 9-13.5"/>
+                </svg>
+                <span>Identifies your primary &amp; secondary temperament blend</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 mt-0.5 shrink-0 text-gold-500"
+                     fill="none" stroke="currentColor" stroke-width="2.5"
+                     viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M4.5 12.75l6 6 9-13.5"/>
+                </svg>
+                <span>Reveals natural strengths &amp; stress responses</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 mt-0.5 shrink-0 text-gold-500"
+                     fill="none" stroke="currentColor" stroke-width="2.5"
+                     viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M4.5 12.75l6 6 9-13.5"/>
+                </svg>
+                <span>Guides career, ministry &amp; relationship fit</span>
+              </li>
+            </ul>
+          </div>
+
+          <a th:href="@{/checkout(test='TEMPERAMENT')}"
+             class="mt-8 inline-flex items-center justify-center gap-2 w-full
+                              px-5 py-3.5 rounded-xl text-sm font-bold
+                              bg-royal-900 text-white
+                              hover:bg-royal-800 hover:text-gold-400
+                              hover:shadow-lg hover:shadow-royal-900/25
+                              focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2
+                              transition-all duration-300">
+            Unlock Test via M-Pesa
+          </a>
+        </article>
+
+
+        <!-- ============================================================
+             CARD 2 — Cognitive IQ Reasoning Assessment
+             ============================================================ -->
+        <article class="relative bg-white border border-slate-200 p-8 rounded-2xl shadow-sm
+                                flex flex-col justify-between
+                                hover:shadow-md hover:border-gold-500/40
+                                transition-all duration-300">
+
+                    <span class="absolute top-5 right-5
+                                 inline-flex items-center justify-center
+                                 bg-gold-500 text-royal-950 text-xs font-black
+                                 tracking-wider uppercase
+                                 px-3 py-1.5 rounded-full
+                                 shadow-sm shadow-gold-500/30">
+                        Ksh 500
+                    </span>
+
+          <div>
+                        <span class="text-xs font-semibold tracking-[0.15em] uppercase text-gold-600">
+                            Cognitive
+                        </span>
+
+            <h2 class="mt-3 text-lg font-bold text-royal-950 leading-snug">
+              Cognitive IQ Reasoning Assessment
+            </h2>
+
+            <p class="mt-3 text-sm leading-relaxed text-slate-600">
+              A right-answer scored measure of abstract reasoning,
+              problem-solving, and pattern recognition ability.
+            </p>
+
+            <ul class="mt-5 space-y-2.5 text-sm text-slate-600">
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 mt-0.5 shrink-0 text-gold-500"
+                     fill="none" stroke="currentColor" stroke-width="2.5"
+                     viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M4.5 12.75l6 6 9-13.5"/>
+                </svg>
+                <span>Measures fluid reasoning &amp; problem-solving</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 mt-0.5 shrink-0 text-gold-500"
+                     fill="none" stroke="currentColor" stroke-width="2.5"
+                     viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M4.5 12.75l6 6 9-13.5"/>
+                </svg>
+                <span>Benchmarks analytical &amp; abstract capacity</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 mt-0.5 shrink-0 text-gold-500"
+                     fill="none" stroke="currentColor" stroke-width="2.5"
+                     viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M4.5 12.75l6 6 9-13.5"/>
+                </svg>
+                <span>Informs academic placement &amp; learning support</span>
+              </li>
+            </ul>
+          </div>
+
+          <a th:href="@{/checkout(test='IQ')}"
+             class="mt-8 inline-flex items-center justify-center gap-2 w-full
+                              px-5 py-3.5 rounded-xl text-sm font-bold
+                              bg-royal-900 text-white
+                              hover:bg-royal-800 hover:text-gold-400
+                              hover:shadow-lg hover:shadow-royal-900/25
+                              focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2
+                              transition-all duration-300">
+            Unlock Test via M-Pesa
+          </a>
+        </article>
+
+
+        <!-- ============================================================
+             CARD 3 — Career Interest Profiler (RIASEC)
+             ============================================================ -->
+        <article class="relative bg-white border border-slate-200 p-8 rounded-2xl shadow-sm
+                                flex flex-col justify-between
+                                hover:shadow-md hover:border-gold-500/40
+                                transition-all duration-300">
+
+                    <span class="absolute top-5 right-5
+                                 inline-flex items-center justify-center
+                                 bg-gold-500 text-royal-950 text-xs font-black
+                                 tracking-wider uppercase
+                                 px-3 py-1.5 rounded-full
+                                 shadow-sm shadow-gold-500/30">
+                        Ksh 500
+                    </span>
+
+          <div>
+                        <span class="text-xs font-semibold tracking-[0.15em] uppercase text-gold-600">
+                            Vocational
+                        </span>
+
+            <h2 class="mt-3 text-lg font-bold text-royal-950 leading-snug">
+              Career Interest Profiler
+            </h2>
+            <p class="mt-1 text-xs font-semibold tracking-wide text-slate-500">
+              RIASEC Model
+            </p>
+
+            <p class="mt-3 text-sm leading-relaxed text-slate-600">
+              Holland's six-category model — Realistic, Investigative,
+              Artistic, Social, Enterprising, Conventional — mapped to
+              Kenyan CBC pathway routes.
+            </p>
+
+            <ul class="mt-5 space-y-2.5 text-sm text-slate-600">
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 mt-0.5 shrink-0 text-gold-500"
+                     fill="none" stroke="currentColor" stroke-width="2.5"
+                     viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M4.5 12.75l6 6 9-13.5"/>
+                </svg>
+                <span>Surfaces your top 2 career pathways</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 mt-0.5 shrink-0 text-gold-500"
+                     fill="none" stroke="currentColor" stroke-width="2.5"
+                     viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M4.5 12.75l6 6 9-13.5"/>
+                </svg>
+                <span>Aligns interests to CBC senior-school tracks</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 mt-0.5 shrink-0 text-gold-500"
+                     fill="none" stroke="currentColor" stroke-width="2.5"
+                     viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M4.5 12.75l6 6 9-13.5"/>
+                </svg>
+                <span>Reduces misaligned course &amp; career choices</span>
+              </li>
+            </ul>
+          </div>
+
+          <a th:href="@{/checkout(test='CAREER')}"
+             class="mt-8 inline-flex items-center justify-center gap-2 w-full
+                              px-5 py-3.5 rounded-xl text-sm font-bold
+                              bg-royal-900 text-white
+                              hover:bg-royal-800 hover:text-gold-400
+                              hover:shadow-lg hover:shadow-royal-900/25
+                              focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2
+                              transition-all duration-300">
+            Unlock Test via M-Pesa
+          </a>
+        </article>
+
+
+        <!-- ============================================================
+             CARD 4 — Introversion / Extroversion Spectrum
+             ============================================================ -->
+        <article class="relative bg-white border border-slate-200 p-8 rounded-2xl shadow-sm
+                                flex flex-col justify-between
+                                hover:shadow-md hover:border-gold-500/40
+                                transition-all duration-300">
+
+                    <span class="absolute top-5 right-5
+                                 inline-flex items-center justify-center
+                                 bg-gold-500 text-royal-950 text-xs font-black
+                                 tracking-wider uppercase
+                                 px-3 py-1.5 rounded-full
+                                 shadow-sm shadow-gold-500/30">
+                        Ksh 500
+                    </span>
+
+          <div>
+                        <span class="text-xs font-semibold tracking-[0.15em] uppercase text-gold-600">
+                            Social Orientation
+                        </span>
+
+            <h2 class="mt-3 text-lg font-bold text-royal-950 leading-snug">
+              Introversion / Extroversion Spectrum
+            </h2>
+
+            <p class="mt-3 text-sm leading-relaxed text-slate-600">
+              A single-scale percentage split derived from the International
+              Personality Item Pool's Extraversion markers.
+            </p>
+
+            <ul class="mt-5 space-y-2.5 text-sm text-slate-600">
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 mt-0.5 shrink-0 text-gold-500"
+                     fill="none" stroke="currentColor" stroke-width="2.5"
+                     viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M4.5 12.75l6 6 9-13.5"/>
+                </svg>
+                <span>Reveals your social energy orientation</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 mt-0.5 shrink-0 text-gold-500"
+                     fill="none" stroke="currentColor" stroke-width="2.5"
+                     viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M4.5 12.75l6 6 9-13.5"/>
+                </svg>
+                <span>Explains concentration &amp; recharge patterns</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 mt-0.5 shrink-0 text-gold-500"
+                     fill="none" stroke="currentColor" stroke-width="2.5"
+                     viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M4.5 12.75l6 6 9-13.5"/>
+                </svg>
+                <span>Guides study, leadership &amp; teamwork styles</span>
+              </li>
+            </ul>
+          </div>
+
+          <a th:href="@{/checkout(test='IPIP')}"
+             class="mt-8 inline-flex items-center justify-center gap-2 w-full
+                              px-5 py-3.5 rounded-xl text-sm font-bold
+                              bg-royal-900 text-white
+                              hover:bg-royal-800 hover:text-gold-400
+                              hover:shadow-lg hover:shadow-royal-900/25
+                              focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2
+                              transition-all duration-300">
+            Unlock Test via M-Pesa
+          </a>
+        </article>
+
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SECTION 3 — TRUST / REASSURANCE STRIP
+       ============================================================ -->
+  <section class="bg-white border-t border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+
+        <div>
+          <div class="inline-flex items-center justify-center w-11 h-11 rounded-lg
+                                bg-royal-50 text-royal-800 mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75"
+                 viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <h3 class="text-sm font-bold uppercase tracking-wider text-royal-950">
+            Evidence-Based Content
+          </h3>
+          <p class="mt-2 text-sm text-slate-500 leading-relaxed">
+            Items grounded in published psychological frameworks, not
+            pop-psychology quizzes.
+          </p>
+        </div>
+
+        <div>
+          <div class="inline-flex items-center justify-center w-11 h-11 rounded-lg
+                                bg-royal-50 text-royal-800 mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75"
+                 viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/>
+            </svg>
+          </div>
+          <h3 class="text-sm font-bold uppercase tracking-wider text-royal-950">
+            Private Access Links
+          </h3>
+          <p class="mt-2 text-sm text-slate-500 leading-relaxed">
+            Each attempt is unlocked by a unique, unguessable link —
+            no public exposure of your results.
+          </p>
+        </div>
+
+        <div>
+          <div class="inline-flex items-center justify-center w-11 h-11 rounded-lg
+                                bg-royal-50 text-royal-800 mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75"
+                 viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3"/>
+            </svg>
+          </div>
+          <h3 class="text-sm font-bold uppercase tracking-wider text-royal-950">
+            Instant Delivery
+          </h3>
+          <p class="mt-2 text-sm text-slate-500 leading-relaxed">
+            Your access link is emailed and SMS'd the moment your M-Pesa
+            payment is confirmed.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,1732 @@
+{
+  "testCode": "REASONING_MIXED_44",
+  "testName": "Reasoning & Pattern Recognition Test",
+  "description": "An original, wholly independently-created reasoning test spanning 4 domains, mirroring ICAR's own multi-domain structure (Letter/Number Series, Matrix Reasoning, Verbal Reasoning, Rotation)",
+  "scoringStrategy": "binary-correct-count",
+  "itemFormat": "Split, Google-Forms-style delivery: each question has promptType ('image' or 'text'), a prompt (promptSvg for VISUAL items, promptText for VERBAL/NUMERICAL/LOGICAL items), and an 'options' array of exactly 6 entries (id A-F), each either {id, svg} or {id, text} matching optionType. correctOptionIndex/correctOptionId are for scoring only and must be withheld from any question-delivery API response.",
+  "domains": [
+    "VISUAL",
+    "VERBAL",
+    "NUMERICAL",
+    "LOGICAL"
+  ],
+  "administrationNote": "Item order follows an ICAR/MaRs-IB-style structure: difficulty ramps once across the whole test (easy tier -> medium tier -> hard tier), with all categories interleaved within each tier. Difficulty tiers are DESIGN-TIME estimates, not empirical p-values -- re-validate against real pass rates once enough attempts exist.",
+  "questions": [
+    {
+      "order": 1,
+      "category": "ROTATION",
+      "difficulty": "easy",
+      "promptType": "image",
+      "promptSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 160\" width=\"520\" height=\"160\"><rect width=\"520\" height=\"160\" fill=\"white\"/><rect x=\"33.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#CCCCCC\" stroke-width=\"2\" fill=\"none\"/><clipPath id=\"clip1\"><rect x=\"33.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip1)\"><polygon points=\"83.00,40.90 116.86,99.55 49.14,99.55\" stroke=\"#1B3F8B\" stroke-width=\"4\" fill=\"#1B3F8B\" fill-opacity=\"1.0\"/></g><rect x=\"151.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#CCCCCC\" stroke-width=\"2\" fill=\"none\"/><clipPath id=\"clip2\"><rect x=\"151.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip2)\"><polygon points=\"240.10,80.00 181.45,113.86 181.45,46.14\" stroke=\"#1B3F8B\" stroke-width=\"4\" fill=\"#1B3F8B\" fill-opacity=\"1.0\"/></g><rect x=\"269.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#CCCCCC\" stroke-width=\"2\" fill=\"none\"/><clipPath id=\"clip3\"><rect x=\"269.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip3)\"><polygon points=\"319.00,119.10 285.14,60.45 352.86,60.45\" stroke=\"#1B3F8B\" stroke-width=\"4\" fill=\"#1B3F8B\" fill-opacity=\"1.0\"/></g><rect x=\"387.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#999999\" stroke-width=\"2\" fill=\"none\" stroke-dasharray=\"6,5\"/><text x=\"437.0\" y=\"92.0\" font-size=\"46\" font-family=\"Arial\" text-anchor=\"middle\" fill=\"#999999\">?</text></svg>",
+      "optionType": "image",
+      "options": [
+        {
+          "id": "A",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip4\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip4)\"><polygon points=\"99.10,60.00 40.45,93.86 40.45,26.14\" stroke=\"#1B3F8B\" stroke-width=\"4\" fill=\"#1B3F8B\" fill-opacity=\"1.0\"/></g></svg>"
+        },
+        {
+          "id": "B",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip5\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip5)\"><polygon points=\"99.10,60.00 40.45,93.86 40.45,26.14\" stroke=\"#1B3F8B\" stroke-width=\"4\" fill=\"#1B3F8B\" fill-opacity=\"1.0\"/></g></svg>"
+        },
+        {
+          "id": "C",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip6\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip6)\"><polygon points=\"20.90,60.00 79.55,26.14 79.55,93.86\" stroke=\"#1B3F8B\" stroke-width=\"4\" fill=\"#1B3F8B\" fill-opacity=\"1.0\"/></g></svg>"
+        },
+        {
+          "id": "D",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip7\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip7)\"><polygon points=\"20.90,60.00 79.55,26.14 79.55,93.86\" stroke=\"#B8860B\" stroke-width=\"4\" fill=\"#B8860B\" fill-opacity=\"1.0\"/></g></svg>"
+        },
+        {
+          "id": "E",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip8\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip8)\"><polygon points=\"60.00,20.90 93.86,79.55 26.14,79.55\" stroke=\"#1B3F8B\" stroke-width=\"4\" fill=\"#1B3F8B\" fill-opacity=\"1.0\"/></g></svg>"
+        },
+        {
+          "id": "F",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip9\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip9)\"><polygon points=\"60.00,99.10 26.14,40.45 93.86,40.45\" stroke=\"#1B3F8B\" stroke-width=\"4\" fill=\"#1B3F8B\" fill-opacity=\"1.0\"/></g></svg>"
+        }
+      ],
+      "correctOptionIndex": 2,
+      "correctOptionId": "C",
+      "internalRuleNote": "shape=triangle, step=90deg, answer=3*step",
+      "domain": "VISUAL",
+      "difficultyTier": 1
+    },
+    {
+      "order": 2,
+      "category": "VERBAL_ANALOGY",
+      "difficulty": "easy",
+      "promptType": "text",
+      "promptText": "Hot is to Cold as Up is to ___?",
+      "optionType": "text",
+      "options": [
+        {
+          "id": "A",
+          "text": "Sideways"
+        },
+        {
+          "id": "B",
+          "text": "High"
+        },
+        {
+          "id": "C",
+          "text": "Down"
+        },
+        {
+          "id": "D",
+          "text": "Low"
+        },
+        {
+          "id": "E",
+          "text": "Far"
+        },
+        {
+          "id": "F",
+          "text": "Warm"
+        }
+      ],
+      "correctOptionIndex": 2,
+      "correctOptionId": "C",
+      "internalRuleNote": "opposite pairs",
+      "domain": "VERBAL",
+      "difficultyTier": 1
+    },
+    {
+      "order": 3,
+      "category": "NUMBER_SERIES",
+      "difficulty": "easy",
+      "promptType": "text",
+      "promptText": "2, 4, 6, 8, ?",
+      "optionType": "text",
+      "options": [
+        {
+          "id": "A",
+          "text": "11"
+        },
+        {
+          "id": "B",
+          "text": "6"
+        },
+        {
+          "id": "C",
+          "text": "9"
+        },
+        {
+          "id": "D",
+          "text": "-10"
+        },
+        {
+          "id": "E",
+          "text": "10"
+        },
+        {
+          "id": "F",
+          "text": "12"
+        }
+      ],
+      "correctOptionIndex": 4,
+      "correctOptionId": "E",
+      "internalRuleNote": "+2 each step",
+      "domain": "NUMERICAL",
+      "difficultyTier": 1
+    },
+    {
+      "order": 4,
+      "category": "REFLECTION",
+      "difficulty": "easy",
+      "promptType": "image",
+      "promptSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 160\" width=\"520\" height=\"160\"><rect width=\"520\" height=\"160\" fill=\"white\"/><rect x=\"33.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#CCCCCC\" stroke-width=\"2\" fill=\"none\"/><clipPath id=\"clip55\"><rect x=\"33.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip55)\"><polygon points=\"49.00,68.10 88.10,68.10 88.10,56.20 117.00,80.00 88.10,103.80 88.10,91.90 49.00,91.90\" stroke=\"#2E7D32\" stroke-width=\"4\" fill=\"#2E7D32\" fill-opacity=\"1.0\"/></g><rect x=\"151.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#CCCCCC\" stroke-width=\"2\" fill=\"none\"/><clipPath id=\"clip56\"><rect x=\"151.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip56)\"><polygon points=\"235.00,91.90 195.90,91.90 195.90,103.80 167.00,80.00 195.90,56.20 195.90,68.10 235.00,68.10\" stroke=\"#2E7D32\" stroke-width=\"4\" fill=\"#2E7D32\" fill-opacity=\"1.0\"/></g><rect x=\"269.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#CCCCCC\" stroke-width=\"2\" fill=\"none\"/><clipPath id=\"clip57\"><rect x=\"269.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip57)\"><polygon points=\"285.00,68.10 324.10,68.10 324.10,56.20 353.00,80.00 324.10,103.80 324.10,91.90 285.00,91.90\" stroke=\"#2E7D32\" stroke-width=\"4\" fill=\"#2E7D32\" fill-opacity=\"1.0\"/></g><rect x=\"387.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#999999\" stroke-width=\"2\" fill=\"none\" stroke-dasharray=\"6,5\"/><text x=\"437.0\" y=\"92.0\" font-size=\"46\" font-family=\"Arial\" text-anchor=\"middle\" fill=\"#999999\">?</text></svg>",
+      "optionType": "image",
+      "options": [
+        {
+          "id": "A",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip58\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip58)\"><polygon points=\"26.00,48.10 65.10,48.10 65.10,36.20 94.00,60.00 65.10,83.80 65.10,71.90 26.00,71.90\" stroke=\"#2E7D32\" stroke-width=\"4\" fill=\"#2E7D32\" fill-opacity=\"1.0\"/></g></svg>"
+        },
+        {
+          "id": "B",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip59\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip59)\"><polygon points=\"26.00,48.10 65.10,48.10 65.10,36.20 94.00,60.00 65.10,83.80 65.10,71.90 26.00,71.90\" stroke=\"#2E7D32\" stroke-width=\"4\" fill=\"#2E7D32\" fill-opacity=\"1.0\"/></g></svg>"
+        },
+        {
+          "id": "C",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip60\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip60)\"><polygon points=\"48.10,94.00 48.10,54.90 36.20,54.90 60.00,26.00 83.80,54.90 71.90,54.90 71.90,94.00\" stroke=\"#2E7D32\" stroke-width=\"4\" fill=\"#2E7D32\" fill-opacity=\"1.0\"/></g></svg>"
+        },
+        {
+          "id": "D",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip61\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip61)\"><polygon points=\"94.00,71.90 54.90,71.90 54.90,83.80 26.00,60.00 54.90,36.20 54.90,48.10 94.00,48.10\" stroke=\"#B8860B\" stroke-width=\"4\" fill=\"#B8860B\" fill-opacity=\"1.0\"/></g></svg>"
+        },
+        {
+          "id": "E",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip62\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip62)\"><polygon points=\"26.00,48.10 65.10,48.10 65.10,36.20 94.00,60.00 65.10,83.80 65.10,71.90 26.00,71.90\" stroke=\"#2E7D32\" stroke-width=\"4\" fill=\"#2E7D32\" fill-opacity=\"1.0\"/></g></svg>"
+        },
+        {
+          "id": "F",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip63\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip63)\"><polygon points=\"94.00,71.90 54.90,71.90 54.90,83.80 26.00,60.00 54.90,36.20 54.90,48.10 94.00,48.10\" stroke=\"#2E7D32\" stroke-width=\"4\" fill=\"#2E7D32\" fill-opacity=\"1.0\"/></g></svg>"
+        }
+      ],
+      "correctOptionIndex": 5,
+      "correctOptionId": "F",
+      "internalRuleNote": "period=2, rotations=[0, 180, 0, 180]",
+      "domain": "VISUAL",
+      "difficultyTier": 1
+    },
+    {
+      "order": 5,
+      "category": "ODD_ONE_OUT",
+      "difficulty": "easy",
+      "promptType": "text",
+      "promptText": "Which word does NOT belong with the others?\nMango, Banana, Orange, Pineapple, Grape, Carrot",
+      "optionType": "text",
+      "options": [
+        {
+          "id": "A",
+          "text": "Mango"
+        },
+        {
+          "id": "B",
+          "text": "Pineapple"
+        },
+        {
+          "id": "C",
+          "text": "Carrot"
+        },
+        {
+          "id": "D",
+          "text": "Orange"
+        },
+        {
+          "id": "E",
+          "text": "Grape"
+        },
+        {
+          "id": "F",
+          "text": "Banana"
+        }
+      ],
+      "correctOptionIndex": 2,
+      "correctOptionId": "C",
+      "internalRuleNote": "5 fruits + 1 vegetable",
+      "domain": "VERBAL",
+      "difficultyTier": 1
+    },
+    {
+      "order": 6,
+      "category": "LETTER_SERIES",
+      "difficulty": "easy",
+      "promptType": "text",
+      "promptText": "A, C, E, G, ?",
+      "optionType": "text",
+      "options": [
+        {
+          "id": "A",
+          "text": "J"
+        },
+        {
+          "id": "B",
+          "text": "G"
+        },
+        {
+          "id": "C",
+          "text": "P"
+        },
+        {
+          "id": "D",
+          "text": "N"
+        },
+        {
+          "id": "E",
+          "text": "H"
+        },
+        {
+          "id": "F",
+          "text": "I"
+        }
+      ],
+      "correctOptionIndex": 5,
+      "correctOptionId": "F",
+      "internalRuleNote": "skip 1 letter each step (A,C,E,G,-> I)",
+      "domain": "NUMERICAL",
+      "difficultyTier": 1
+    },
+    {
+      "order": 7,
+      "category": "GRID_3X3",
+      "difficulty": "easy",
+      "promptType": "image",
+      "promptSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 360\" width=\"360\" height=\"360\"><rect width=\"360\" height=\"360\" fill=\"white\"/><rect x=\"12.0\" y=\"12.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#CCCCCC\" stroke-width=\"2\" fill=\"none\"/><clipPath id=\"clip100\"><rect x=\"12.0\" y=\"12.0\" width=\"100\" height=\"100\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip100)\"><polygon points=\"62.00,27.50 91.88,79.25 32.12,79.25\" stroke=\"#1B3F8B\" stroke-width=\"4\" fill=\"#1B3F8B\" fill-opacity=\"1.0\"/></g><rect x=\"130.0\" y=\"12.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#CCCCCC\" stroke-width=\"2\" fill=\"none\"/><clipPath id=\"clip101\"><rect x=\"130.0\" y=\"12.0\" width=\"100\" height=\"100\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip101)\"><polygon points=\"180.00,27.50 187.94,51.08 212.81,51.34 192.84,66.17 200.28,89.91 180.00,75.50 159.72,89.91 167.16,66.17 147.19,51.34 172.06,51.08\" stroke=\"#B8860B\" stroke-width=\"4\" fill=\"#B8860B\" fill-opacity=\"1.0\"/></g><rect x=\"248.0\" y=\"12.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#CCCCCC\" stroke-width=\"2\" fill=\"none\"/><clipPath id=\"clip102\"><rect x=\"248.0\" y=\"12.0\" width=\"100\" height=\"100\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip102)\"><polygon points=\"298.00,32.00 326.53,52.73 315.63,86.27 280.37,86.27 269.47,52.73\" stroke=\"#2E7D32\" stroke-width=\"4\" fill=\"#2E7D32\" fill-opacity=\"1.0\"/></g><rect x=\"12.0\" y=\"130.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#CCCCCC\" stroke-width=\"2\" fill=\"none\"/><clipPath id=\"clip103\"><rect x=\"12.0\" y=\"130.0\" width=\"100\" height=\"100\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip103)\"><polygon points=\"96.50,180.00 44.75,209.88 44.75,150.12\" stroke=\"#1B3F8B\" stroke-width=\"4\" fill=\"#1B3F8B\" fill-opacity=\"1.0\"/></g><rect x=\"130.0\" y=\"130.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#CCCCCC\" stroke-width=\"2\" fill=\"none\"/><clipPath id=\"clip104\"><rect x=\"130.0\" y=\"130.0\" width=\"100\" height=\"100\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip104)\"><polygon points=\"214.50,180.00 190.92,187.94 190.66,212.81 175.83,192.84 152.09,200.28 166.50,180.00 152.09,159.72 175.83,167.16 190.66,147.19 190.92,172.06\" stroke=\"#B8860B\" stroke-width=\"4\" fill=\"#B8860B\" fill-opacity=\"1.0\"/></g><rect x=\"248.0\" y=\"130.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#CCCCCC\" stroke-width=\"2\" fill=\"none\"/><clipPath id=\"clip105\"><rect x=\"248.0\" y=\"130.0\" width=\"100\" height=\"100\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip105)\"><polygon points=\"328.00,180.00 307.27,208.53 273.73,197.63 273.73,162.37 307.27,151.47\" stroke=\"#2E7D32\" stroke-width=\"4\" fill=\"#2E7D32\" fill-opacity=\"1.0\"/></g><rect x=\"12.0\" y=\"248.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#CCCCCC\" stroke-width=\"2\" fill=\"none\"/><clipPath id=\"clip106\"><rect x=\"12.0\" y=\"248.0\" width=\"100\" height=\"100\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip106)\"><polygon points=\"62.00,332.50 32.12,280.75 91.88,280.75\" stroke=\"#1B3F8B\" stroke-width=\"4\" fill=\"#1B3F8B\" fill-opacity=\"1.0\"/></g><rect x=\"130.0\" y=\"248.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#CCCCCC\" stroke-width=\"2\" fill=\"none\"/><clipPath id=\"clip107\"><rect x=\"130.0\" y=\"248.0\" width=\"100\" height=\"100\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip107)\"><polygon points=\"180.00,332.50 172.06,308.92 147.19,308.66 167.16,293.83 159.72,270.09 180.00,284.50 200.28,270.09 192.84,293.83 212.81,308.66 187.94,308.92\" stroke=\"#B8860B\" stroke-width=\"4\" fill=\"#B8860B\" fill-opacity=\"1.0\"/></g><rect x=\"248.0\" y=\"248.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#999999\" stroke-width=\"2\" fill=\"none\" stroke-dasharray=\"6,5\"/><text x=\"298.0\" y=\"310.0\" font-size=\"40\" font-family=\"Arial\" text-anchor=\"middle\" fill=\"#999999\">?</text></svg>",
+      "optionType": "image",
+      "options": [
+        {
+          "id": "A",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip108\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip108)\"><polygon points=\"94.50,60.00 70.92,67.94 70.66,92.81 55.83,72.84 32.09,80.28 46.50,60.00 32.09,39.72 55.83,47.16 70.66,27.19 70.92,52.06\" stroke=\"#B8860B\" stroke-width=\"4\" fill=\"#B8860B\" fill-opacity=\"1.0\"/></g></svg>"
+        },
+        {
+          "id": "B",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip109\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip109)\"><polygon points=\"60.00,30.00 88.53,50.73 77.63,84.27 42.37,84.27 31.47,50.73\" stroke=\"#2E7D32\" stroke-width=\"4\" fill=\"#2E7D32\" fill-opacity=\"1.0\"/></g></svg>"
+        },
+        {
+          "id": "C",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip110\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip110)\"><polygon points=\"60.00,94.50 30.12,42.75 89.88,42.75\" stroke=\"#1B3F8B\" stroke-width=\"4\" fill=\"#1B3F8B\" fill-opacity=\"1.0\"/></g></svg>"
+        },
+        {
+          "id": "D",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip111\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip111)\"><polygon points=\"60.00,90.00 31.47,69.27 42.37,35.73 77.63,35.73 88.53,69.27\" stroke=\"#2E7D32\" stroke-width=\"4\" fill=\"#2E7D32\" fill-opacity=\"1.0\"/></g></svg>"
+        },
+        {
+          "id": "E",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip112\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip112)\"><polygon points=\"30.00,60.00 50.73,31.47 84.27,42.37 84.27,77.63 50.73,88.53\" stroke=\"#2E7D32\" stroke-width=\"4\" fill=\"#2E7D32\" fill-opacity=\"1.0\"/></g></svg>"
+        },
+        {
+          "id": "F",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip113\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip113)\"><polygon points=\"60.00,90.00 31.47,69.27 42.37,35.73 77.63,35.73 88.53,69.27\" stroke=\"#B8860B\" stroke-width=\"4\" fill=\"#B8860B\" fill-opacity=\"1.0\"/></g></svg>"
+        }
+      ],
+      "correctOptionIndex": 3,
+      "correctOptionId": "D",
+      "internalRuleNote": "col->shape/color=[('triangle', '#1B3F8B'), ('star', '#B8860B'), ('pentagon', '#2E7D32')], row->rotation step=90",
+      "domain": "VISUAL",
+      "difficultyTier": 1
+    },
+    {
+      "order": 8,
+      "category": "LOGICAL_DEDUCTION",
+      "difficulty": "easy",
+      "promptType": "text",
+      "promptText": "All birds can fly. A sparrow is a bird. Can a sparrow fly?",
+      "optionType": "text",
+      "options": [
+        {
+          "id": "A",
+          "text": "Only at night"
+        },
+        {
+          "id": "B",
+          "text": "Yes"
+        },
+        {
+          "id": "C",
+          "text": "Only in summer"
+        },
+        {
+          "id": "D",
+          "text": "Maybe"
+        },
+        {
+          "id": "E",
+          "text": "Not enough information"
+        },
+        {
+          "id": "F",
+          "text": "No"
+        }
+      ],
+      "correctOptionIndex": 1,
+      "correctOptionId": "B",
+      "internalRuleNote": "simple valid syllogism",
+      "domain": "LOGICAL",
+      "difficultyTier": 1
+    },
+    {
+      "order": 9,
+      "category": "SHADING_CYCLE",
+      "difficulty": "easy",
+      "promptType": "image",
+      "promptSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 160\" width=\"520\" height=\"160\"><rect width=\"520\" height=\"160\" fill=\"white\"/><rect x=\"33.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#CCCCCC\" stroke-width=\"2\" fill=\"none\"/><clipPath id=\"clip184\"><rect x=\"33.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip184)\"><circle cx=\"83.0\" cy=\"80.0\" r=\"34\" stroke=\"#1B3F8B\" stroke-width=\"4\" fill=\"white\" fill-opacity=\"1.0\"/></g><rect x=\"151.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#CCCCCC\" stroke-width=\"2\" fill=\"none\"/><clipPath id=\"clip185\"><rect x=\"151.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip185)\"><circle cx=\"201.0\" cy=\"80.0\" r=\"34\" stroke=\"#1B3F8B\" stroke-width=\"4\" fill=\"#1B3F8B\" fill-opacity=\"0.45\"/></g><rect x=\"269.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#CCCCCC\" stroke-width=\"2\" fill=\"none\"/><clipPath id=\"clip186\"><rect x=\"269.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip186)\"><circle cx=\"319.0\" cy=\"80.0\" r=\"34\" stroke=\"#1B3F8B\" stroke-width=\"4\" fill=\"#1B3F8B\" fill-opacity=\"1.0\"/></g><rect x=\"387.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#999999\" stroke-width=\"2\" fill=\"none\" stroke-dasharray=\"6,5\"/><text x=\"437.0\" y=\"92.0\" font-size=\"46\" font-family=\"Arial\" text-anchor=\"middle\" fill=\"#999999\">?</text></svg>",
+      "optionType": "image",
+      "options": [
+        {
+          "id": "A",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip187\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip187)\"><circle cx=\"60.0\" cy=\"60.0\" r=\"34\" stroke=\"#1B3F8B\" stroke-width=\"4\" fill=\"white\" fill-opacity=\"1.0\"/></g></svg>"
+        },
+        {
+          "id": "B",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip188\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip188)\"><circle cx=\"60.0\" cy=\"60.0\" r=\"34\" stroke=\"#1B3F8B\" stroke-width=\"4\" fill=\"#1B3F8B\" fill-opacity=\"0.45\"/></g></svg>"
+        },
+        {
+          "id": "C",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip189\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip189)\"><circle cx=\"60.0\" cy=\"60.0\" r=\"34\" stroke=\"#1B3F8B\" stroke-width=\"4\" fill=\"white\" fill-opacity=\"1.0\"/></g></svg>"
+        },
+        {
+          "id": "D",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip190\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip190)\"><circle cx=\"60.0\" cy=\"60.0\" r=\"23.799999999999997\" stroke=\"#1B3F8B\" stroke-width=\"4\" fill=\"white\" fill-opacity=\"1.0\"/></g></svg>"
+        },
+        {
+          "id": "E",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip191\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip191)\"><circle cx=\"60.0\" cy=\"60.0\" r=\"34\" stroke=\"#B8860B\" stroke-width=\"4\" fill=\"white\" fill-opacity=\"1.0\"/></g></svg>"
+        },
+        {
+          "id": "F",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip192\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip192)\"><circle cx=\"60.0\" cy=\"60.0\" r=\"34\" stroke=\"#1B3F8B\" stroke-width=\"4\" fill=\"#1B3F8B\" fill-opacity=\"1.0\"/></g></svg>"
+        }
+      ],
+      "correctOptionIndex": 2,
+      "correctOptionId": "C",
+      "internalRuleNote": "shape=circle, states=['outline', 'half', 'full', 'outline']",
+      "domain": "VISUAL",
+      "difficultyTier": 1
+    },
+    {
+      "order": 10,
+      "category": "ELEMENT_COUNT",
+      "difficulty": "easy",
+      "promptType": "image",
+      "promptSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 160\" width=\"520\" height=\"160\"><rect width=\"520\" height=\"160\" fill=\"white\"/><rect x=\"33.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#CCCCCC\" stroke-width=\"2\" fill=\"none\"/><clipPath id=\"clip229\"><rect x=\"33.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip229)\"><circle cx=\"83.00\" cy=\"80.00\" r=\"18.82\" fill=\"#2E7D32\"/></g><rect x=\"151.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#CCCCCC\" stroke-width=\"2\" fill=\"none\"/><clipPath id=\"clip230\"><rect x=\"151.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip230)\"><circle cx=\"184.20\" cy=\"80.00\" r=\"9.41\" fill=\"#2E7D32\"/><circle cx=\"217.80\" cy=\"80.00\" r=\"9.41\" fill=\"#2E7D32\"/></g><rect x=\"269.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#CCCCCC\" stroke-width=\"2\" fill=\"none\"/><clipPath id=\"clip231\"><rect x=\"269.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip231)\"><circle cx=\"296.60\" cy=\"80.00\" r=\"6.27\" fill=\"#2E7D32\"/><circle cx=\"319.00\" cy=\"80.00\" r=\"6.27\" fill=\"#2E7D32\"/><circle cx=\"341.40\" cy=\"80.00\" r=\"6.27\" fill=\"#2E7D32\"/></g><rect x=\"387.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#999999\" stroke-width=\"2\" fill=\"none\" stroke-dasharray=\"6,5\"/><text x=\"437.0\" y=\"92.0\" font-size=\"46\" font-family=\"Arial\" text-anchor=\"middle\" fill=\"#999999\">?</text></svg>",
+      "optionType": "image",
+      "options": [
+        {
+          "id": "A",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip232\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip232)\"><circle cx=\"34.80\" cy=\"60.00\" r=\"5.00\" fill=\"#2E7D32\"/><circle cx=\"51.60\" cy=\"60.00\" r=\"5.00\" fill=\"#2E7D32\"/><circle cx=\"68.40\" cy=\"60.00\" r=\"5.00\" fill=\"#2E7D32\"/><circle cx=\"85.20\" cy=\"60.00\" r=\"5.00\" fill=\"#2E7D32\"/></g></svg>"
+        },
+        {
+          "id": "B",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip233\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip233)\"><circle cx=\"37.60\" cy=\"60.00\" r=\"6.27\" fill=\"#2E7D32\"/><circle cx=\"60.00\" cy=\"60.00\" r=\"6.27\" fill=\"#2E7D32\"/><circle cx=\"82.40\" cy=\"60.00\" r=\"6.27\" fill=\"#2E7D32\"/></g></svg>"
+        },
+        {
+          "id": "C",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip234\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip234)\"><circle cx=\"37.60\" cy=\"60.00\" r=\"6.27\" fill=\"#2E7D32\"/><circle cx=\"60.00\" cy=\"60.00\" r=\"6.27\" fill=\"#2E7D32\"/><circle cx=\"82.40\" cy=\"60.00\" r=\"6.27\" fill=\"#2E7D32\"/></g></svg>"
+        },
+        {
+          "id": "D",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip235\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip235)\"><circle cx=\"34.80\" cy=\"60.00\" r=\"5.00\" fill=\"#B8860B\"/><circle cx=\"51.60\" cy=\"60.00\" r=\"5.00\" fill=\"#B8860B\"/><circle cx=\"68.40\" cy=\"60.00\" r=\"5.00\" fill=\"#B8860B\"/><circle cx=\"85.20\" cy=\"60.00\" r=\"5.00\" fill=\"#B8860B\"/></g></svg>"
+        },
+        {
+          "id": "E",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip236\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip236)\"><circle cx=\"43.20\" cy=\"60.00\" r=\"9.41\" fill=\"#2E7D32\"/><circle cx=\"76.80\" cy=\"60.00\" r=\"9.41\" fill=\"#2E7D32\"/></g></svg>"
+        },
+        {
+          "id": "F",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip237\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip237)\"><circle cx=\"37.60\" cy=\"48.80\" r=\"6.27\" fill=\"#2E7D32\"/><circle cx=\"60.00\" cy=\"48.80\" r=\"6.27\" fill=\"#2E7D32\"/><circle cx=\"82.40\" cy=\"48.80\" r=\"6.27\" fill=\"#2E7D32\"/><circle cx=\"37.60\" cy=\"71.20\" r=\"6.27\" fill=\"#2E7D32\"/><circle cx=\"60.00\" cy=\"71.20\" r=\"6.27\" fill=\"#2E7D32\"/></g></svg>"
+        }
+      ],
+      "correctOptionIndex": 0,
+      "correctOptionId": "A",
+      "internalRuleNote": "counts=[1, 2, 3, 4], arithmetic (+step)",
+      "domain": "VISUAL",
+      "difficultyTier": 1
+    },
+    {
+      "order": 11,
+      "category": "RULE_TRANSFER",
+      "difficulty": "easy",
+      "promptType": "image",
+      "promptSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 280\" width=\"420\" height=\"280\"><rect width=\"420\" height=\"280\" fill=\"white\"/><rect x=\"14.0\" y=\"24.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#CCCCCC\" stroke-width=\"2\" fill=\"none\"/><clipPath id=\"clip274\"><rect x=\"14.0\" y=\"24.0\" width=\"100\" height=\"100\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip274)\"><circle cx=\"64.00\" cy=\"74.00\" r=\"18.82\" fill=\"#B8860B\"/></g><text x=\"137.0\" y=\"84.0\" font-size=\"30\" font-family=\"Arial\" text-anchor=\"middle\" fill=\"#555555\">+</text><rect x=\"160.0\" y=\"24.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#CCCCCC\" stroke-width=\"2\" fill=\"none\"/><clipPath id=\"clip275\"><rect x=\"160.0\" y=\"24.0\" width=\"100\" height=\"100\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip275)\"><circle cx=\"210.00\" cy=\"74.00\" r=\"18.82\" fill=\"#B8860B\"/></g><text x=\"283.0\" y=\"84.0\" font-size=\"30\" font-family=\"Arial\" text-anchor=\"middle\" fill=\"#555555\">=</text><rect x=\"306.0\" y=\"24.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#CCCCCC\" stroke-width=\"2\" fill=\"none\"/><clipPath id=\"clip276\"><rect x=\"306.0\" y=\"24.0\" width=\"100\" height=\"100\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip276)\"><circle cx=\"339.20\" cy=\"74.00\" r=\"9.41\" fill=\"#B8860B\"/><circle cx=\"372.80\" cy=\"74.00\" r=\"9.41\" fill=\"#B8860B\"/></g><rect x=\"14.0\" y=\"184.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#CCCCCC\" stroke-width=\"2\" fill=\"none\"/><clipPath id=\"clip277\"><rect x=\"14.0\" y=\"184.0\" width=\"100\" height=\"100\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip277)\"><circle cx=\"47.20\" cy=\"234.00\" r=\"9.41\" fill=\"#B8860B\"/><circle cx=\"80.80\" cy=\"234.00\" r=\"9.41\" fill=\"#B8860B\"/></g><text x=\"137.0\" y=\"244.0\" font-size=\"30\" font-family=\"Arial\" text-anchor=\"middle\" fill=\"#555555\">+</text><rect x=\"160.0\" y=\"184.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#CCCCCC\" stroke-width=\"2\" fill=\"none\"/><clipPath id=\"clip278\"><rect x=\"160.0\" y=\"184.0\" width=\"100\" height=\"100\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip278)\"><circle cx=\"210.00\" cy=\"234.00\" r=\"18.82\" fill=\"#B8860B\"/></g><text x=\"283.0\" y=\"244.0\" font-size=\"30\" font-family=\"Arial\" text-anchor=\"middle\" fill=\"#555555\">=</text><rect x=\"306.0\" y=\"184.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#999999\" stroke-width=\"2\" fill=\"none\" stroke-dasharray=\"6,5\"/><text x=\"356.0\" y=\"246.0\" font-size=\"46\" font-family=\"Arial\" text-anchor=\"middle\" fill=\"#999999\">?</text></svg>",
+      "optionType": "image",
+      "options": [
+        {
+          "id": "A",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip279\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip279)\"><circle cx=\"43.20\" cy=\"60.00\" r=\"9.41\" fill=\"#B8860B\"/><circle cx=\"76.80\" cy=\"60.00\" r=\"9.41\" fill=\"#B8860B\"/></g></svg>"
+        },
+        {
+          "id": "B",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip280\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip280)\"><circle cx=\"43.20\" cy=\"60.00\" r=\"9.41\" fill=\"#B8860B\"/><circle cx=\"76.80\" cy=\"60.00\" r=\"9.41\" fill=\"#B8860B\"/></g></svg>"
+        },
+        {
+          "id": "C",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip281\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip281)\"><circle cx=\"37.60\" cy=\"60.00\" r=\"6.27\" fill=\"#B8860B\"/><circle cx=\"60.00\" cy=\"60.00\" r=\"6.27\" fill=\"#B8860B\"/><circle cx=\"82.40\" cy=\"60.00\" r=\"6.27\" fill=\"#B8860B\"/></g></svg>"
+        },
+        {
+          "id": "D",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip282\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip282)\"><circle cx=\"34.80\" cy=\"60.00\" r=\"5.00\" fill=\"#B8860B\"/><circle cx=\"51.60\" cy=\"60.00\" r=\"5.00\" fill=\"#B8860B\"/><circle cx=\"68.40\" cy=\"60.00\" r=\"5.00\" fill=\"#B8860B\"/><circle cx=\"85.20\" cy=\"60.00\" r=\"5.00\" fill=\"#B8860B\"/></g></svg>"
+        },
+        {
+          "id": "E",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip283\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip283)\"><circle cx=\"37.60\" cy=\"60.00\" r=\"6.27\" fill=\"#B03A2E\"/><circle cx=\"60.00\" cy=\"60.00\" r=\"6.27\" fill=\"#B03A2E\"/><circle cx=\"82.40\" cy=\"60.00\" r=\"6.27\" fill=\"#B03A2E\"/></g></svg>"
+        },
+        {
+          "id": "F",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip284\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip284)\"><circle cx=\"34.80\" cy=\"60.00\" r=\"5.00\" fill=\"#B8860B\"/><circle cx=\"51.60\" cy=\"60.00\" r=\"5.00\" fill=\"#B8860B\"/><circle cx=\"68.40\" cy=\"60.00\" r=\"5.00\" fill=\"#B8860B\"/><circle cx=\"85.20\" cy=\"60.00\" r=\"5.00\" fill=\"#B8860B\"/></g></svg>"
+        }
+      ],
+      "correctOptionIndex": 2,
+      "correctOptionId": "C",
+      "internalRuleNote": "example 1+1=2, question 2+1=?(3)",
+      "domain": "VISUAL",
+      "difficultyTier": 1
+    },
+    {
+      "order": 12,
+      "category": "VERBAL_ANALOGY",
+      "difficulty": "easy",
+      "promptType": "text",
+      "promptText": "Cow is to Milk as Bee is to ___?",
+      "optionType": "text",
+      "options": [
+        {
+          "id": "A",
+          "text": "Wing"
+        },
+        {
+          "id": "B",
+          "text": "Hive"
+        },
+        {
+          "id": "C",
+          "text": "Honey"
+        },
+        {
+          "id": "D",
+          "text": "Flower"
+        },
+        {
+          "id": "E",
+          "text": "Buzz"
+        },
+        {
+          "id": "F",
+          "text": "Sting"
+        }
+      ],
+      "correctOptionIndex": 2,
+      "correctOptionId": "C",
+      "internalRuleNote": "animal to its product",
+      "domain": "VERBAL",
+      "difficultyTier": 1
+    },
+    {
+      "order": 13,
+      "category": "NUMBER_SERIES",
+      "difficulty": "easy",
+      "promptType": "text",
+      "promptText": "5, 10, 15, 20, ?",
+      "optionType": "text",
+      "options": [
+        {
+          "id": "A",
+          "text": "30"
+        },
+        {
+          "id": "B",
+          "text": "15"
+        },
+        {
+          "id": "C",
+          "text": "26"
+        },
+        {
+          "id": "D",
+          "text": "-25"
+        },
+        {
+          "id": "E",
+          "text": "24"
+        },
+        {
+          "id": "F",
+          "text": "25"
+        }
+      ],
+      "correctOptionIndex": 5,
+      "correctOptionId": "F",
+      "internalRuleNote": "+5 each step",
+      "domain": "NUMERICAL",
+      "difficultyTier": 1
+    },
+    {
+      "order": 14,
+      "category": "ODD_ONE_OUT",
+      "difficulty": "easy",
+      "promptType": "text",
+      "promptText": "Which word does NOT belong with the others?\nHammer, Spanner, Screwdriver, Pliers, Drill, Pillow",
+      "optionType": "text",
+      "options": [
+        {
+          "id": "A",
+          "text": "Hammer"
+        },
+        {
+          "id": "B",
+          "text": "Pillow"
+        },
+        {
+          "id": "C",
+          "text": "Pliers"
+        },
+        {
+          "id": "D",
+          "text": "Spanner"
+        },
+        {
+          "id": "E",
+          "text": "Drill"
+        },
+        {
+          "id": "F",
+          "text": "Screwdriver"
+        }
+      ],
+      "correctOptionIndex": 1,
+      "correctOptionId": "B",
+      "internalRuleNote": "5 tools + 1 non-tool",
+      "domain": "VERBAL",
+      "difficultyTier": 1
+    },
+    {
+      "order": 15,
+      "category": "LETTER_SERIES",
+      "difficulty": "easy",
+      "promptType": "text",
+      "promptText": "B, D, F, H, ?",
+      "optionType": "text",
+      "options": [
+        {
+          "id": "A",
+          "text": "I"
+        },
+        {
+          "id": "B",
+          "text": "O"
+        },
+        {
+          "id": "C",
+          "text": "J"
+        },
+        {
+          "id": "D",
+          "text": "Q"
+        },
+        {
+          "id": "E",
+          "text": "H"
+        },
+        {
+          "id": "F",
+          "text": "K"
+        }
+      ],
+      "correctOptionIndex": 2,
+      "correctOptionId": "C",
+      "internalRuleNote": "skip 1 letter each step (B,D,F,H,-> J)",
+      "domain": "NUMERICAL",
+      "difficultyTier": 1
+    },
+    {
+      "order": 16,
+      "category": "LOGICAL_DEDUCTION",
+      "difficulty": "easy",
+      "promptType": "text",
+      "promptText": "All dogs are animals. Rex is a dog. Is Rex an animal?",
+      "optionType": "text",
+      "options": [
+        {
+          "id": "A",
+          "text": "No"
+        },
+        {
+          "id": "B",
+          "text": "Cannot be determined"
+        },
+        {
+          "id": "C",
+          "text": "Maybe"
+        },
+        {
+          "id": "D",
+          "text": "Yes"
+        },
+        {
+          "id": "E",
+          "text": "Only sometimes"
+        },
+        {
+          "id": "F",
+          "text": "Only if Rex is young"
+        }
+      ],
+      "correctOptionIndex": 3,
+      "correctOptionId": "D",
+      "internalRuleNote": "simple valid syllogism",
+      "domain": "LOGICAL",
+      "difficultyTier": 1
+    },
+    {
+      "order": 17,
+      "category": "VERBAL_ANALOGY",
+      "difficulty": "medium",
+      "promptType": "text",
+      "promptText": "Pen is to Write as Knife is to ___?",
+      "optionType": "text",
+      "options": [
+        {
+          "id": "A",
+          "text": "Sharp"
+        },
+        {
+          "id": "B",
+          "text": "Cut"
+        },
+        {
+          "id": "C",
+          "text": "Point"
+        },
+        {
+          "id": "D",
+          "text": "Kitchen"
+        },
+        {
+          "id": "E",
+          "text": "Food"
+        },
+        {
+          "id": "F",
+          "text": "Blade"
+        }
+      ],
+      "correctOptionIndex": 1,
+      "correctOptionId": "B",
+      "internalRuleNote": "tool to its function",
+      "domain": "VERBAL",
+      "difficultyTier": 2
+    },
+    {
+      "order": 18,
+      "category": "NUMBER_SERIES",
+      "difficulty": "medium",
+      "promptType": "text",
+      "promptText": "1, 2, 4, 8, ?",
+      "optionType": "text",
+      "options": [
+        {
+          "id": "A",
+          "text": "15"
+        },
+        {
+          "id": "B",
+          "text": "17"
+        },
+        {
+          "id": "C",
+          "text": "16"
+        },
+        {
+          "id": "D",
+          "text": "24"
+        },
+        {
+          "id": "E",
+          "text": "-16"
+        },
+        {
+          "id": "F",
+          "text": "4"
+        }
+      ],
+      "correctOptionIndex": 2,
+      "correctOptionId": "C",
+      "internalRuleNote": "x2 each step",
+      "domain": "NUMERICAL",
+      "difficultyTier": 2
+    },
+    {
+      "order": 19,
+      "category": "ODD_ONE_OUT",
+      "difficulty": "medium",
+      "promptType": "text",
+      "promptText": "Which word does NOT belong with the others?\nGuitar, Violin, Drum, Trumpet, Piano, Football",
+      "optionType": "text",
+      "options": [
+        {
+          "id": "A",
+          "text": "Violin"
+        },
+        {
+          "id": "B",
+          "text": "Trumpet"
+        },
+        {
+          "id": "C",
+          "text": "Guitar"
+        },
+        {
+          "id": "D",
+          "text": "Piano"
+        },
+        {
+          "id": "E",
+          "text": "Football"
+        },
+        {
+          "id": "F",
+          "text": "Drum"
+        }
+      ],
+      "correctOptionIndex": 4,
+      "correctOptionId": "E",
+      "internalRuleNote": "5 musical instruments + 1 sport item",
+      "domain": "VERBAL",
+      "difficultyTier": 2
+    },
+    {
+      "order": 20,
+      "category": "LETTER_SERIES",
+      "difficulty": "medium",
+      "promptType": "text",
+      "promptText": "A, D, G, J, ?",
+      "optionType": "text",
+      "options": [
+        {
+          "id": "A",
+          "text": "M"
+        },
+        {
+          "id": "B",
+          "text": "K"
+        },
+        {
+          "id": "C",
+          "text": "J"
+        },
+        {
+          "id": "D",
+          "text": "L"
+        },
+        {
+          "id": "E",
+          "text": "N"
+        },
+        {
+          "id": "F",
+          "text": "R"
+        }
+      ],
+      "correctOptionIndex": 0,
+      "correctOptionId": "A",
+      "internalRuleNote": "skip 2 letters each step",
+      "domain": "NUMERICAL",
+      "difficultyTier": 2
+    },
+    {
+      "order": 21,
+      "category": "LOGICAL_DEDUCTION",
+      "difficulty": "medium",
+      "promptType": "text",
+      "promptText": "If it rains, the ground gets wet. It rained today. Is the ground wet?",
+      "optionType": "text",
+      "options": [
+        {
+          "id": "A",
+          "text": "Maybe"
+        },
+        {
+          "id": "B",
+          "text": "Only in the garden"
+        },
+        {
+          "id": "C",
+          "text": "No"
+        },
+        {
+          "id": "D",
+          "text": "Only near the river"
+        },
+        {
+          "id": "E",
+          "text": "Yes"
+        },
+        {
+          "id": "F",
+          "text": "Cannot be determined"
+        }
+      ],
+      "correctOptionIndex": 4,
+      "correctOptionId": "E",
+      "internalRuleNote": "modus ponens",
+      "domain": "LOGICAL",
+      "difficultyTier": 2
+    },
+    {
+      "order": 22,
+      "category": "COMBINED_RULES",
+      "difficulty": "medium",
+      "promptType": "image",
+      "promptSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 160\" width=\"520\" height=\"160\"><rect width=\"520\" height=\"160\" fill=\"white\"/><rect x=\"33.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#CCCCCC\" stroke-width=\"2\" fill=\"none\"/><clipPath id=\"clip329\"><rect x=\"33.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip329)\"><polygon points=\"83.00,40.90 116.86,99.55 49.14,99.55\" stroke=\"#1B3F8B\" stroke-width=\"4\" fill=\"white\" fill-opacity=\"1.0\"/></g><rect x=\"151.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#CCCCCC\" stroke-width=\"2\" fill=\"none\"/><clipPath id=\"clip330\"><rect x=\"151.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip330)\"><polygon points=\"240.10,80.00 181.45,113.86 181.45,46.14\" stroke=\"#1B3F8B\" stroke-width=\"4\" fill=\"#1B3F8B\" fill-opacity=\"0.45\"/></g><rect x=\"269.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#CCCCCC\" stroke-width=\"2\" fill=\"none\"/><clipPath id=\"clip331\"><rect x=\"269.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip331)\"><polygon points=\"319.00,119.10 285.14,60.45 352.86,60.45\" stroke=\"#1B3F8B\" stroke-width=\"4\" fill=\"#1B3F8B\" fill-opacity=\"1.0\"/></g><rect x=\"387.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#999999\" stroke-width=\"2\" fill=\"none\" stroke-dasharray=\"6,5\"/><text x=\"437.0\" y=\"92.0\" font-size=\"46\" font-family=\"Arial\" text-anchor=\"middle\" fill=\"#999999\">?</text></svg>",
+      "optionType": "image",
+      "options": [
+        {
+          "id": "A",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip332\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip332)\"><polygon points=\"60.00,20.90 93.86,79.55 26.14,79.55\" stroke=\"#1B3F8B\" stroke-width=\"4\" fill=\"white\" fill-opacity=\"1.0\"/></g></svg>"
+        },
+        {
+          "id": "B",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip333\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip333)\"><polygon points=\"20.90,60.00 79.55,26.14 79.55,93.86\" stroke=\"#1B3F8B\" stroke-width=\"4\" fill=\"white\" fill-opacity=\"1.0\"/></g></svg>"
+        },
+        {
+          "id": "C",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip334\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip334)\"><polygon points=\"20.90,60.00 79.55,26.14 79.55,93.86\" stroke=\"#1B3F8B\" stroke-width=\"4\" fill=\"#1B3F8B\" fill-opacity=\"1.0\"/></g></svg>"
+        },
+        {
+          "id": "D",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip335\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip335)\"><polygon points=\"20.90,60.00 79.55,26.14 79.55,93.86\" stroke=\"#B8860B\" stroke-width=\"4\" fill=\"white\" fill-opacity=\"1.0\"/></g></svg>"
+        },
+        {
+          "id": "E",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip336\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip336)\"><polygon points=\"60.00,20.90 93.86,79.55 26.14,79.55\" stroke=\"#1B3F8B\" stroke-width=\"4\" fill=\"white\" fill-opacity=\"1.0\"/></g></svg>"
+        },
+        {
+          "id": "F",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip337\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip337)\"><polygon points=\"60.00,99.10 26.14,40.45 93.86,40.45\" stroke=\"#1B3F8B\" stroke-width=\"4\" fill=\"white\" fill-opacity=\"1.0\"/></g></svg>"
+        }
+      ],
+      "correctOptionIndex": 1,
+      "correctOptionId": "B",
+      "internalRuleNote": "shape=triangle, rot_step=90, shading_seq=['outline', 'half', 'full']",
+      "domain": "VISUAL",
+      "difficultyTier": 2
+    },
+    {
+      "order": 23,
+      "category": "VERBAL_ANALOGY",
+      "difficulty": "medium",
+      "promptType": "text",
+      "promptText": "Puppy is to Dog as Kitten is to ___?",
+      "optionType": "text",
+      "options": [
+        {
+          "id": "A",
+          "text": "Cat"
+        },
+        {
+          "id": "B",
+          "text": "Fur"
+        },
+        {
+          "id": "C",
+          "text": "Milk"
+        },
+        {
+          "id": "D",
+          "text": "Tail"
+        },
+        {
+          "id": "E",
+          "text": "Kitchen"
+        },
+        {
+          "id": "F",
+          "text": "Bark"
+        }
+      ],
+      "correctOptionIndex": 0,
+      "correctOptionId": "A",
+      "internalRuleNote": "baby animal to adult animal",
+      "domain": "VERBAL",
+      "difficultyTier": 2
+    },
+    {
+      "order": 24,
+      "category": "NUMBER_SERIES",
+      "difficulty": "medium",
+      "promptType": "text",
+      "promptText": "2, 3, 5, 8, ?",
+      "optionType": "text",
+      "options": [
+        {
+          "id": "A",
+          "text": "-13"
+        },
+        {
+          "id": "B",
+          "text": "12"
+        },
+        {
+          "id": "C",
+          "text": "13"
+        },
+        {
+          "id": "D",
+          "text": "14"
+        },
+        {
+          "id": "E",
+          "text": "5"
+        },
+        {
+          "id": "F",
+          "text": "18"
+        }
+      ],
+      "correctOptionIndex": 2,
+      "correctOptionId": "C",
+      "internalRuleNote": "Fibonacci: add previous two",
+      "domain": "NUMERICAL",
+      "difficultyTier": 2
+    },
+    {
+      "order": 25,
+      "category": "ODD_ONE_OUT",
+      "difficulty": "medium",
+      "promptType": "text",
+      "promptText": "Which word does NOT belong with the others?\nNairobi, Mombasa, Kisumu, Nakuru, Eldoret, Kenya",
+      "optionType": "text",
+      "options": [
+        {
+          "id": "A",
+          "text": "Nairobi"
+        },
+        {
+          "id": "B",
+          "text": "Kenya"
+        },
+        {
+          "id": "C",
+          "text": "Kisumu"
+        },
+        {
+          "id": "D",
+          "text": "Nakuru"
+        },
+        {
+          "id": "E",
+          "text": "Eldoret"
+        },
+        {
+          "id": "F",
+          "text": "Mombasa"
+        }
+      ],
+      "correctOptionIndex": 1,
+      "correctOptionId": "B",
+      "internalRuleNote": "5 cities + 1 country",
+      "domain": "VERBAL",
+      "difficultyTier": 2
+    },
+    {
+      "order": 26,
+      "category": "LETTER_SERIES",
+      "difficulty": "medium",
+      "promptType": "text",
+      "promptText": "U, S, Q, O, ?",
+      "optionType": "text",
+      "options": [
+        {
+          "id": "A",
+          "text": "L"
+        },
+        {
+          "id": "B",
+          "text": "N"
+        },
+        {
+          "id": "C",
+          "text": "M"
+        },
+        {
+          "id": "D",
+          "text": "O"
+        },
+        {
+          "id": "E",
+          "text": "R"
+        },
+        {
+          "id": "F",
+          "text": "K"
+        }
+      ],
+      "correctOptionIndex": 2,
+      "correctOptionId": "C",
+      "internalRuleNote": "backwards, skip 1 letter each step",
+      "domain": "NUMERICAL",
+      "difficultyTier": 2
+    },
+    {
+      "order": 27,
+      "category": "LOGICAL_DEDUCTION",
+      "difficulty": "medium",
+      "promptType": "text",
+      "promptText": "No fish can walk on land. A salmon is a fish. Can a salmon walk on land?",
+      "optionType": "text",
+      "options": [
+        {
+          "id": "A",
+          "text": "Cannot be determined"
+        },
+        {
+          "id": "B",
+          "text": "No"
+        },
+        {
+          "id": "C",
+          "text": "Only on wet land"
+        },
+        {
+          "id": "D",
+          "text": "Yes"
+        },
+        {
+          "id": "E",
+          "text": "Only young salmon"
+        },
+        {
+          "id": "F",
+          "text": "Maybe"
+        }
+      ],
+      "correctOptionIndex": 1,
+      "correctOptionId": "B",
+      "internalRuleNote": "negative-premise syllogism",
+      "domain": "LOGICAL",
+      "difficultyTier": 2
+    },
+    {
+      "order": 28,
+      "category": "VERBAL_ANALOGY",
+      "difficulty": "medium",
+      "promptType": "text",
+      "promptText": "Doctor is to Hospital as Teacher is to ___?",
+      "optionType": "text",
+      "options": [
+        {
+          "id": "A",
+          "text": "Pen"
+        },
+        {
+          "id": "B",
+          "text": "Book"
+        },
+        {
+          "id": "C",
+          "text": "School"
+        },
+        {
+          "id": "D",
+          "text": "Student"
+        },
+        {
+          "id": "E",
+          "text": "Lesson"
+        },
+        {
+          "id": "F",
+          "text": "Classroom"
+        }
+      ],
+      "correctOptionIndex": 2,
+      "correctOptionId": "C",
+      "internalRuleNote": "profession to workplace",
+      "domain": "VERBAL",
+      "difficultyTier": 2
+    },
+    {
+      "order": 29,
+      "category": "ROTATION",
+      "difficulty": "hard",
+      "promptType": "image",
+      "promptSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 160\" width=\"520\" height=\"160\"><rect width=\"520\" height=\"160\" fill=\"white\"/><rect x=\"33.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#CCCCCC\" stroke-width=\"2\" fill=\"none\"/><clipPath id=\"clip46\"><rect x=\"33.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip46)\"><polygon points=\"83.00,46.00 115.34,69.49 102.98,107.51 63.02,107.51 50.66,69.49\" stroke=\"#1B3F8B\" stroke-width=\"4\" fill=\"#1B3F8B\" fill-opacity=\"1.0\"/></g><rect x=\"151.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#CCCCCC\" stroke-width=\"2\" fill=\"none\"/><clipPath id=\"clip47\"><rect x=\"151.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip47)\"><polygon points=\"212.63,48.05 234.98,81.19 210.37,112.68 172.81,99.01 174.21,59.07\" stroke=\"#1B3F8B\" stroke-width=\"4\" fill=\"#1B3F8B\" fill-opacity=\"1.0\"/></g><rect x=\"269.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#CCCCCC\" stroke-width=\"2\" fill=\"none\"/><clipPath id=\"clip48\"><rect x=\"269.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip48)\"><polygon points=\"340.85,53.95 350.52,92.74 316.63,113.92 286.01,88.23 300.98,51.17\" stroke=\"#1B3F8B\" stroke-width=\"4\" fill=\"#1B3F8B\" fill-opacity=\"1.0\"/></g><rect x=\"387.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#999999\" stroke-width=\"2\" fill=\"none\" stroke-dasharray=\"6,5\"/><text x=\"437.0\" y=\"92.0\" font-size=\"46\" font-family=\"Arial\" text-anchor=\"middle\" fill=\"#999999\">?</text></svg>",
+      "optionType": "image",
+      "options": [
+        {
+          "id": "A",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip49\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip49)\"><polygon points=\"30.56,43.00 67.07,26.74 93.81,56.45 73.83,91.06 34.73,82.75\" stroke=\"#1B3F8B\" stroke-width=\"4\" fill=\"#1B3F8B\" fill-opacity=\"1.0\"/></g></svg>"
+        },
+        {
+          "id": "B",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip50\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip50)\"><polygon points=\"81.85,33.95 91.52,72.74 57.63,93.92 27.01,68.23 41.98,31.17\" stroke=\"#1B3F8B\" stroke-width=\"4\" fill=\"#1B3F8B\" fill-opacity=\"1.0\"/></g></svg>"
+        },
+        {
+          "id": "C",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip51\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip51)\"><polygon points=\"93.48,54.10 75.96,90.02 36.38,84.46 29.44,45.10 64.73,26.33\" stroke=\"#1B3F8B\" stroke-width=\"4\" fill=\"#1B3F8B\" fill-opacity=\"1.0\"/></g></svg>"
+        },
+        {
+          "id": "D",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip52\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip52)\"><polygon points=\"89.44,43.00 85.27,82.75 46.17,91.06 26.19,56.45 52.93,26.74\" stroke=\"#1B3F8B\" stroke-width=\"4\" fill=\"#1B3F8B\" fill-opacity=\"1.0\"/></g></svg>"
+        },
+        {
+          "id": "E",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip53\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip53)\"><polygon points=\"71.63,28.05 93.98,61.19 69.37,92.68 31.81,79.01 33.21,39.07\" stroke=\"#1B3F8B\" stroke-width=\"4\" fill=\"#1B3F8B\" fill-opacity=\"1.0\"/></g></svg>"
+        },
+        {
+          "id": "F",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip54\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip54)\"><polygon points=\"89.44,43.00 85.27,82.75 46.17,91.06 26.19,56.45 52.93,26.74\" stroke=\"#B8860B\" stroke-width=\"4\" fill=\"#B8860B\" fill-opacity=\"1.0\"/></g></svg>"
+        }
+      ],
+      "correctOptionIndex": 3,
+      "correctOptionId": "D",
+      "internalRuleNote": "shape=pentagon, step=20deg, answer=3*step",
+      "domain": "VISUAL",
+      "difficultyTier": 3
+    },
+    {
+      "order": 30,
+      "category": "VERBAL_ANALOGY",
+      "difficulty": "hard",
+      "promptType": "text",
+      "promptText": "Fish is to Water as Bird is to ___?",
+      "optionType": "text",
+      "options": [
+        {
+          "id": "A",
+          "text": "Air"
+        },
+        {
+          "id": "B",
+          "text": "Nest"
+        },
+        {
+          "id": "C",
+          "text": "Wing"
+        },
+        {
+          "id": "D",
+          "text": "Sky"
+        },
+        {
+          "id": "E",
+          "text": "Feather"
+        },
+        {
+          "id": "F",
+          "text": "Fly"
+        }
+      ],
+      "correctOptionIndex": 0,
+      "correctOptionId": "A",
+      "internalRuleNote": "animal to its habitat/medium",
+      "domain": "VERBAL",
+      "difficultyTier": 3
+    },
+    {
+      "order": 31,
+      "category": "NUMBER_SERIES",
+      "difficulty": "hard",
+      "promptType": "text",
+      "promptText": "2, 5, 4, 7, 6, ?",
+      "optionType": "text",
+      "options": [
+        {
+          "id": "A",
+          "text": "10"
+        },
+        {
+          "id": "B",
+          "text": "-9"
+        },
+        {
+          "id": "C",
+          "text": "7"
+        },
+        {
+          "id": "D",
+          "text": "8"
+        },
+        {
+          "id": "E",
+          "text": "9"
+        },
+        {
+          "id": "F",
+          "text": "12"
+        }
+      ],
+      "correctOptionIndex": 4,
+      "correctOptionId": "E",
+      "internalRuleNote": "alternating +3, -1 (two rules, repeating)",
+      "domain": "NUMERICAL",
+      "difficultyTier": 3
+    },
+    {
+      "order": 32,
+      "category": "REFLECTION",
+      "difficulty": "hard",
+      "promptType": "image",
+      "promptSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 160\" width=\"520\" height=\"160\"><rect width=\"520\" height=\"160\" fill=\"white\"/><rect x=\"33.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#CCCCCC\" stroke-width=\"2\" fill=\"none\"/><clipPath id=\"clip91\"><rect x=\"33.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip91)\"><polygon points=\"49.00,68.10 88.10,68.10 88.10,56.20 117.00,80.00 88.10,103.80 88.10,91.90 49.00,91.90\" stroke=\"#2E7D32\" stroke-width=\"4\" fill=\"#2E7D32\" fill-opacity=\"1.0\"/></g><rect x=\"151.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#CCCCCC\" stroke-width=\"2\" fill=\"none\"/><clipPath id=\"clip92\"><rect x=\"151.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip92)\"><polygon points=\"212.90,46.00 212.90,85.10 224.80,85.10 201.00,114.00 177.20,85.10 189.10,85.10 189.10,46.00\" stroke=\"#2E7D32\" stroke-width=\"4\" fill=\"#2E7D32\" fill-opacity=\"1.0\"/></g><rect x=\"269.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#CCCCCC\" stroke-width=\"2\" fill=\"none\"/><clipPath id=\"clip93\"><rect x=\"269.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip93)\"><polygon points=\"353.00,91.90 313.90,91.90 313.90,103.80 285.00,80.00 313.90,56.20 313.90,68.10 353.00,68.10\" stroke=\"#2E7D32\" stroke-width=\"4\" fill=\"#2E7D32\" fill-opacity=\"1.0\"/></g><rect x=\"387.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#999999\" stroke-width=\"2\" fill=\"none\" stroke-dasharray=\"6,5\"/><text x=\"437.0\" y=\"92.0\" font-size=\"46\" font-family=\"Arial\" text-anchor=\"middle\" fill=\"#999999\">?</text></svg>",
+      "optionType": "image",
+      "options": [
+        {
+          "id": "A",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip94\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip94)\"><polygon points=\"94.00,71.90 54.90,71.90 54.90,83.80 26.00,60.00 54.90,36.20 54.90,48.10 94.00,48.10\" stroke=\"#2E7D32\" stroke-width=\"4\" fill=\"#2E7D32\" fill-opacity=\"1.0\"/></g></svg>"
+        },
+        {
+          "id": "B",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip95\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip95)\"><polygon points=\"48.10,94.00 48.10,54.90 36.20,54.90 60.00,26.00 83.80,54.90 71.90,54.90 71.90,94.00\" stroke=\"#B8860B\" stroke-width=\"4\" fill=\"#B8860B\" fill-opacity=\"1.0\"/></g></svg>"
+        },
+        {
+          "id": "C",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip96\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip96)\"><polygon points=\"71.90,26.00 71.90,65.10 83.80,65.10 60.00,94.00 36.20,65.10 48.10,65.10 48.10,26.00\" stroke=\"#2E7D32\" stroke-width=\"4\" fill=\"#2E7D32\" fill-opacity=\"1.0\"/></g></svg>"
+        },
+        {
+          "id": "D",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip97\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip97)\"><polygon points=\"26.00,48.10 65.10,48.10 65.10,36.20 94.00,60.00 65.10,83.80 65.10,71.90 26.00,71.90\" stroke=\"#2E7D32\" stroke-width=\"4\" fill=\"#2E7D32\" fill-opacity=\"1.0\"/></g></svg>"
+        },
+        {
+          "id": "E",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip98\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip98)\"><polygon points=\"48.10,94.00 48.10,54.90 36.20,54.90 60.00,26.00 83.80,54.90 71.90,54.90 71.90,94.00\" stroke=\"#2E7D32\" stroke-width=\"4\" fill=\"#2E7D32\" fill-opacity=\"1.0\"/></g></svg>"
+        },
+        {
+          "id": "F",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip99\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip99)\"><polygon points=\"26.00,48.10 65.10,48.10 65.10,36.20 94.00,60.00 65.10,83.80 65.10,71.90 26.00,71.90\" stroke=\"#2E7D32\" stroke-width=\"4\" fill=\"#2E7D32\" fill-opacity=\"1.0\"/></g></svg>"
+        }
+      ],
+      "correctOptionIndex": 4,
+      "correctOptionId": "E",
+      "internalRuleNote": "period=4, rotations=[0, 90, 180, 270]",
+      "domain": "VISUAL",
+      "difficultyTier": 3
+    },
+    {
+      "order": 33,
+      "category": "LETTER_SERIES",
+      "difficulty": "hard",
+      "promptType": "text",
+      "promptText": "A, C, D, F, G, ?",
+      "optionType": "text",
+      "options": [
+        {
+          "id": "A",
+          "text": "G"
+        },
+        {
+          "id": "B",
+          "text": "H"
+        },
+        {
+          "id": "C",
+          "text": "I"
+        },
+        {
+          "id": "D",
+          "text": "N"
+        },
+        {
+          "id": "E",
+          "text": "P"
+        },
+        {
+          "id": "F",
+          "text": "J"
+        }
+      ],
+      "correctOptionIndex": 2,
+      "correctOptionId": "C",
+      "internalRuleNote": "alternating skip +2, +1 (two rules, repeating)",
+      "domain": "NUMERICAL",
+      "difficultyTier": 3
+    },
+    {
+      "order": 34,
+      "category": "GRID_3X3",
+      "difficulty": "hard",
+      "promptType": "image",
+      "promptSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 360\" width=\"360\" height=\"360\"><rect width=\"360\" height=\"360\" fill=\"white\"/><rect x=\"12.0\" y=\"12.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#CCCCCC\" stroke-width=\"2\" fill=\"none\"/><clipPath id=\"clip170\"><rect x=\"12.0\" y=\"12.0\" width=\"100\" height=\"100\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip170)\"><polygon points=\"62.00,32.00 87.98,47.00 87.98,77.00 62.00,92.00 36.02,77.00 36.02,47.00\" stroke=\"#B03A2E\" stroke-width=\"4\" fill=\"#B03A2E\" fill-opacity=\"1.0\"/></g><rect x=\"130.0\" y=\"12.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#CCCCCC\" stroke-width=\"2\" fill=\"none\"/><clipPath id=\"clip171\"><rect x=\"130.0\" y=\"12.0\" width=\"100\" height=\"100\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip171)\"><polygon points=\"180.00,28.40 213.60,62.00 180.00,95.60 146.40,62.00\" stroke=\"#1B3F8B\" stroke-width=\"4\" fill=\"#1B3F8B\" fill-opacity=\"1.0\"/></g><rect x=\"248.0\" y=\"12.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#CCCCCC\" stroke-width=\"2\" fill=\"none\"/><clipPath id=\"clip172\"><rect x=\"248.0\" y=\"12.0\" width=\"100\" height=\"100\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip172)\"><polygon points=\"298.00,27.50 327.88,79.25 268.12,79.25\" stroke=\"#2E7D32\" stroke-width=\"4\" fill=\"#2E7D32\" fill-opacity=\"1.0\"/></g><rect x=\"12.0\" y=\"130.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#CCCCCC\" stroke-width=\"2\" fill=\"none\"/><clipPath id=\"clip173\"><rect x=\"12.0\" y=\"130.0\" width=\"100\" height=\"100\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip173)\"><polygon points=\"79.63,155.73 91.84,183.14 74.20,207.41 44.37,204.27 32.16,176.86 49.80,152.59\" stroke=\"#B03A2E\" stroke-width=\"4\" fill=\"#B03A2E\" fill-opacity=\"1.0\"/></g><rect x=\"130.0\" y=\"130.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#CCCCCC\" stroke-width=\"2\" fill=\"none\"/><clipPath id=\"clip174\"><rect x=\"130.0\" y=\"130.0\" width=\"100\" height=\"100\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip174)\"><polygon points=\"199.75,152.82 207.18,199.75 160.25,207.18 152.82,160.25\" stroke=\"#1B3F8B\" stroke-width=\"4\" fill=\"#1B3F8B\" fill-opacity=\"1.0\"/></g><rect x=\"248.0\" y=\"130.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#CCCCCC\" stroke-width=\"2\" fill=\"none\"/><clipPath id=\"clip175\"><rect x=\"248.0\" y=\"130.0\" width=\"100\" height=\"100\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip175)\"><polygon points=\"318.28,152.09 312.03,211.52 263.69,176.39\" stroke=\"#2E7D32\" stroke-width=\"4\" fill=\"#2E7D32\" fill-opacity=\"1.0\"/></g><rect x=\"12.0\" y=\"248.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#CCCCCC\" stroke-width=\"2\" fill=\"none\"/><clipPath id=\"clip176\"><rect x=\"12.0\" y=\"248.0\" width=\"100\" height=\"100\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip176)\"><polygon points=\"90.53,288.73 84.29,318.07 55.76,327.34 33.47,307.27 39.71,277.93 68.24,268.66\" stroke=\"#B03A2E\" stroke-width=\"4\" fill=\"#B03A2E\" fill-opacity=\"1.0\"/></g><rect x=\"130.0\" y=\"248.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#CCCCCC\" stroke-width=\"2\" fill=\"none\"/><clipPath id=\"clip177\"><rect x=\"130.0\" y=\"248.0\" width=\"100\" height=\"100\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip177)\"><polygon points=\"211.96,287.62 190.38,329.96 148.04,308.38 169.62,266.04\" stroke=\"#1B3F8B\" stroke-width=\"4\" fill=\"#1B3F8B\" fill-opacity=\"1.0\"/></g><rect x=\"248.0\" y=\"248.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#999999\" stroke-width=\"2\" fill=\"none\" stroke-dasharray=\"6,5\"/><text x=\"298.0\" y=\"310.0\" font-size=\"40\" font-family=\"Arial\" text-anchor=\"middle\" fill=\"#999999\">?</text></svg>",
+      "optionType": "image",
+      "options": [
+        {
+          "id": "A",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip178\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip178)\"><polygon points=\"92.81,49.34 52.83,93.75 34.36,36.91\" stroke=\"#B8860B\" stroke-width=\"4\" fill=\"#B8860B\" fill-opacity=\"1.0\"/></g></svg>"
+        },
+        {
+          "id": "B",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip179\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip179)\"><polygon points=\"79.75,32.82 87.18,79.75 40.25,87.18 32.82,40.25\" stroke=\"#1B3F8B\" stroke-width=\"4\" fill=\"#1B3F8B\" fill-opacity=\"1.0\"/></g></svg>"
+        },
+        {
+          "id": "C",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip180\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip180)\"><polygon points=\"60.00,25.50 89.88,77.25 30.12,77.25\" stroke=\"#2E7D32\" stroke-width=\"4\" fill=\"#2E7D32\" fill-opacity=\"1.0\"/></g></svg>"
+        },
+        {
+          "id": "D",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip181\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip181)\"><polygon points=\"92.81,49.34 52.83,93.75 34.36,36.91\" stroke=\"#2E7D32\" stroke-width=\"4\" fill=\"#2E7D32\" fill-opacity=\"1.0\"/></g></svg>"
+        },
+        {
+          "id": "E",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip182\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip182)\"><polygon points=\"88.53,50.73 82.29,80.07 53.76,89.34 31.47,69.27 37.71,39.93 66.24,30.66\" stroke=\"#B03A2E\" stroke-width=\"4\" fill=\"#B03A2E\" fill-opacity=\"1.0\"/></g></svg>"
+        },
+        {
+          "id": "F",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip183\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip183)\"><polygon points=\"92.81,70.66 34.36,83.09 52.83,26.25\" stroke=\"#2E7D32\" stroke-width=\"4\" fill=\"#2E7D32\" fill-opacity=\"1.0\"/></g></svg>"
+        }
+      ],
+      "correctOptionIndex": 3,
+      "correctOptionId": "D",
+      "internalRuleNote": "col->shape/color=[('hexagon', '#B03A2E'), ('square', '#1B3F8B'), ('triangle', '#2E7D32')], row->rotation step=36",
+      "domain": "VISUAL",
+      "difficultyTier": 3
+    },
+    {
+      "order": 35,
+      "category": "LOGICAL_DEDUCTION",
+      "difficulty": "hard",
+      "promptType": "text",
+      "promptText": "All mammals are warm-blooded. All whales are mammals. A blue whale is a whale. Is a blue whale warm-blooded?",
+      "optionType": "text",
+      "options": [
+        {
+          "id": "A",
+          "text": "Only adult blue whales"
+        },
+        {
+          "id": "B",
+          "text": "Maybe"
+        },
+        {
+          "id": "C",
+          "text": "Cannot be determined"
+        },
+        {
+          "id": "D",
+          "text": "Only in cold water"
+        },
+        {
+          "id": "E",
+          "text": "No"
+        },
+        {
+          "id": "F",
+          "text": "Yes"
+        }
+      ],
+      "correctOptionIndex": 5,
+      "correctOptionId": "F",
+      "internalRuleNote": "chained 3-premise syllogism (whale -> mammal -> warm-blooded)",
+      "domain": "LOGICAL",
+      "difficultyTier": 3
+    },
+    {
+      "order": 36,
+      "category": "SHADING_CYCLE",
+      "difficulty": "hard",
+      "promptType": "image",
+      "promptSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 160\" width=\"520\" height=\"160\"><rect width=\"520\" height=\"160\" fill=\"white\"/><rect x=\"33.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#CCCCCC\" stroke-width=\"2\" fill=\"none\"/><clipPath id=\"clip220\"><rect x=\"33.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip220)\"><polygon points=\"83.00,40.90 116.86,99.55 49.14,99.55\" stroke=\"#1B3F8B\" stroke-width=\"4\" fill=\"white\" fill-opacity=\"1.0\"/></g><rect x=\"151.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#CCCCCC\" stroke-width=\"2\" fill=\"none\"/><clipPath id=\"clip221\"><rect x=\"151.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip221)\"><polygon points=\"201.00,40.90 234.86,99.55 167.14,99.55\" stroke=\"#1B3F8B\" stroke-width=\"4\" fill=\"#1B3F8B\" fill-opacity=\"0.45\"/></g><rect x=\"269.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#CCCCCC\" stroke-width=\"2\" fill=\"none\"/><clipPath id=\"clip222\"><rect x=\"269.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip222)\"><polygon points=\"319.00,40.90 352.86,99.55 285.14,99.55\" stroke=\"#1B3F8B\" stroke-width=\"4\" fill=\"#1B3F8B\" fill-opacity=\"1.0\"/></g><rect x=\"387.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#999999\" stroke-width=\"2\" fill=\"none\" stroke-dasharray=\"6,5\"/><text x=\"437.0\" y=\"92.0\" font-size=\"46\" font-family=\"Arial\" text-anchor=\"middle\" fill=\"#999999\">?</text></svg>",
+      "optionType": "image",
+      "options": [
+        {
+          "id": "A",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip223\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip223)\"><polygon points=\"60.00,20.90 93.86,79.55 26.14,79.55\" stroke=\"#1B3F8B\" stroke-width=\"4\" fill=\"#1B3F8B\" fill-opacity=\"0.45\"/></g></svg>"
+        },
+        {
+          "id": "B",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip224\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip224)\"><polygon points=\"60.00,20.90 93.86,79.55 26.14,79.55\" stroke=\"#B8860B\" stroke-width=\"4\" fill=\"white\" fill-opacity=\"1.0\"/></g></svg>"
+        },
+        {
+          "id": "C",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip225\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip225)\"><polygon points=\"60.00,20.90 93.86,79.55 26.14,79.55\" stroke=\"#1B3F8B\" stroke-width=\"4\" fill=\"#1B3F8B\" fill-opacity=\"1.0\"/></g></svg>"
+        },
+        {
+          "id": "D",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip226\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip226)\"><polygon points=\"60.00,32.63 83.70,73.68 36.30,73.69\" stroke=\"#1B3F8B\" stroke-width=\"4\" fill=\"white\" fill-opacity=\"1.0\"/></g></svg>"
+        },
+        {
+          "id": "E",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip227\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip227)\"><polygon points=\"60.00,20.90 93.86,79.55 26.14,79.55\" stroke=\"#1B3F8B\" stroke-width=\"4\" fill=\"white\" fill-opacity=\"1.0\"/></g></svg>"
+        },
+        {
+          "id": "F",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip228\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip228)\"><polygon points=\"60.00,20.90 93.86,79.55 26.14,79.55\" stroke=\"#1B3F8B\" stroke-width=\"4\" fill=\"white\" fill-opacity=\"1.0\"/></g></svg>"
+        }
+      ],
+      "correctOptionIndex": 5,
+      "correctOptionId": "F",
+      "internalRuleNote": "shape=triangle, states=['outline', 'half', 'full', 'outline']",
+      "domain": "VISUAL",
+      "difficultyTier": 3
+    },
+    {
+      "order": 37,
+      "category": "ELEMENT_COUNT",
+      "difficulty": "hard",
+      "promptType": "image",
+      "promptSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 160\" width=\"520\" height=\"160\"><rect width=\"520\" height=\"160\" fill=\"white\"/><rect x=\"33.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#CCCCCC\" stroke-width=\"2\" fill=\"none\"/><clipPath id=\"clip265\"><rect x=\"33.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip265)\"><circle cx=\"66.20\" cy=\"80.00\" r=\"9.41\" fill=\"#2E7D32\"/><circle cx=\"99.80\" cy=\"80.00\" r=\"9.41\" fill=\"#2E7D32\"/></g><rect x=\"151.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#CCCCCC\" stroke-width=\"2\" fill=\"none\"/><clipPath id=\"clip266\"><rect x=\"151.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip266)\"><circle cx=\"175.80\" cy=\"80.00\" r=\"5.00\" fill=\"#2E7D32\"/><circle cx=\"192.60\" cy=\"80.00\" r=\"5.00\" fill=\"#2E7D32\"/><circle cx=\"209.40\" cy=\"80.00\" r=\"5.00\" fill=\"#2E7D32\"/><circle cx=\"226.20\" cy=\"80.00\" r=\"5.00\" fill=\"#2E7D32\"/></g><rect x=\"269.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#CCCCCC\" stroke-width=\"2\" fill=\"none\"/><clipPath id=\"clip267\"><rect x=\"269.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip267)\"><circle cx=\"296.60\" cy=\"57.60\" r=\"6.27\" fill=\"#2E7D32\"/><circle cx=\"319.00\" cy=\"57.60\" r=\"6.27\" fill=\"#2E7D32\"/><circle cx=\"341.40\" cy=\"57.60\" r=\"6.27\" fill=\"#2E7D32\"/><circle cx=\"296.60\" cy=\"80.00\" r=\"6.27\" fill=\"#2E7D32\"/><circle cx=\"319.00\" cy=\"80.00\" r=\"6.27\" fill=\"#2E7D32\"/><circle cx=\"341.40\" cy=\"80.00\" r=\"6.27\" fill=\"#2E7D32\"/><circle cx=\"296.60\" cy=\"102.40\" r=\"6.27\" fill=\"#2E7D32\"/><circle cx=\"319.00\" cy=\"102.40\" r=\"6.27\" fill=\"#2E7D32\"/></g><rect x=\"387.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#999999\" stroke-width=\"2\" fill=\"none\" stroke-dasharray=\"6,5\"/><text x=\"437.0\" y=\"92.0\" font-size=\"46\" font-family=\"Arial\" text-anchor=\"middle\" fill=\"#999999\">?</text></svg>",
+      "optionType": "image",
+      "options": [
+        {
+          "id": "A",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip268\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip268)\"><circle cx=\"34.80\" cy=\"34.80\" r=\"5.00\" fill=\"#2E7D32\"/><circle cx=\"51.60\" cy=\"34.80\" r=\"5.00\" fill=\"#2E7D32\"/><circle cx=\"68.40\" cy=\"34.80\" r=\"5.00\" fill=\"#2E7D32\"/><circle cx=\"85.20\" cy=\"34.80\" r=\"5.00\" fill=\"#2E7D32\"/><circle cx=\"34.80\" cy=\"51.60\" r=\"5.00\" fill=\"#2E7D32\"/><circle cx=\"51.60\" cy=\"51.60\" r=\"5.00\" fill=\"#2E7D32\"/><circle cx=\"68.40\" cy=\"51.60\" r=\"5.00\" fill=\"#2E7D32\"/><circle cx=\"85.20\" cy=\"51.60\" r=\"5.00\" fill=\"#2E7D32\"/><circle cx=\"34.80\" cy=\"68.40\" r=\"5.00\" fill=\"#2E7D32\"/><circle cx=\"51.60\" cy=\"68.40\" r=\"5.00\" fill=\"#2E7D32\"/><circle cx=\"68.40\" cy=\"68.40\" r=\"5.00\" fill=\"#2E7D32\"/><circle cx=\"85.20\" cy=\"68.40\" r=\"5.00\" fill=\"#2E7D32\"/><circle cx=\"34.80\" cy=\"85.20\" r=\"5.00\" fill=\"#2E7D32\"/><circle cx=\"51.60\" cy=\"85.20\" r=\"5.00\" fill=\"#2E7D32\"/><circle cx=\"68.40\" cy=\"85.20\" r=\"5.00\" fill=\"#2E7D32\"/><circle cx=\"85.20\" cy=\"85.20\" r=\"5.00\" fill=\"#2E7D32\"/></g></svg>"
+        },
+        {
+          "id": "B",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip269\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip269)\"><circle cx=\"33.12\" cy=\"39.84\" r=\"5.00\" fill=\"#2E7D32\"/><circle cx=\"46.56\" cy=\"39.84\" r=\"5.00\" fill=\"#2E7D32\"/><circle cx=\"60.00\" cy=\"39.84\" r=\"5.00\" fill=\"#2E7D32\"/><circle cx=\"73.44\" cy=\"39.84\" r=\"5.00\" fill=\"#2E7D32\"/><circle cx=\"86.88\" cy=\"39.84\" r=\"5.00\" fill=\"#2E7D32\"/><circle cx=\"33.12\" cy=\"53.28\" r=\"5.00\" fill=\"#2E7D32\"/><circle cx=\"46.56\" cy=\"53.28\" r=\"5.00\" fill=\"#2E7D32\"/><circle cx=\"60.00\" cy=\"53.28\" r=\"5.00\" fill=\"#2E7D32\"/><circle cx=\"73.44\" cy=\"53.28\" r=\"5.00\" fill=\"#2E7D32\"/><circle cx=\"86.88\" cy=\"53.28\" r=\"5.00\" fill=\"#2E7D32\"/><circle cx=\"33.12\" cy=\"66.72\" r=\"5.00\" fill=\"#2E7D32\"/><circle cx=\"46.56\" cy=\"66.72\" r=\"5.00\" fill=\"#2E7D32\"/><circle cx=\"60.00\" cy=\"66.72\" r=\"5.00\" fill=\"#2E7D32\"/><circle cx=\"73.44\" cy=\"66.72\" r=\"5.00\" fill=\"#2E7D32\"/><circle cx=\"86.88\" cy=\"66.72\" r=\"5.00\" fill=\"#2E7D32\"/><circle cx=\"33.12\" cy=\"80.16\" r=\"5.00\" fill=\"#2E7D32\"/><circle cx=\"46.56\" cy=\"80.16\" r=\"5.00\" fill=\"#2E7D32\"/></g></svg>"
+        },
+        {
+          "id": "C",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip270\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip270)\"><circle cx=\"34.80\" cy=\"34.80\" r=\"5.00\" fill=\"#B8860B\"/><circle cx=\"51.60\" cy=\"34.80\" r=\"5.00\" fill=\"#B8860B\"/><circle cx=\"68.40\" cy=\"34.80\" r=\"5.00\" fill=\"#B8860B\"/><circle cx=\"85.20\" cy=\"34.80\" r=\"5.00\" fill=\"#B8860B\"/><circle cx=\"34.80\" cy=\"51.60\" r=\"5.00\" fill=\"#B8860B\"/><circle cx=\"51.60\" cy=\"51.60\" r=\"5.00\" fill=\"#B8860B\"/><circle cx=\"68.40\" cy=\"51.60\" r=\"5.00\" fill=\"#B8860B\"/><circle cx=\"85.20\" cy=\"51.60\" r=\"5.00\" fill=\"#B8860B\"/><circle cx=\"34.80\" cy=\"68.40\" r=\"5.00\" fill=\"#B8860B\"/><circle cx=\"51.60\" cy=\"68.40\" r=\"5.00\" fill=\"#B8860B\"/><circle cx=\"68.40\" cy=\"68.40\" r=\"5.00\" fill=\"#B8860B\"/><circle cx=\"85.20\" cy=\"68.40\" r=\"5.00\" fill=\"#B8860B\"/><circle cx=\"34.80\" cy=\"85.20\" r=\"5.00\" fill=\"#B8860B\"/><circle cx=\"51.60\" cy=\"85.20\" r=\"5.00\" fill=\"#B8860B\"/><circle cx=\"68.40\" cy=\"85.20\" r=\"5.00\" fill=\"#B8860B\"/><circle cx=\"85.20\" cy=\"85.20\" r=\"5.00\" fill=\"#B8860B\"/></g></svg>"
+        },
+        {
+          "id": "D",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip271\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip271)\"><circle cx=\"34.80\" cy=\"60.00\" r=\"5.00\" fill=\"#2E7D32\"/><circle cx=\"51.60\" cy=\"60.00\" r=\"5.00\" fill=\"#2E7D32\"/><circle cx=\"68.40\" cy=\"60.00\" r=\"5.00\" fill=\"#2E7D32\"/><circle cx=\"85.20\" cy=\"60.00\" r=\"5.00\" fill=\"#2E7D32\"/></g></svg>"
+        },
+        {
+          "id": "E",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip272\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip272)\"><circle cx=\"34.80\" cy=\"34.80\" r=\"5.00\" fill=\"#2E7D32\"/><circle cx=\"51.60\" cy=\"34.80\" r=\"5.00\" fill=\"#2E7D32\"/><circle cx=\"68.40\" cy=\"34.80\" r=\"5.00\" fill=\"#2E7D32\"/><circle cx=\"85.20\" cy=\"34.80\" r=\"5.00\" fill=\"#2E7D32\"/><circle cx=\"34.80\" cy=\"51.60\" r=\"5.00\" fill=\"#2E7D32\"/><circle cx=\"51.60\" cy=\"51.60\" r=\"5.00\" fill=\"#2E7D32\"/><circle cx=\"68.40\" cy=\"51.60\" r=\"5.00\" fill=\"#2E7D32\"/><circle cx=\"85.20\" cy=\"51.60\" r=\"5.00\" fill=\"#2E7D32\"/><circle cx=\"34.80\" cy=\"68.40\" r=\"5.00\" fill=\"#2E7D32\"/><circle cx=\"51.60\" cy=\"68.40\" r=\"5.00\" fill=\"#2E7D32\"/><circle cx=\"68.40\" cy=\"68.40\" r=\"5.00\" fill=\"#2E7D32\"/><circle cx=\"85.20\" cy=\"68.40\" r=\"5.00\" fill=\"#2E7D32\"/><circle cx=\"34.80\" cy=\"85.20\" r=\"5.00\" fill=\"#2E7D32\"/><circle cx=\"51.60\" cy=\"85.20\" r=\"5.00\" fill=\"#2E7D32\"/><circle cx=\"68.40\" cy=\"85.20\" r=\"5.00\" fill=\"#2E7D32\"/></g></svg>"
+        },
+        {
+          "id": "F",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip273\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip273)\"><circle cx=\"37.60\" cy=\"37.60\" r=\"6.27\" fill=\"#2E7D32\"/><circle cx=\"60.00\" cy=\"37.60\" r=\"6.27\" fill=\"#2E7D32\"/><circle cx=\"82.40\" cy=\"37.60\" r=\"6.27\" fill=\"#2E7D32\"/><circle cx=\"37.60\" cy=\"60.00\" r=\"6.27\" fill=\"#2E7D32\"/><circle cx=\"60.00\" cy=\"60.00\" r=\"6.27\" fill=\"#2E7D32\"/><circle cx=\"82.40\" cy=\"60.00\" r=\"6.27\" fill=\"#2E7D32\"/><circle cx=\"37.60\" cy=\"82.40\" r=\"6.27\" fill=\"#2E7D32\"/><circle cx=\"60.00\" cy=\"82.40\" r=\"6.27\" fill=\"#2E7D32\"/></g></svg>"
+        }
+      ],
+      "correctOptionIndex": 0,
+      "correctOptionId": "A",
+      "internalRuleNote": "counts=[2, 4, 8, 16], geometric (x2)",
+      "domain": "VISUAL",
+      "difficultyTier": 3
+    },
+    {
+      "order": 38,
+      "category": "RULE_TRANSFER",
+      "difficulty": "hard",
+      "promptType": "image",
+      "promptSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 280\" width=\"420\" height=\"280\"><rect width=\"420\" height=\"280\" fill=\"white\"/><rect x=\"14.0\" y=\"24.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#CCCCCC\" stroke-width=\"2\" fill=\"none\"/><clipPath id=\"clip318\"><rect x=\"14.0\" y=\"24.0\" width=\"100\" height=\"100\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip318)\"><circle cx=\"41.60\" cy=\"74.00\" r=\"6.27\" fill=\"#B8860B\"/><circle cx=\"64.00\" cy=\"74.00\" r=\"6.27\" fill=\"#B8860B\"/><circle cx=\"86.40\" cy=\"74.00\" r=\"6.27\" fill=\"#B8860B\"/></g><text x=\"137.0\" y=\"84.0\" font-size=\"30\" font-family=\"Arial\" text-anchor=\"middle\" fill=\"#555555\">+</text><rect x=\"160.0\" y=\"24.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#CCCCCC\" stroke-width=\"2\" fill=\"none\"/><clipPath id=\"clip319\"><rect x=\"160.0\" y=\"24.0\" width=\"100\" height=\"100\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip319)\"><circle cx=\"184.80\" cy=\"74.00\" r=\"5.00\" fill=\"#B8860B\"/><circle cx=\"201.60\" cy=\"74.00\" r=\"5.00\" fill=\"#B8860B\"/><circle cx=\"218.40\" cy=\"74.00\" r=\"5.00\" fill=\"#B8860B\"/><circle cx=\"235.20\" cy=\"74.00\" r=\"5.00\" fill=\"#B8860B\"/></g><text x=\"283.0\" y=\"84.0\" font-size=\"30\" font-family=\"Arial\" text-anchor=\"middle\" fill=\"#555555\">=</text><rect x=\"306.0\" y=\"24.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#CCCCCC\" stroke-width=\"2\" fill=\"none\"/><clipPath id=\"clip320\"><rect x=\"306.0\" y=\"24.0\" width=\"100\" height=\"100\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip320)\"><circle cx=\"333.60\" cy=\"51.60\" r=\"6.27\" fill=\"#B8860B\"/><circle cx=\"356.00\" cy=\"51.60\" r=\"6.27\" fill=\"#B8860B\"/><circle cx=\"378.40\" cy=\"51.60\" r=\"6.27\" fill=\"#B8860B\"/><circle cx=\"333.60\" cy=\"74.00\" r=\"6.27\" fill=\"#B8860B\"/><circle cx=\"356.00\" cy=\"74.00\" r=\"6.27\" fill=\"#B8860B\"/><circle cx=\"378.40\" cy=\"74.00\" r=\"6.27\" fill=\"#B8860B\"/><circle cx=\"333.60\" cy=\"96.40\" r=\"6.27\" fill=\"#B8860B\"/></g><rect x=\"14.0\" y=\"184.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#CCCCCC\" stroke-width=\"2\" fill=\"none\"/><clipPath id=\"clip321\"><rect x=\"14.0\" y=\"184.0\" width=\"100\" height=\"100\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip321)\"><circle cx=\"38.80\" cy=\"234.00\" r=\"5.00\" fill=\"#B8860B\"/><circle cx=\"55.60\" cy=\"234.00\" r=\"5.00\" fill=\"#B8860B\"/><circle cx=\"72.40\" cy=\"234.00\" r=\"5.00\" fill=\"#B8860B\"/><circle cx=\"89.20\" cy=\"234.00\" r=\"5.00\" fill=\"#B8860B\"/></g><text x=\"137.0\" y=\"244.0\" font-size=\"30\" font-family=\"Arial\" text-anchor=\"middle\" fill=\"#555555\">+</text><rect x=\"160.0\" y=\"184.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#CCCCCC\" stroke-width=\"2\" fill=\"none\"/><clipPath id=\"clip322\"><rect x=\"160.0\" y=\"184.0\" width=\"100\" height=\"100\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip322)\"><circle cx=\"184.80\" cy=\"234.00\" r=\"5.00\" fill=\"#B8860B\"/><circle cx=\"201.60\" cy=\"234.00\" r=\"5.00\" fill=\"#B8860B\"/><circle cx=\"218.40\" cy=\"234.00\" r=\"5.00\" fill=\"#B8860B\"/><circle cx=\"235.20\" cy=\"234.00\" r=\"5.00\" fill=\"#B8860B\"/></g><text x=\"283.0\" y=\"244.0\" font-size=\"30\" font-family=\"Arial\" text-anchor=\"middle\" fill=\"#555555\">=</text><rect x=\"306.0\" y=\"184.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#999999\" stroke-width=\"2\" fill=\"none\" stroke-dasharray=\"6,5\"/><text x=\"356.0\" y=\"246.0\" font-size=\"46\" font-family=\"Arial\" text-anchor=\"middle\" fill=\"#999999\">?</text></svg>",
+      "optionType": "image",
+      "options": [
+        {
+          "id": "A",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip323\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip323)\"><circle cx=\"37.60\" cy=\"37.60\" r=\"6.27\" fill=\"#B03A2E\"/><circle cx=\"60.00\" cy=\"37.60\" r=\"6.27\" fill=\"#B03A2E\"/><circle cx=\"82.40\" cy=\"37.60\" r=\"6.27\" fill=\"#B03A2E\"/><circle cx=\"37.60\" cy=\"60.00\" r=\"6.27\" fill=\"#B03A2E\"/><circle cx=\"60.00\" cy=\"60.00\" r=\"6.27\" fill=\"#B03A2E\"/><circle cx=\"82.40\" cy=\"60.00\" r=\"6.27\" fill=\"#B03A2E\"/><circle cx=\"37.60\" cy=\"82.40\" r=\"6.27\" fill=\"#B03A2E\"/><circle cx=\"60.00\" cy=\"82.40\" r=\"6.27\" fill=\"#B03A2E\"/></g></svg>"
+        },
+        {
+          "id": "B",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip324\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip324)\"><circle cx=\"37.60\" cy=\"37.60\" r=\"6.27\" fill=\"#B8860B\"/><circle cx=\"60.00\" cy=\"37.60\" r=\"6.27\" fill=\"#B8860B\"/><circle cx=\"82.40\" cy=\"37.60\" r=\"6.27\" fill=\"#B8860B\"/><circle cx=\"37.60\" cy=\"60.00\" r=\"6.27\" fill=\"#B8860B\"/><circle cx=\"60.00\" cy=\"60.00\" r=\"6.27\" fill=\"#B8860B\"/><circle cx=\"82.40\" cy=\"60.00\" r=\"6.27\" fill=\"#B8860B\"/><circle cx=\"37.60\" cy=\"82.40\" r=\"6.27\" fill=\"#B8860B\"/><circle cx=\"60.00\" cy=\"82.40\" r=\"6.27\" fill=\"#B8860B\"/><circle cx=\"82.40\" cy=\"82.40\" r=\"6.27\" fill=\"#B8860B\"/></g></svg>"
+        },
+        {
+          "id": "C",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip325\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip325)\"><circle cx=\"34.80\" cy=\"60.00\" r=\"5.00\" fill=\"#B8860B\"/><circle cx=\"51.60\" cy=\"60.00\" r=\"5.00\" fill=\"#B8860B\"/><circle cx=\"68.40\" cy=\"60.00\" r=\"5.00\" fill=\"#B8860B\"/><circle cx=\"85.20\" cy=\"60.00\" r=\"5.00\" fill=\"#B8860B\"/></g></svg>"
+        },
+        {
+          "id": "D",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip326\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip326)\"><circle cx=\"34.80\" cy=\"43.20\" r=\"5.00\" fill=\"#B8860B\"/><circle cx=\"51.60\" cy=\"43.20\" r=\"5.00\" fill=\"#B8860B\"/><circle cx=\"68.40\" cy=\"43.20\" r=\"5.00\" fill=\"#B8860B\"/><circle cx=\"85.20\" cy=\"43.20\" r=\"5.00\" fill=\"#B8860B\"/><circle cx=\"34.80\" cy=\"60.00\" r=\"5.00\" fill=\"#B8860B\"/><circle cx=\"51.60\" cy=\"60.00\" r=\"5.00\" fill=\"#B8860B\"/><circle cx=\"68.40\" cy=\"60.00\" r=\"5.00\" fill=\"#B8860B\"/><circle cx=\"85.20\" cy=\"60.00\" r=\"5.00\" fill=\"#B8860B\"/><circle cx=\"34.80\" cy=\"76.80\" r=\"5.00\" fill=\"#B8860B\"/><circle cx=\"51.60\" cy=\"76.80\" r=\"5.00\" fill=\"#B8860B\"/><circle cx=\"68.40\" cy=\"76.80\" r=\"5.00\" fill=\"#B8860B\"/><circle cx=\"85.20\" cy=\"76.80\" r=\"5.00\" fill=\"#B8860B\"/></g></svg>"
+        },
+        {
+          "id": "E",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip327\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip327)\"><circle cx=\"37.60\" cy=\"37.60\" r=\"6.27\" fill=\"#B8860B\"/><circle cx=\"60.00\" cy=\"37.60\" r=\"6.27\" fill=\"#B8860B\"/><circle cx=\"82.40\" cy=\"37.60\" r=\"6.27\" fill=\"#B8860B\"/><circle cx=\"37.60\" cy=\"60.00\" r=\"6.27\" fill=\"#B8860B\"/><circle cx=\"60.00\" cy=\"60.00\" r=\"6.27\" fill=\"#B8860B\"/><circle cx=\"82.40\" cy=\"60.00\" r=\"6.27\" fill=\"#B8860B\"/><circle cx=\"37.60\" cy=\"82.40\" r=\"6.27\" fill=\"#B8860B\"/></g></svg>"
+        },
+        {
+          "id": "F",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip328\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip328)\"><circle cx=\"37.60\" cy=\"37.60\" r=\"6.27\" fill=\"#B8860B\"/><circle cx=\"60.00\" cy=\"37.60\" r=\"6.27\" fill=\"#B8860B\"/><circle cx=\"82.40\" cy=\"37.60\" r=\"6.27\" fill=\"#B8860B\"/><circle cx=\"37.60\" cy=\"60.00\" r=\"6.27\" fill=\"#B8860B\"/><circle cx=\"60.00\" cy=\"60.00\" r=\"6.27\" fill=\"#B8860B\"/><circle cx=\"82.40\" cy=\"60.00\" r=\"6.27\" fill=\"#B8860B\"/><circle cx=\"37.60\" cy=\"82.40\" r=\"6.27\" fill=\"#B8860B\"/><circle cx=\"60.00\" cy=\"82.40\" r=\"6.27\" fill=\"#B8860B\"/></g></svg>"
+        }
+      ],
+      "correctOptionIndex": 5,
+      "correctOptionId": "F",
+      "internalRuleNote": "example 3+4=7, question 4+4=?(8)",
+      "domain": "VISUAL",
+      "difficultyTier": 3
+    },
+    {
+      "order": 39,
+      "category": "COMBINED_RULES",
+      "difficulty": "hard",
+      "promptType": "image",
+      "promptSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 160\" width=\"520\" height=\"160\"><rect width=\"520\" height=\"160\" fill=\"white\"/><rect x=\"33.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#CCCCCC\" stroke-width=\"2\" fill=\"none\"/><clipPath id=\"clip365\"><rect x=\"33.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip365)\"><polygon points=\"83.00,40.90 116.86,99.55 49.14,99.55\" stroke=\"#1B3F8B\" stroke-width=\"4\" fill=\"white\" fill-opacity=\"1.0\"/></g><rect x=\"151.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#CCCCCC\" stroke-width=\"2\" fill=\"none\"/><clipPath id=\"clip366\"><rect x=\"151.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip366)\"><polygon points=\"228.65,52.35 211.12,117.77 163.23,69.88\" stroke=\"#1B3F8B\" stroke-width=\"4\" fill=\"#1B3F8B\" fill-opacity=\"0.45\"/></g><rect x=\"269.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#CCCCCC\" stroke-width=\"2\" fill=\"none\"/><clipPath id=\"clip367\"><rect x=\"269.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip367)\"><polygon points=\"358.10,80.00 299.45,113.86 299.45,46.14\" stroke=\"#1B3F8B\" stroke-width=\"4\" fill=\"#1B3F8B\" fill-opacity=\"1.0\"/></g><rect x=\"387.0\" y=\"30.0\" width=\"100\" height=\"100\" rx=\"10\" stroke=\"#999999\" stroke-width=\"2\" fill=\"none\" stroke-dasharray=\"6,5\"/><text x=\"437.0\" y=\"92.0\" font-size=\"46\" font-family=\"Arial\" text-anchor=\"middle\" fill=\"#999999\">?</text></svg>",
+      "optionType": "image",
+      "options": [
+        {
+          "id": "A",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip368\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip368)\"><polygon points=\"87.65,87.65 22.23,70.12 70.12,22.23\" stroke=\"#1B3F8B\" stroke-width=\"4\" fill=\"white\" fill-opacity=\"1.0\"/></g></svg>"
+        },
+        {
+          "id": "B",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip369\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip369)\"><polygon points=\"87.65,87.65 22.23,70.12 70.12,22.23\" stroke=\"#B8860B\" stroke-width=\"4\" fill=\"white\" fill-opacity=\"1.0\"/></g></svg>"
+        },
+        {
+          "id": "C",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip370\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip370)\"><polygon points=\"99.10,60.00 40.45,93.86 40.45,26.14\" stroke=\"#1B3F8B\" stroke-width=\"4\" fill=\"white\" fill-opacity=\"1.0\"/></g></svg>"
+        },
+        {
+          "id": "D",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip371\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip371)\"><polygon points=\"60.00,20.90 93.86,79.55 26.14,79.55\" stroke=\"#1B3F8B\" stroke-width=\"4\" fill=\"white\" fill-opacity=\"1.0\"/></g></svg>"
+        },
+        {
+          "id": "E",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip372\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip372)\"><polygon points=\"87.65,87.65 22.23,70.12 70.12,22.23\" stroke=\"#1B3F8B\" stroke-width=\"4\" fill=\"#1B3F8B\" fill-opacity=\"1.0\"/></g></svg>"
+        },
+        {
+          "id": "F",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect width=\"120\" height=\"120\" fill=\"white\"/><clipPath id=\"clip373\"><rect x=\"4.0\" y=\"4.0\" width=\"112\" height=\"112\" rx=\"10\"/></clipPath><g clip-path=\"url(#clip373)\"><polygon points=\"60.00,99.10 26.14,40.45 93.86,40.45\" stroke=\"#1B3F8B\" stroke-width=\"4\" fill=\"white\" fill-opacity=\"1.0\"/></g></svg>"
+        }
+      ],
+      "correctOptionIndex": 0,
+      "correctOptionId": "A",
+      "internalRuleNote": "shape=triangle, rot_step=45, shading_seq=['outline', 'half', 'full']",
+      "domain": "VISUAL",
+      "difficultyTier": 3
+    },
+    {
+      "order": 40,
+      "category": "VERBAL_ANALOGY",
+      "difficulty": "hard",
+      "promptType": "text",
+      "promptText": "Author is to Book as Composer is to ___?",
+      "optionType": "text",
+      "options": [
+        {
+          "id": "A",
+          "text": "Concert"
+        },
+        {
+          "id": "B",
+          "text": "Music"
+        },
+        {
+          "id": "C",
+          "text": "Song"
+        },
+        {
+          "id": "D",
+          "text": "Melody"
+        },
+        {
+          "id": "E",
+          "text": "Note"
+        },
+        {
+          "id": "F",
+          "text": "Piano"
+        }
+      ],
+      "correctOptionIndex": 1,
+      "correctOptionId": "B",
+      "internalRuleNote": "creator to their creation",
+      "domain": "VERBAL",
+      "difficultyTier": 3
+    },
+    {
+      "order": 41,
+      "category": "NUMBER_SERIES",
+      "difficulty": "hard",
+      "promptType": "text",
+      "promptText": "3, 6, 5, 10, 9, ?",
+      "optionType": "text",
+      "options": [
+        {
+          "id": "A",
+          "text": "18"
+        },
+        {
+          "id": "B",
+          "text": "17"
+        },
+        {
+          "id": "C",
+          "text": "19"
+        },
+        {
+          "id": "D",
+          "text": "10"
+        },
+        {
+          "id": "E",
+          "text": "-18"
+        },
+        {
+          "id": "F",
+          "text": "27"
+        }
+      ],
+      "correctOptionIndex": 0,
+      "correctOptionId": "A",
+      "internalRuleNote": "alternating x2, -1 (two rules, repeating)",
+      "domain": "NUMERICAL",
+      "difficultyTier": 3
+    },
+    {
+      "order": 42,
+      "category": "LETTER_SERIES",
+      "difficulty": "hard",
+      "promptType": "text",
+      "promptText": "A, B, F, G, K, ?",
+      "optionType": "text",
+      "options": [
+        {
+          "id": "A",
+          "text": "K"
+        },
+        {
+          "id": "B",
+          "text": "Q"
+        },
+        {
+          "id": "C",
+          "text": "J"
+        },
+        {
+          "id": "D",
+          "text": "M"
+        },
+        {
+          "id": "E",
+          "text": "S"
+        },
+        {
+          "id": "F",
+          "text": "L"
+        }
+      ],
+      "correctOptionIndex": 5,
+      "correctOptionId": "F",
+      "internalRuleNote": "alternating skip +1, +4 (two rules, repeating)",
+      "domain": "NUMERICAL",
+      "difficultyTier": 3
+    },
+    {
+      "order": 43,
+      "category": "LOGICAL_DEDUCTION",
+      "difficulty": "hard",
+      "promptType": "text",
+      "promptText": "There are three friends: Amina, Baraka, and Chiku. Amina is older than Baraka. Baraka is older than Chiku. Who is the youngest of the three?",
+      "optionType": "text",
+      "options": [
+        {
+          "id": "A",
+          "text": "Baraka is the youngest"
+        },
+        {
+          "id": "B",
+          "text": "Baraka"
+        },
+        {
+          "id": "C",
+          "text": "Chiku"
+        },
+        {
+          "id": "D",
+          "text": "Cannot be determined"
+        },
+        {
+          "id": "E",
+          "text": "Amina"
+        },
+        {
+          "id": "F",
+          "text": "Amina and Baraka are the same age"
+        }
+      ],
+      "correctOptionIndex": 2,
+      "correctOptionId": "C",
+      "internalRuleNote": "transitive ordering (chained comparison, 2 clues -> full ranking)",
+      "domain": "LOGICAL",
+      "difficultyTier": 3
+    },
+    {
+      "order": 44,
+      "category": "VERBAL_ANALOGY",
+      "difficulty": "hard",
+      "promptType": "text",
+      "promptText": "Seed is to Tree as Egg is to ___?",
+      "optionType": "text",
+      "options": [
+        {
+          "id": "A",
+          "text": "Farm"
+        },
+        {
+          "id": "B",
+          "text": "Feather"
+        },
+        {
+          "id": "C",
+          "text": "Nest"
+        },
+        {
+          "id": "D",
+          "text": "Shell"
+        },
+        {
+          "id": "E",
+          "text": "Chicken"
+        },
+        {
+          "id": "F",
+          "text": "Bird"
+        }
+      ],
+      "correctOptionIndex": 4,
+      "correctOptionId": "E",
+      "internalRuleNote": "early stage to mature form",
+      "domain": "VERBAL",
+      "difficultyTier": 3
+    }
+  ]
+}

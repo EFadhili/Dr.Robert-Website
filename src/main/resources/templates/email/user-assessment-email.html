@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Talent GPS Evaluation</title>
+</head>
+<body style="margin:0; padding:20px; background:#f8fafc; font-family:Arial, Helvetica, sans-serif;">
+
+<div style="max-width:600px; margin:20px auto; background:#ffffff;
+                border:1px solid #e2e8f0; border-radius:12px; overflow:hidden;">
+
+    <!-- Header ribbon -->
+    <div style="background:linear-gradient(to right, #1e2d8a, #141c54);
+                    padding:28px 30px; text-align:center;
+                    border-bottom:4px solid #d4af37;">
+        <div style="color:#d4af37; font-size:12px; font-weight:700;
+                        letter-spacing:3px; text-transform:uppercase;
+                        margin-bottom:8px;">
+            Assessment Complete
+        </div>
+        <div style="color:#ffffff; font-size:22px; font-weight:900;
+                        letter-spacing:1px; line-height:1.3;">
+            THE TALENT GPS EVALUATION
+        </div>
+    </div>
+
+    <!-- Body -->
+    <div style="padding:30px;">
+
+        <p style="font-size:16px; color:#0f172a; font-weight:600;
+                      margin:0 0 16px 0;">
+            Dear <span th:text="${userName}">Client</span>,
+        </p>
+
+        <p style="font-size:14px; color:#64748b; line-height:1.6;
+                      margin:0 0 24px 0;">
+            Your assessment has been scored and compiled. Below is your
+            high-level profile summary. The complete analytical breakdown
+            is attached as a PDF to this email.
+        </p>
+
+        <!-- Result cards -->
+        <div style="background:#eff4ff; border-left:4px solid #d4af37;
+                        border-radius:8px; padding:20px 22px; margin-bottom:16px;">
+            <div style="font-size:11px; font-weight:700; color:#1e2d8a;
+                            letter-spacing:2px; text-transform:uppercase;
+                            margin-bottom:8px;">
+                Assigned Pathway
+            </div>
+            <div style="font-size:20px; font-weight:800; color:#0f172a;
+                            line-height:1.3;"
+                 th:text="${assignedPathway}">
+                STEM / Engineering / IT
+            </div>
+        </div>
+
+        <div style="background:#eff4ff; border-left:4px solid #d4af37;
+                        border-radius:8px; padding:20px 22px; margin-bottom:24px;">
+            <div style="font-size:11px; font-weight:700; color:#1e2d8a;
+                            letter-spacing:2px; text-transform:uppercase;
+                            margin-bottom:8px;">
+                Summary Metrics
+            </div>
+            <div style="font-size:15px; font-weight:600; color:#0f172a;
+                            line-height:1.5;"
+                 th:text="${summaryMetrics}">
+                Holland Code: RIC | Temperament: Melancholy
+            </div>
+        </div>
+
+        <!-- Attachment notice -->
+        <div style="background:#f8fafc; border:1px solid #e2e8f0;
+                        border-radius:8px; padding:18px 20px; margin-bottom:28px;">
+            <div style="font-size:13px; font-weight:700; color:#1e2d8a;
+                            margin-bottom:8px;">
+                📎 Attached: Full Scientific Report
+            </div>
+            <div style="font-size:13px; color:#64748b; line-height:1.6;">
+                Your complete deep psychological calculation sheets,
+                course matching matrices, and scientific charts have been
+                compiled into a secure PDF document attached directly to
+                this email.
+            </div>
+        </div>
+
+        <!-- CTA -->
+        <div style="text-align:center; margin:0 0 8px 0;">
+            <a th:href="${contactUrl}"
+               style="display:inline-block;
+                          background:#d4af37; color:#141c54;
+                          font-size:14px; font-weight:800;
+                          padding:14px 32px; border-radius:8px;
+                          text-decoration:none; letter-spacing:0.5px;">
+                Book Profile Interpretation
+            </a>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div style="background:#f8fafc; padding:20px 30px;
+                    border-top:1px solid #e2e8f0; text-align:center;">
+        <div style="font-size:11px; color:#94a3b8; line-height:1.6;">
+            Office of Career Services · Kibabii University<br>
+            This email and its attachment are confidential and intended
+            solely for the named recipient.
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      lang="en"
+      layout:decorate="~{layout/base-layout}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assessment Link Unavailable</title>
+</head>
+<body>
+
+<div layout:fragment="content">
+
+    <section class="py-20 px-4 sm:px-6">
+        <div class="max-w-2xl mx-auto text-center">
+
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full
+                        bg-royal-50 text-royal-800 mb-6">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.75"
+                     viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                          d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/>
+                </svg>
+            </div>
+
+            <h1 class="text-3xl font-extrabold tracking-tight text-royal-950">
+                This Link Isn't Available
+            </h1>
+
+            <div class="w-16 h-0.5 bg-gold-500 mx-auto mt-6 mb-6"></div>
+
+            <p class="text-base leading-relaxed text-slate-600 mb-8"
+               th:text="${errorMessage} ?: 'This assessment link could not be opened.'">
+                This assessment link could not be opened.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                <a th:href="@{/tools}"
+                   class="inline-flex items-center justify-center gap-2
+                          px-6 py-3 rounded-xl text-sm font-bold
+                          bg-royal-900 text-white
+                          hover:bg-royal-800 hover:text-gold-400
+                          transition-all duration-300">
+                    Browse Assessment Tools
+                </a>
+                <a th:href="@{/contact}"
+                   class="inline-flex items-center justify-center gap-2
+                          px-6 py-3 rounded-xl text-sm font-bold
+                          bg-white text-royal-900 ring-2 ring-royal-800/20
+                          hover:ring-gold-500 hover:text-gold-600
+                          transition-all duration-300">
+                    Contact the Office
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+</div>
+</body>
+</html>

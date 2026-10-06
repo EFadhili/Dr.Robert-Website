@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      lang="en"
+      layout:decorate="~{layout/base-layout}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+        content="Support the mission — contribute to the University Endowment Fund, orphans mentorship, and community outreach programmes led by Dr. Wafula Robert Wekesa.">
+  <title>Support the Mission</title>
+</head>
+
+<body>
+
+<div layout:fragment="content">
+
+  <!-- ============================================================
+       SECTION 1 — PAGE HEADER
+       ============================================================ -->
+  <section class="w-full bg-gradient-to-r from-royal-950 to-royal-900
+                    text-white py-12 px-6 md:px-12
+                    border-b border-gold-500/20">
+    <div class="max-w-7xl mx-auto">
+
+      <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight leading-tight">
+        Support the Mission &amp; Philanthropy
+      </h1>
+
+      <div class="w-16 h-0.5 bg-gold-500 mt-6 mb-6"></div>
+
+      <nav aria-label="Breadcrumb" class="text-xs sm:text-sm font-medium tracking-wide">
+        <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 text-white/60">
+          <li>
+            <a th:href="@{/}"
+               class="hover:text-gold-400 transition-colors duration-300
+                                  focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 rounded">
+              Home
+            </a>
+          </li>
+          <li aria-hidden="true" class="text-white/30">/</li>
+          <li>
+            <span class="text-gold-400 font-semibold" aria-current="page">Support</span>
+          </li>
+        </ol>
+      </nav>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SECTION 2 — INTRODUCTION
+       ============================================================ -->
+  <section class="bg-white">
+    <div class="max-w-3xl mx-auto text-center px-4 sm:px-6 pt-14 sm:pt-16 pb-4">
+
+            <span class="text-xs font-semibold tracking-[0.2em] uppercase text-gold-600">
+                Stewardship &amp; Transparency
+            </span>
+
+      <h2 class="mt-3 text-2xl sm:text-3xl font-bold tracking-tight text-royal-950">
+        Every Contribution Is Accounted For
+      </h2>
+
+      <p class="mt-4 text-base sm:text-lg leading-relaxed text-slate-500">
+        Contributions to the programmes below are channelled through the
+        Office of Career Services and are reported to the University
+        Endowment Fund committee. The three pillars set out what the money
+        supports and how the impact is tracked.
+      </p>
+
+      <div class="w-16 h-0.5 bg-gold-500 mx-auto mt-8"></div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SECTION 3 — THREE-PILLAR GIVING GRID
+       ============================================================ -->
+  <section class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-white">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-7xl mx-auto">
+
+      <!-- ---------- Card 1 — University Endowment Fund ---------- -->
+      <article class="bg-white border border-slate-200 rounded-2xl p-8
+                            shadow-sm hover:shadow-md hover:border-gold-500/40
+                            transition-all duration-300 flex flex-col">
+
+        <div class="w-12 h-12 rounded-xl bg-royal-50 text-royal-800
+                            flex items-center justify-center mb-6">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75"
+               viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5"/>
+          </svg>
+        </div>
+
+        <h3 class="text-xl font-bold text-royal-950 mb-3">
+          University Endowment Fund
+        </h3>
+
+        <ul class="space-y-2.5 text-sm text-slate-600 flex-1">
+          <li class="flex items-start gap-2.5">
+            <svg class="w-4 h-4 mt-0.5 shrink-0 text-gold-500"
+                 fill="none" stroke="currentColor" stroke-width="2.5"
+                 viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M4.5 12.75l6 6 9-13.5"/>
+            </svg>
+            <span>Funding critical tuition fee bursaries</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <svg class="w-4 h-4 mt-0.5 shrink-0 text-gold-500"
+                 fill="none" stroke="currentColor" stroke-width="2.5"
+                 viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M4.5 12.75l6 6 9-13.5"/>
+            </svg>
+            <span>Supporting needy, bright students facing dropouts</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <svg class="w-4 h-4 mt-0.5 shrink-0 text-gold-500"
+                 fill="none" stroke="currentColor" stroke-width="2.5"
+                 viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M4.5 12.75l6 6 9-13.5"/>
+            </svg>
+            <span>Building sustainable educational infrastructure</span>
+          </li>
+        </ul>
+
+        <div class="pt-6 mt-6 border-t border-slate-100">
+          <p class="text-xs leading-relaxed text-slate-400">
+            Administered by the University Endowment Fund committee.
+            Annual disbursement reports are published to donors on request.
+          </p>
+        </div>
+      </article>
+
+
+      <!-- ---------- Card 2 — Orphans Mentorship & Care ---------- -->
+      <article class="bg-white border border-slate-200 rounded-2xl p-8
+                            shadow-sm hover:shadow-md hover:border-gold-500/40
+                            transition-all duration-300 flex flex-col">
+
+        <div class="w-12 h-12 rounded-xl bg-royal-50 text-royal-800
+                            flex items-center justify-center mb-6">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75"
+               viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/>
+          </svg>
+        </div>
+
+        <h3 class="text-xl font-bold text-royal-950 mb-3">
+          Orphans Mentorship &amp; Care
+        </h3>
+
+        <ul class="space-y-2.5 text-sm text-slate-600 flex-1">
+          <li class="flex items-start gap-2.5">
+            <svg class="w-4 h-4 mt-0.5 shrink-0 text-gold-500"
+                 fill="none" stroke="currentColor" stroke-width="2.5"
+                 viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M4.5 12.75l6 6 9-13.5"/>
+            </svg>
+            <span>Sourcing school supplies &amp; basic resources</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <svg class="w-4 h-4 mt-0.5 shrink-0 text-gold-500"
+                 fill="none" stroke="currentColor" stroke-width="2.5"
+                 viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M4.5 12.75l6 6 9-13.5"/>
+            </svg>
+            <span>Providing dedicated psycho-social support</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <svg class="w-4 h-4 mt-0.5 shrink-0 text-gold-500"
+                 fill="none" stroke="currentColor" stroke-width="2.5"
+                 viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M4.5 12.75l6 6 9-13.5"/>
+            </svg>
+            <span>Long-term career path mapping and tracking</span>
+          </li>
+        </ul>
+
+        <div class="pt-6 mt-6 border-t border-slate-100">
+          <p class="text-xs leading-relaxed text-slate-400">
+            Delivered in partnership with the Kenya Police SACCO orphans
+            programme. Each beneficiary is paired with a mentor for the
+            duration of their secondary and tertiary education.
+          </p>
+        </div>
+      </article>
+
+
+      <!-- ---------- Card 3 — Community Mentorship Clinics ---------- -->
+      <article class="bg-white border border-slate-200 rounded-2xl p-8
+                            shadow-sm hover:shadow-md hover:border-gold-500/40
+                            transition-all duration-300 flex flex-col">
+
+        <div class="w-12 h-12 rounded-xl bg-royal-50 text-royal-800
+                            flex items-center justify-center mb-6">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75"
+               viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z"/>
+          </svg>
+        </div>
+
+        <h3 class="text-xl font-bold text-royal-950 mb-3">
+          Community Mentorship Clinics
+        </h3>
+
+        <ul class="space-y-2.5 text-sm text-slate-600 flex-1">
+          <li class="flex items-start gap-2.5">
+            <svg class="w-4 h-4 mt-0.5 shrink-0 text-gold-500"
+                 fill="none" stroke="currentColor" stroke-width="2.5"
+                 viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M4.5 12.75l6 6 9-13.5"/>
+            </svg>
+            <span>Subsidizing free cross-county school tours</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <svg class="w-4 h-4 mt-0.5 shrink-0 text-gold-500"
+                 fill="none" stroke="currentColor" stroke-width="2.5"
+                 viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M4.5 12.75l6 6 9-13.5"/>
+            </svg>
+            <span>Distributing career guidance booklets</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <svg class="w-4 h-4 mt-0.5 shrink-0 text-gold-500"
+                 fill="none" stroke="currentColor" stroke-width="2.5"
+                 viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M4.5 12.75l6 6 9-13.5"/>
+            </svg>
+            <span>Hosting regional counseling &amp; mental health clinics</span>
+          </li>
+        </ul>
+
+        <div class="pt-6 mt-6 border-t border-slate-100">
+          <p class="text-xs leading-relaxed text-slate-400">
+            Clinics are held in partnership with county education offices.
+            Each session serves up to 400 students and is documented
+            in the Outreach Gallery.
+          </p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SECTION 4 — DUAL-TAB DONATION CHECKOUT PANEL
+       ============================================================ -->
+  <section class="px-4 sm:px-6 lg:px-8 pb-16 bg-white">
+    <div class="max-w-xl mx-auto bg-white border border-slate-200
+                    p-8 rounded-2xl shadow-sm">
+
+      <header class="text-center mb-8">
+                <span class="text-xs font-semibold tracking-[0.2em] uppercase text-gold-600">
+                    Secure Contribution
+                </span>
+        <h2 class="mt-3 text-2xl font-bold text-royal-950">
+          Make a Donation
+        </h2>
+        <p class="mt-3 text-sm leading-relaxed text-slate-500">
+          Contributions are handled through secured payment channels and
+          acknowledged in writing by the Office of Career Services.
+        </p>
+        <div class="w-16 h-0.5 bg-gold-500 mx-auto mt-5"></div>
+      </header>
+
+      <!-- Payment method tab switcher -->
+      <div class="grid grid-cols-2 gap-2 mb-6 p-1 bg-slate-100 rounded-xl"
+           role="tablist"
+           aria-label="Payment method">
+
+        <button type="button"
+                id="tab-mpesa"
+                role="tab"
+                aria-selected="true"
+                aria-controls="panel-mpesa"
+                class="tab-button inline-flex items-center justify-center gap-2
+                               px-4 py-3 rounded-lg text-sm font-bold
+                               transition-all duration-200
+                               bg-white text-royal-900 shadow-sm
+                               focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor"
+               stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3"/>
+          </svg>
+          M-Pesa
+        </button>
+
+        <button type="button"
+                id="tab-card"
+                role="tab"
+                aria-selected="false"
+                aria-controls="panel-card"
+                class="tab-button inline-flex items-center justify-center gap-2
+                               px-4 py-3 rounded-lg text-sm font-bold
+                               transition-all duration-200
+                               text-slate-500 hover:text-royal-900
+                               focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor"
+               stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z"/>
+          </svg>
+          PayPal / Card
+        </button>
+      </div>
+
+      <!-- Error banner -->
+      <div id="errorBanner"
+           class="hidden mb-6 rounded-xl border border-red-200 bg-red-50
+                        px-5 py-4 text-sm text-red-800">
+        <span id="errorMessage">Something went wrong. Please try again.</span>
+      </div>
+
+      <!-- Donation form -->
+      <form id="donationForm" class="space-y-5" novalidate>
+
+        <!-- Amount -->
+        <div>
+          <label for="amount"
+                 class="block text-sm font-semibold text-royal-950 mb-2">
+            Donation Amount (Ksh)
+          </label>
+          <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-4
+                                     text-sm font-semibold text-slate-500 pointer-events-none">
+                            Ksh
+                        </span>
+            <input type="number"
+                   id="amount"
+                   name="amount"
+                   required
+                   min="1"
+                   step="1"
+                   inputmode="numeric"
+                   placeholder="1000"
+                   class="border border-slate-300 p-3 pl-16 rounded-xl bg-white w-full
+                                      text-slate-700 text-sm placeholder-slate-400
+                                      focus:border-royal-500 focus:ring-1 focus:ring-royal-500
+                                      focus:outline-none transition-colors duration-200">
+          </div>
+          <div class="mt-2 flex flex-wrap gap-2">
+            <button type="button"
+                    class="amount-preset text-xs font-semibold
+                                       px-3 py-1 rounded-full
+                                       bg-royal-50 text-royal-800 hover:bg-gold-100 hover:text-gold-800
+                                       transition-colors duration-200"
+                    data-amount="500">Ksh 500</button>
+            <button type="button"
+                    class="amount-preset text-xs font-semibold
+                                       px-3 py-1 rounded-full
+                                       bg-royal-50 text-royal-800 hover:bg-gold-100 hover:text-gold-800
+                                       transition-colors duration-200"
+                    data-amount="1000">Ksh 1,000</button>
+            <button type="button"
+                    class="amount-preset text-xs font-semibold
+                                       px-3 py-1 rounded-full
+                                       bg-royal-50 text-royal-800 hover:bg-gold-100 hover:text-gold-800
+                                       transition-colors duration-200"
+                    data-amount="5000">Ksh 5,000</button>
+            <button type="button"
+                    class="amount-preset text-xs font-semibold
+                                       px-3 py-1 rounded-full
+                                       bg-royal-50 text-royal-800 hover:bg-gold-100 hover:text-gold-800
+                                       transition-colors duration-200"
+                    data-amount="10000">Ksh 10,000</button>
+          </div>
+        </div>
+
+        <!-- Full Name -->
+        <div>
+          <label for="donorName"
+                 class="block text-sm font-semibold text-royal-950 mb-2">
+            Full Name
+          </label>
+          <input type="text"
+                 id="donorName"
+                 name="donorName"
+                 required
+                 autocomplete="name"
+                 placeholder="e.g. Jane Wanjiru Otieno"
+                 class="border border-slate-300 p-3 rounded-xl bg-white w-full
+                                  text-slate-700 text-sm placeholder-slate-400
+                                  focus:border-royal-500 focus:ring-1 focus:ring-royal-500
+                                  focus:outline-none transition-colors duration-200">
+        </div>
+
+        <!-- Email -->
+        <div>
+          <label for="donorEmail"
+                 class="block text-sm font-semibold text-royal-950 mb-2">
+            Email Address
+          </label>
+          <input type="email"
+                 id="donorEmail"
+                 name="donorEmail"
+                 required
+                 autocomplete="email"
+                 placeholder="you@example.com"
+                 class="border border-slate-300 p-3 rounded-xl bg-white w-full
+                                  text-slate-700 text-sm placeholder-slate-400
+                                  focus:border-royal-500 focus:ring-1 focus:ring-royal-500
+                                  focus:outline-none transition-colors duration-200">
+          <p class="mt-2 text-xs text-slate-400">
+            Your acknowledgement receipt will be sent to this address.
+          </p>
+        </div>
+
+        <!-- M-Pesa-only field -->
+        <div id="mpesaPhoneField">
+          <label for="donorPhone"
+                 class="block text-sm font-semibold text-royal-950 mb-2">
+            M-Pesa Number
+          </label>
+          <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-4
+                                     text-sm font-semibold text-slate-500 pointer-events-none">
+                            +254
+                        </span>
+            <input type="tel"
+                   id="donorPhone"
+                   name="donorPhone"
+                   inputmode="numeric"
+                   autocomplete="tel-national"
+                   pattern="[0-9]{9,10}"
+                   maxlength="10"
+                   placeholder="712345678"
+                   class="border border-slate-300 p-3 pl-16 rounded-xl bg-white w-full
+                                      text-slate-700 text-sm placeholder-slate-400
+                                      focus:border-royal-500 focus:ring-1 focus:ring-royal-500
+                                      focus:outline-none transition-colors duration-200">
+          </div>
+          <p class="mt-2 text-xs text-slate-400">
+            Enter the 9-digit number after +254, e.g. 712345678.
+          </p>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit"
+                id="submitButton"
+                class="w-full inline-flex items-center justify-center gap-2
+                               bg-royal-900 text-white font-bold py-4 rounded-xl text-sm
+                               hover:bg-royal-800 hover:text-gold-400
+                               hover:shadow-lg hover:shadow-royal-900/25
+                               disabled:opacity-60 disabled:cursor-not-allowed
+                               focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2
+                               transition-all duration-300">
+          <span id="submitLabel">Continue to Secure Payment</span>
+        </button>
+
+        <p class="text-xs text-slate-400 text-center leading-relaxed">
+          You will be shown a summary before any payment is confirmed.
+          Donations are non-refundable and are acknowledged in writing
+          by the Office of Career Services.
+        </p>
+
+      </form>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SECTION 5 — DONATION TRANSPARENCY STRIP
+       ============================================================ -->
+  <section class="bg-slate-50 border-t border-slate-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-center">
+
+      <p class="text-sm leading-relaxed text-slate-500">
+        Contributions above <span class="font-semibold text-royal-900">Ksh 10,000</span>
+        are eligible for a formal acknowledgement letter issued by the
+        Office of Career Services. For major gifts, in-kind contributions,
+        or endowment-specific designations, please contact the office directly
+        at
+        <a href="mailto:rwafula@kibu.ac.ke"
+           class="text-royal-800 font-semibold hover:text-gold-600
+                          transition-colors duration-300 underline decoration-gold-500/40 underline-offset-4">
+          rwafula@kibu.ac.ke
+        </a>
+        before making the payment.
+      </p>
+
+    </div>
+  </section>
+
+</div>
+
+
+<!-- ============================================================
+     SUPPORT PAGE SCRIPT — inside the content fragment so
+     Thymeleaf Layout Dialect renders it.
+     ============================================================ -->
+<script>
+  (function () {
+    'use strict';
+
+    const form = document.getElementById('donationForm');
+    if (!form) return;
+
+    const tabMpesa = document.getElementById('tab-mpesa');
+    const tabCard = document.getElementById('tab-card');
+    const phoneField = document.getElementById('mpesaPhoneField');
+    const phoneInput = document.getElementById('donorPhone');
+    const submitLabel = document.getElementById('submitLabel');
+    const errorBanner = document.getElementById('errorBanner');
+    const errorMessage = document.getElementById('errorMessage');
+    const amountInput = document.getElementById('amount');
+
+    let activeMethod = 'mpesa';
+
+    function setActiveTab(method) {
+      activeMethod = method;
+
+      if (method === 'mpesa') {
+        tabMpesa.classList.add('bg-white', 'text-royal-900', 'shadow-sm');
+        tabMpesa.classList.remove('text-slate-500', 'hover:text-royal-900');
+        tabMpesa.setAttribute('aria-selected', 'true');
+
+        tabCard.classList.remove('bg-white', 'text-royal-900', 'shadow-sm');
+        tabCard.classList.add('text-slate-500', 'hover:text-royal-900');
+        tabCard.setAttribute('aria-selected', 'false');
+
+        phoneField.classList.remove('hidden');
+        phoneInput.setAttribute('required', '');
+        submitLabel.textContent = 'Send M-Pesa STK Push';
+      } else {
+        tabCard.classList.add('bg-white', 'text-royal-900', 'shadow-sm');
+        tabCard.classList.remove('text-slate-500', 'hover:text-royal-900');
+        tabCard.setAttribute('aria-selected', 'true');
+
+        tabMpesa.classList.remove('bg-white', 'text-royal-900', 'shadow-sm');
+        tabMpesa.classList.add('text-slate-500', 'hover:text-royal-900');
+        tabMpesa.setAttribute('aria-selected', 'false');
+
+        phoneField.classList.add('hidden');
+        phoneInput.removeAttribute('required');
+        submitLabel.textContent = 'Continue to PayPal / Card';
+      }
+    }
+
+    tabMpesa.addEventListener('click', () => setActiveTab('mpesa'));
+    tabCard.addEventListener('click', () => setActiveTab('card'));
+
+    document.querySelectorAll('.amount-preset').forEach(btn => {
+      btn.addEventListener('click', () => {
+        amountInput.value = btn.dataset.amount;
+        amountInput.focus();
+      });
+    });
+
+    function showError(msg) {
+      errorMessage.textContent = msg;
+      errorBanner.classList.remove('hidden');
+      errorBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function clearError() {
+      errorBanner.classList.add('hidden');
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      clearError();
+
+      const amount = parseInt(amountInput.value, 10);
+      const name = form.donorName.value.trim();
+      const email = form.donorEmail.value.trim();
+
+      if (!amount || amount < 1) {
+        showError('Please enter a donation amount of at least Ksh 1.');
+        return;
+      }
+      if (!name) {
+        showError('Please enter your full name.');
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showError('Please enter a valid email address.');
+        return;
+      }
+
+      if (activeMethod === 'mpesa') {
+        const phoneRaw = phoneInput.value.replace(/\D/g, '');
+        if (phoneRaw.length < 9 || phoneRaw.length > 10) {
+          showError('Please enter a valid M-Pesa number (9 or 10 digits).');
+          return;
+        }
+      }
+
+      // Payment integration pending -- this is the surface the real
+      // M-Pesa STK push and PayPal redirect will plug into.
+      showError(
+              'Online payment is not yet live. Please email rwafula@kibu.ac.ke '
+              + 'to arrange your contribution, quoting the amount and your name.'
+      );
+    });
+  })();
+</script>
+
+</body>
+</html>

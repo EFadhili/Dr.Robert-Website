@@ -1,0 +1,51 @@
+{
+  "testCode": "TEMPERAMENT_CBE_ORIGINAL_24",
+  "testName": "Temperament Test",
+  "description": "Identifies a learner's blend across the four classical temperaments (Sanguine, Choleric, Melancholic, Phlegmatic), reported as a full spectrum rather than a single dominant type.",
+  "source": {
+    "name": "Newly drafted item bank, derived from the professor's own temperament characteristic descriptions",
+    "sourceDocument": "CBE_IDENTIFYING_AND_ALLIGNING_TO_PATHWAYS.docx, 'TEMPERAMENTS AND CAREER PATHWAYS' section",
+    "note": "None of these 24 items are verbatim from the source document. Each item paraphrases a cluster of the professor's own 'Common characteristics' bullet points for that temperament into a first-person self-report statement suitable for a Grade 7 (CBC) audience. ALL 24 ITEMS ARE PENDING THE PROFESSOR'S APPROVAL, since they are new wording, not previously reviewed text.",
+    "theoreticalBasis": "The four classical temperaments (Sanguine, Choleric, Melancholic, Phlegmatic), as framed pedagogically (not clinically) in the professor's book."
+  },
+  "instructionText": "Read each statement. Choose No if it does not sound like you, Maybe if you are not sure or it sounds a little like you, or Yes if it really sounds like you.",
+  "responseScale": {
+    "type": "likert-3",
+    "values": [0, 1, 2],
+    "labels": ["No", "Maybe", "Yes"],
+    "designNote": "Chosen to match the Career Interest Test's scale for consistency across the CBC-learner-facing tools. Can be swapped for a 1-5 scale if the professor prefers finer granularity."
+  },
+  "dimensions": ["SANGUINE", "CHOLERIC", "MELANCHOLIC", "PHLEGMATIC"],
+  "scoringStrategy": "percentage-per-dimension",
+  "scoringNote": "Each dimension has 6 items, max 2 points each = 12 points max per dimension. Percentage = (dimension raw score / 12) * 100.",
+  "reportRule": "Report the full percentage spectrum across all 4 temperaments (this is a blend, not a single winner-take-all label). Primary and secondary temperament = the top 2 percentages, shown alongside the full spectrum bar chart.",
+  "questions": [
+    { "order": 1,  "prompt": "I love talking and being around lots of people.", "dimension": "SANGUINE", "reverseScored": false, "pendingApproval": true },
+    { "order": 2,  "prompt": "I make new friends easily and quickly feel comfortable in a group.", "dimension": "SANGUINE", "reverseScored": false, "pendingApproval": true },
+    { "order": 3,  "prompt": "I enjoy telling stories, jokes, or performing in front of others.", "dimension": "SANGUINE", "reverseScored": false, "pendingApproval": true },
+    { "order": 4,  "prompt": "I get excited quickly and enjoy trying new, fun activities.", "dimension": "SANGUINE", "reverseScored": false, "pendingApproval": true },
+    { "order": 5,  "prompt": "I like being noticed and enjoy having attention on me.", "dimension": "SANGUINE", "reverseScored": false, "pendingApproval": true },
+    { "order": 6,  "prompt": "I adjust quickly to new people and new social situations.", "dimension": "SANGUINE", "reverseScored": false, "pendingApproval": true },
+
+    { "order": 7,  "prompt": "I like taking charge and leading a group or team.", "dimension": "CHOLERIC", "reverseScored": false, "pendingApproval": true },
+    { "order": 8,  "prompt": "I make decisions quickly and stick with them.", "dimension": "CHOLERIC", "reverseScored": false, "pendingApproval": true },
+    { "order": 9,  "prompt": "I enjoy competing and pushing myself to win or achieve goals.", "dimension": "CHOLERIC", "reverseScored": false, "pendingApproval": true },
+    { "order": 10, "prompt": "I prefer to act and get things done rather than talk about them for too long.", "dimension": "CHOLERIC", "reverseScored": false, "pendingApproval": true },
+    { "order": 11, "prompt": "I like a challenge and enjoy setting big goals for myself.", "dimension": "CHOLERIC", "reverseScored": false, "pendingApproval": true },
+    { "order": 12, "prompt": "I strongly defend my opinions and don't give up easily.", "dimension": "CHOLERIC", "reverseScored": false, "pendingApproval": true },
+
+    { "order": 13, "prompt": "I like to think carefully before I act or make a decision.", "dimension": "MELANCHOLIC", "reverseScored": false, "pendingApproval": true },
+    { "order": 14, "prompt": "I notice small details that other people often miss.", "dimension": "MELANCHOLIC", "reverseScored": false, "pendingApproval": true },
+    { "order": 15, "prompt": "I like my things and work to be neat, organized, and in order.", "dimension": "MELANCHOLIC", "reverseScored": false, "pendingApproval": true },
+    { "order": 16, "prompt": "I prefer quiet places where I can concentrate without too much noise.", "dimension": "MELANCHOLIC", "reverseScored": false, "pendingApproval": true },
+    { "order": 17, "prompt": "I work carefully and want my work to be accurate and high quality.", "dimension": "MELANCHOLIC", "reverseScored": false, "pendingApproval": true },
+    { "order": 18, "prompt": "I like having a routine and knowing what to expect each day.", "dimension": "MELANCHOLIC", "reverseScored": false, "pendingApproval": true },
+
+    { "order": 19, "prompt": "I stay calm even when things get stressful or people are upset.", "dimension": "PHLEGMATIC", "reverseScored": false, "pendingApproval": true },
+    { "order": 20, "prompt": "I am patient and don't mind waiting or repeating things for others.", "dimension": "PHLEGMATIC", "reverseScored": false, "pendingApproval": true },
+    { "order": 21, "prompt": "I try to avoid arguments and prefer when everyone gets along.", "dimension": "PHLEGMATIC", "reverseScored": false, "pendingApproval": true },
+    { "order": 22, "prompt": "I am a good listener and pay close attention when others talk to me.", "dimension": "PHLEGMATIC", "reverseScored": false, "pendingApproval": true },
+    { "order": 23, "prompt": "I like working steadily at my own pace rather than rushing.", "dimension": "PHLEGMATIC", "reverseScored": false, "pendingApproval": true },
+    { "order": 24, "prompt": "I prefer familiar people and places rather than a lot of change.", "dimension": "PHLEGMATIC", "reverseScored": false, "pendingApproval": true }
+  ]
+}

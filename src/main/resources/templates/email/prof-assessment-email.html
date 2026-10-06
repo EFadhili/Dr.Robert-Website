@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>New Assessment Submission</title>
+</head>
+<body style="margin:0; padding:20px; background:#f1f5f9;
+             font-family:Arial, Helvetica, sans-serif;">
+
+<div style="max-width:600px; margin:0 auto; background:#ffffff;
+                padding:30px; border-radius:8px;
+                border-top:4px solid #1e2d8a;
+                box-shadow:0 1px 3px rgba(0,0,0,0.05);">
+
+    <div style="font-size:11px; font-weight:700; color:#1e2d8a;
+                    letter-spacing:2px; text-transform:uppercase;
+                    margin-bottom:6px;">
+        Administrative Alert
+    </div>
+    <h1 style="font-size:20px; color:#0f172a; font-weight:800;
+                   margin:0 0 20px 0;">
+        New Assessment Submission Received
+    </h1>
+
+    <p style="font-size:14px; color:#64748b; line-height:1.6;
+                  margin:0 0 20px 0;">
+        A new evaluation has been completed and scored. The full
+        analytical PDF is attached for the office records.
+    </p>
+
+    <!-- Data matrix -->
+    <table style="width:100%; border-collapse:collapse;
+                      margin:0 0 24px 0;">
+        <tbody>
+        <tr>
+            <td style="font-weight:700; color:#64748b; width:40%;
+                               padding:12px 0; font-size:13px;
+                               border-bottom:1px solid #f1f5f9;
+                               vertical-align:top;">
+                Client Full Name
+            </td>
+            <td style="font-weight:600; color:#0f172a;
+                               padding:12px 0; font-size:13px;
+                               border-bottom:1px solid #f1f5f9;
+                               vertical-align:top;"
+                th:text="${userName}">Jane Wanjiru</td>
+        </tr>
+        <tr>
+            <td style="font-weight:700; color:#64748b;
+                               padding:12px 0; font-size:13px;
+                               border-bottom:1px solid #f1f5f9;
+                               vertical-align:top;">
+                Contact Coordinates
+            </td>
+            <td style="font-weight:600; color:#0f172a;
+                               padding:12px 0; font-size:13px;
+                               border-bottom:1px solid #f1f5f9;
+                               vertical-align:top;">
+                <div th:text="${userEmail}">client@example.com</div>
+                <div th:text="${userPhone}" style="margin-top:2px;"
+                >+254 712 345 678</div>
+            </td>
+        </tr>
+        <tr>
+            <td style="font-weight:700; color:#64748b;
+                               padding:12px 0; font-size:13px;
+                               border-bottom:1px solid #f1f5f9;
+                               vertical-align:top;">
+                Gateway Channel
+            </td>
+            <td style="font-weight:600; color:#0f172a;
+                               padding:12px 0; font-size:13px;
+                               border-bottom:1px solid #f1f5f9;
+                               vertical-align:top;"
+                th:text="${gateway}">M-Pesa</td>
+        </tr>
+        <tr>
+            <td style="font-weight:700; color:#64748b;
+                               padding:12px 0; font-size:13px;
+                               border-bottom:1px solid #f1f5f9;
+                               vertical-align:top;">
+                Evaluation Type
+            </td>
+            <td style="font-weight:600; color:#0f172a;
+                               padding:12px 0; font-size:13px;
+                               border-bottom:1px solid #f1f5f9;
+                               vertical-align:top;"
+                th:text="${evaluationType}">FULL SYSTEM BUNDLE</td>
+        </tr>
+        <tr>
+            <td style="font-weight:700; color:#64748b;
+                               padding:12px 0; font-size:13px;
+                               vertical-align:top;">
+                Assigned Track
+            </td>
+            <td style="font-weight:700; color:#1e2d8a;
+                               padding:12px 0; font-size:13px;
+                               vertical-align:top;"
+                th:text="${assignedPathway}">
+                STEM / Engineering / IT
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <!-- Note -->
+    <div style="background:#f8fafc; border-left:3px solid #1e2d8a;
+                    padding:14px 18px; border-radius:4px;">
+        <div style="font-size:12px; color:#64748b; line-height:1.6;">
+            The client's detailed analytical report has been auto-compiled
+            and attached as a PDF to this transmission for the office's
+            administrative records. No further action is required unless
+            the client books a follow-up interpretation session.
+        </div>
+    </div>
+
+    <div style="margin-top:24px; padding-top:20px;
+                    border-top:1px solid #e2e8f0;
+                    font-size:11px; color:#94a3b8; text-align:center;">
+        This alert was generated automatically by The Talent GPS System.
+    </div>
+
+</div>
+
+</body>
+</html>

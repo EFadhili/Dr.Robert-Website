@@ -1,0 +1,60 @@
+{
+  "testCode": "CAREER_RIASEC_HYBRID_18",
+  "testName": "Career Interest Test",
+  "description": "Hybrid Career Interest Test for CBC learners, built on the professor's original 15-item RIASEC questionnaire (R, I, A, S, E), extended with 3 new Conventional items to give full 6-category RIASEC coverage.",
+  "source": {
+    "name": "Professor's Grade 7 RIASEC Questionnaire (CBE_IDENTIFYING_AND_ALLIGNING_TO_PATHWAYS)",
+    "note": "15 of 18 items are verbatim from the professor's original manuscript. The 3 Conventional items (order 16-18) are newly drafted to match his style and are PENDING HIS APPROVAL before use.",
+    "theoreticalBasis": "RIASEC / Holland Codes model (John Holland), as adapted by the professor for Kenyan CBC learners."
+  },
+  "instructionText": "Read each statement. Choose No if it does not sound like you, Maybe if you are not sure or it sounds a little like you, or Yes if it really sounds like something you enjoy or would love to do.",
+  "responseScale": {
+    "type": "likert-3",
+    "values": [0, 1, 2],
+    "labels": ["No", "Maybe", "Yes"]
+  },
+  "dimensions": [
+    "REALISTIC",
+    "INVESTIGATIVE",
+    "ARTISTIC",
+    "SOCIAL",
+    "ENTERPRISING",
+    "CONVENTIONAL"
+  ],
+  "scoringStrategy": "percentage-per-dimension",
+  "scoringNote": "Each dimension has 3 items, max 2 points each = 6 points max per dimension. Percentage = (dimension raw score / 6) * 100.",
+  "reportRule": "Report full percentage spectrum across all 6 dimensions; headline Holland Code = top 2 or top 3 dimensions by percentage (professor's book uses top 2 for pathway routing, e.g. 'Mostly R and I -> STEM/Engineering/IT/Technical Trades').",
+  "pathwayRoutingGuide": [
+    { "topDimensions": ["REALISTIC", "INVESTIGATIVE"], "route": "STEM / Engineering / IT / Technical Trades" },
+    { "topDimensions": ["INVESTIGATIVE", "ARTISTIC"], "route": "Advanced Sciences / Research / Design fields" },
+    { "topDimensions": ["ARTISTIC", "SOCIAL"], "route": "Arts / Media / Communications / Languages" },
+    { "topDimensions": ["SOCIAL", "ENTERPRISING"], "route": "Social Sciences / Education / Law / Public Service" },
+    { "topDimensions": ["ENTERPRISING", "REALISTIC"], "route": "Business / Entrepreneurship / Project Management" },
+    { "topDimensions": ["ENTERPRISING", "INVESTIGATIVE"], "route": "Business / Entrepreneurship / Project Management" }
+  ],
+  "questions": [
+    { "order": 1,  "prompt": "I like building things with my hands, using tools, or fixing broken items.", "dimension": "REALISTIC", "reverseScored": false, "originalToBook": true },
+    { "order": 2,  "prompt": "I enjoy outdoor activities, sports, camping, or working with animals.", "dimension": "REALISTIC", "reverseScored": false, "originalToBook": true },
+    { "order": 3,  "prompt": "I prefer science projects where we build physical models over writing reports.", "dimension": "REALISTIC", "reverseScored": false, "originalToBook": true },
+
+    { "order": 4,  "prompt": "I love solving tricky math puzzles, riddles, or brain teasers.", "dimension": "INVESTIGATIVE", "reverseScored": false, "originalToBook": true },
+    { "order": 5,  "prompt": "I like finding out how things work, exploring nature, or doing science lab experiments.", "dimension": "INVESTIGATIVE", "reverseScored": false, "originalToBook": true },
+    { "order": 6,  "prompt": "I enjoy using computers to learn coding, look up facts, or research weird trivia.", "dimension": "INVESTIGATIVE", "reverseScored": false, "originalToBook": true },
+
+    { "order": 7,  "prompt": "I like drawing, painting, photography, or designing digital graphics.", "dimension": "ARTISTIC", "reverseScored": false, "originalToBook": true },
+    { "order": 8,  "prompt": "I enjoy creative writing, playing musical instruments, acting, or dancing.", "dimension": "ARTISTIC", "reverseScored": false, "originalToBook": true },
+    { "order": 9,  "prompt": "I prefer open-ended school assignments where I can make my own choices and be unique.", "dimension": "ARTISTIC", "reverseScored": false, "originalToBook": true },
+
+    { "order": 10, "prompt": "I enjoy explaining school lessons to classmates or helping friends solve problems.", "dimension": "SOCIAL", "reverseScored": false, "originalToBook": true },
+    { "order": 11, "prompt": "I prefer working on group projects rather than working completely by myself.", "dimension": "SOCIAL", "reverseScored": false, "originalToBook": true },
+    { "order": 12, "prompt": "I like participating in volunteer work, community service, or school clubs that help people.", "dimension": "SOCIAL", "reverseScored": false, "originalToBook": true },
+
+    { "order": 13, "prompt": "I enjoy leading a team, organizing group activities, or running for student council.", "dimension": "ENTERPRISING", "reverseScored": false, "originalToBook": true },
+    { "order": 14, "prompt": "I like convincing people to agree with my ideas, public speaking, or debating.", "dimension": "ENTERPRISING", "reverseScored": false, "originalToBook": true },
+    { "order": 15, "prompt": "I like the idea of starting my own small business, buying, or selling things.", "dimension": "ENTERPRISING", "reverseScored": false, "originalToBook": true },
+
+    { "order": 16, "prompt": "I like keeping my books, notes, or belongings neatly organized and easy to find.", "dimension": "CONVENTIONAL", "reverseScored": false, "originalToBook": false, "pendingApproval": true },
+    { "order": 17, "prompt": "I enjoy counting money, checking calculations, or making sure things add up correctly.", "dimension": "CONVENTIONAL", "reverseScored": false, "originalToBook": false, "pendingApproval": true },
+    { "order": 18, "prompt": "I like following clear steps or instructions to complete tasks accurately, like filing, typing, or record-keeping.", "dimension": "CONVENTIONAL", "reverseScored": false, "originalToBook": false, "pendingApproval": true }
+  ]
+}

@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/base-layout}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Academic portfolio of Dr. Robert Wafula, PhD, Senior Lecturer, Director of Career Services, and Counselor.">
+
+    <title>Dr. Robert Wafula, PhD | Academic Portfolio</title>
+</head>
+
+<body>
+
+<div layout:fragment="content">
+
+    <!-- ============================================================
+         SECTION 1 — SPLIT HERO BANNER
+         White canvas · royal + gold accents · inline specialty badges
+         ============================================================ -->
+    <section class="relative bg-white overflow-hidden">
+
+        <!-- Subtle royal-blue ambience behind the left column -->
+        <div class="absolute inset-0 bg-gradient-to-br from-royal-50 via-white to-white pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+
+                <!-- ---------- LEFT COLUMN: Titles, Quote, Badges ---------- -->
+                <div class="text-center lg:text-left">
+
+
+                    <!-- Name + highest credential -->
+                    <h1 class="text-royal-950 text-4xl sm:text-5xl font-black tracking-tight leading-[1.1]">
+                        Dr. Robert Wafula, PhD<span class="text-gold-500">.</span>
+                    </h1>
+
+                    <!-- Core strategic subtitle -->
+                    <p class="text-gold-600 font-bold uppercase tracking-wider text-sm sm:text-base mt-2">
+                        Senior Lecturer &amp; Educational Psychologist
+                    </p>
+
+                    <!-- Gold divider -->
+                    <div class="w-20 h-1 bg-gold-500 rounded-full my-8 mx-auto lg:mx-0"></div>
+
+                    <!-- Bio Excerpt Quote Block — unchanged -->
+                    <blockquote class="border-l-4 border-gold-500 bg-royal-50/80 rounded-r-xl
+                                   px-6 py-5 sm:px-7 sm:py-6 text-left">
+                        <p class="italic text-base sm:text-lg leading-relaxed text-slate-500">
+                            &ldquo;Bio excerpt PlaceHolder .&rdquo;
+                        </p>
+                        <footer class="mt-4 text-sm font-medium text-royal-800 not-italic">
+                            — Excerpt from the biography
+                        </footer>
+                    </blockquote>
+
+                    <!-- Multi-Pillar Specialty Badge Grid — adapted for white canvas -->
+                    <div class="flex flex-wrap gap-2 pt-4 justify-center md:justify-start">
+                    <span class="bg-royal-50 border border-royal-100 px-3 py-1 rounded text-xs text-royal-800 font-medium">
+                        Career Coach &amp; Mentor
+                    </span>
+                        <span class="bg-royal-50 border border-royal-100 px-3 py-1 rounded text-xs text-royal-800 font-medium">
+                        Mental Health Therapist
+                    </span>
+                        <span class="bg-royal-50 border border-royal-100 px-3 py-1 rounded text-xs text-royal-800 font-medium">
+                        Trauma &amp; Psycho-Social Counsellor
+                    </span>
+                        <span class="bg-royal-50 border border-royal-100 px-3 py-1 rounded text-xs text-royal-800 font-medium">
+                        Career Analyst
+                    </span>
+                        <span class="bg-royal-50 border border-royal-100 px-3 py-1 rounded text-xs text-royal-800 font-medium">
+                        Mediator
+                    </span>
+                        <span class="bg-royal-50 border border-royal-100 px-3 py-1 rounded text-xs text-royal-800 font-medium">
+                        Team Coach
+                    </span>
+                        <span class="bg-royal-50 border border-royal-100 px-3 py-1 rounded text-xs text-royal-800 font-medium">
+                        Spiritual Leader
+                    </span>
+                    </div>
+
+                    <!-- Primary actions -->
+                    <div class="mt-9 flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start">
+                        <a th:href="@{/about/bio}"
+                           class="inline-flex items-center justify-center gap-2
+                              px-7 py-3.5 rounded-lg text-sm font-semibold
+                              bg-royal-800 text-white
+                              hover:bg-royal-900 hover:shadow-lg hover:shadow-royal-900/25
+                              focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2
+                              transition-all duration-300">
+                            Read Full Biography
+                        </a>
+                        <a th:href="@{/publications}"
+                           class="inline-flex items-center justify-center gap-2
+                              px-7 py-3.5 rounded-lg text-sm font-semibold
+                              bg-white text-royal-900 ring-2 ring-royal-800/20
+                              hover:ring-gold-500 hover:text-gold-600
+                              focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2
+                              transition-all duration-300">
+                            Publications &amp; CV
+                        </a>
+                    </div>
+                </div>
+
+                <!-- ---------- RIGHT COLUMN: Portrait ---------- -->
+                <div class="flex justify-center lg:justify-end">
+                    <div class="relative w-full max-w-sm sm:max-w-md">
+
+                        <!-- Gold accent frame behind the portrait -->
+                        <div class="absolute -inset-3 rounded-[1.75rem] bg-gradient-to-br from-gold-500/25 to-royal-800/10
+                                blur-xl" aria-hidden="true"></div>
+
+                        <!-- Portrait boundary container -->
+                        <div class="relative aspect-[4/5] w-full rounded-2xl overflow-hidden
+                                border-4 border-gold-500 bg-royal-50
+                                shadow-2xl shadow-royal-950/25">
+
+
+                                 <img th:src="@{/images/Main Page picture 2.jpeg}"
+                                      alt="Portrait of Dr. Robert Wafula"
+                                      class="w-full h-full object-cover" /> -->
+                            <div class="w-full h-full flex flex-col items-center justify-center gap-3
+                                    bg-gradient-to-br from-royal-100 via-white to-royal-50">
+                                <svg class="w-16 h-16 text-royal-300" fill="none" stroke="currentColor"
+                                     stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                          d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.5 20.25a7.5 7.5 0 0115 0v.75H4.5v-.75z"/>
+                                </svg>
+                                <span class="text-xs font-semibold tracking-[0.18em] uppercase text-royal-400">
+                                Portrait Placeholder
+                            </span>
+                            </div>
+                        </div>
+
+                        <!-- Floating credential badge -->
+                        <div class="absolute -bottom-5 left-1/2 -translate-x-1/2
+                                bg-white rounded-full shadow-lg ring-1 ring-royal-900/10
+                                px-5 py-2.5 whitespace-nowrap">
+                        <span class="text-xs sm:text-sm font-semibold text-royal-900">
+                            Dr. Robert Wafula, PhD
+                        </span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ============================================================
+     SECTION 2 — EXPLORE THE PORTFOLIO (Core Pillars)
+     Full-bleed teaching photo background, dark royal mask,
+     glassmorphic pillar cards.
+     ============================================================ -->
+    <section class="relative py-24
+                 bg-[url('/images/professor-teaching.jpg')]
+                bg-cover bg-fixed bg-center">
+
+        <!-- Translucent contrast mask -->
+        <div class="absolute inset-0 bg-black/55"
+             aria-hidden="true"></div>
+
+        <!-- Relative content wrapper -->
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- Section header -->
+            <div class="max-w-3xl mx-auto text-center mb-12 lg:mb-16">
+
+            <span class="text-xs font-semibold tracking-[0.2em] uppercase text-gold-400">
+                Explore the Portfolio
+            </span>
+
+                <h2 class="mt-3 text-3xl sm:text-4xl font-bold tracking-tight text-white">
+                    Scholarship, Service, and Community
+                </h2>
+
+                <p class="mt-4 text-base sm:text-lg leading-relaxed text-slate-300">
+                    Three threads run through this work — a research agenda in the discipline,
+                    an administrative mandate in career development, and a sustained commitment
+                    to the communities our institution serves.
+                </p>
+            </div>
+
+            <!-- 3-column pillar grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
+
+                <!-- Card A — Biography & Institutional Honors -->
+                <a th:href="@{/about/bio}"
+                   class="group relative flex flex-col
+                      bg-white/5 border border-white/10 backdrop-blur-md
+                      rounded-2xl p-8
+                      hover:bg-white/10 hover:border-gold-500/30 hover:shadow-xl
+                      focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500
+                      transition-all duration-300">
+
+                    <div class="w-12 h-12 rounded-xl
+                            bg-white/10 text-gold-400
+                            flex items-center justify-center mb-6
+                            group-hover:bg-gold-500 group-hover:text-royal-950
+                            transition-colors duration-300">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75"
+                             viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                  d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.75a1.125 1.125 0 01-1.125-1.125v-2.25m-3 7.875v-3.375c0-.621.503-1.125 1.125-1.125h.75a1.125 1.125 0 001.125-1.125v-2.25M12 9.75a3 3 0 100-6 3 3 0 000 6z"/>
+                        </svg>
+                    </div>
+
+                    <h3 class="text-xl font-bold text-white mb-3">
+                        Biography &amp; Institutional Honors
+                    </h3>
+                    <p class="text-sm leading-relaxed text-slate-300 flex-1">
+                        A full academic narrative — formative training, teaching philosophy,
+                        and the recognitions conferred by peer faculties and professional
+                        bodies over the course of a two-decade career.
+                    </p>
+                    <span class="mt-6 inline-flex items-center gap-2 text-sm font-semibold
+                             text-gold-400 group-hover:text-gold-300
+                             transition-colors duration-300">
+                    Read the biography
+                    <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"
+                         fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"
+                         aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/>
+                    </svg>
+                </span>
+                </a>
+
+                <!-- Card B — Academic Architecture -->
+                <a th:href="@{/publications}"
+                   class="group relative flex flex-col
+                      bg-white/5 border border-white/10 backdrop-blur-md
+                      rounded-2xl p-8
+                      hover:bg-white/10 hover:border-gold-500/30 hover:shadow-xl
+                      focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500
+                      transition-all duration-300">
+
+                    <div class="w-12 h-12 rounded-xl
+                            bg-white/10 text-gold-400
+                            flex items-center justify-center mb-6
+                            group-hover:bg-gold-500 group-hover:text-royal-950
+                            transition-colors duration-300">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75"
+                             viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                  d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/>
+                        </svg>
+                    </div>
+
+                    <h3 class="text-xl font-bold text-white mb-3">
+                        Academic Architecture
+                    </h3>
+                    <p class="text-sm leading-relaxed text-slate-300 flex-1">
+                        Peer-reviewed articles, book chapters, and conference proceedings,
+                        alongside a downloadable curriculum vitae detailing funded projects
+                        and editorial appointments.
+                    </p>
+                    <span class="mt-6 inline-flex items-center gap-2 text-sm font-semibold
+                             text-gold-400 group-hover:text-gold-300
+                             transition-colors duration-300">
+                    Browse publications &amp; CV
+                    <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"
+                         fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"
+                         aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/>
+                    </svg>
+                </span>
+                </a>
+
+                <!-- Card C — Field & Community Outreach -->
+                <a th:href="@{/about/outreach}"
+                   class="group relative flex flex-col
+                      bg-white/5 border border-white/10 backdrop-blur-md
+                      rounded-2xl p-8
+                      hover:bg-white/10 hover:border-gold-500/30 hover:shadow-xl
+                      focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500
+                      transition-all duration-300">
+
+                    <div class="w-12 h-12 rounded-xl
+                            bg-white/10 text-gold-400
+                            flex items-center justify-center mb-6
+                            group-hover:bg-gold-500 group-hover:text-royal-950
+                            transition-colors duration-300">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75"
+                             viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                  d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z"/>
+                        </svg>
+                    </div>
+
+                    <h3 class="text-xl font-bold text-white mb-3">
+                        Field &amp; Community Outreach
+                    </h3>
+                    <p class="text-sm leading-relaxed text-slate-300 flex-1">
+                        A photographic record of school partnerships, regional career fairs,
+                        and counselling clinics — the applied side of an academic practice
+                        rooted in public service.
+                    </p>
+                    <span class="mt-6 inline-flex items-center gap-2 text-sm font-semibold
+                             text-gold-400 group-hover:text-gold-300
+                             transition-colors duration-300">
+                    View the gallery
+                    <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"
+                         fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"
+                         aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/>
+                    </svg>
+                </span>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+     SECTION — ASSESSMENT TOOLS PREVIEW
+     Four standalone tool cards. No inputs, no forms — each card
+     routes to the central /tools directory where purchase and
+     access-token dispatch happen.
+     ============================================================ -->
+    <section class="bg-white border-t border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+
+            <!-- Section header -->
+            <div class="max-w-3xl mx-auto text-center mb-12 lg:mb-14">
+            <span class="text-xs font-semibold tracking-[0.2em] uppercase text-gold-600">
+                Premium Testing Suite
+            </span>
+                <h2 class="mt-3 text-3xl sm:text-4xl font-bold tracking-tight text-royal-950">
+                    Assessment Tools
+                </h2>
+                <div class="w-16 h-0.5 bg-gold-500 mx-auto mt-5"></div>
+                <p class="mt-5 text-base sm:text-lg leading-relaxed text-slate-500">
+                    Evidence-based instruments for learners, families, and institutions —
+                    each scored against its own published framework and delivered with a
+                    full interpretation report.
+                </p>
+            </div>
+
+            <!-- 4-card grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
+
+                <!-- Card 1 — Temperament Test -->
+                <article class="bg-white border border-slate-200/60 rounded-2xl p-6
+                            flex flex-col justify-between
+                            shadow-sm hover:shadow-md hover:border-gold-500/40
+                            transition-all duration-300 group">
+
+                    <div>
+                    <span class="text-xs font-semibold tracking-[0.15em] uppercase text-gold-600">
+                        Personality
+                    </span>
+                        <h3 class="mt-2 text-lg font-bold text-royal-950">
+                            Temperament Test
+                        </h3>
+                        <p class="mt-3 text-sm leading-relaxed text-slate-600">
+                            A full-spectrum profile across the four classical temperaments —
+                            Sanguine, Choleric, Melancholic, and Phlegmatic.
+                        </p>
+
+                        <div class="mt-4 flex flex-wrap gap-2 text-xs">
+                        <span class="bg-royal-50 border border-royal-100 text-royal-800
+                                     px-2.5 py-1 rounded font-medium">
+                            24 items
+                        </span>
+                            <span class="bg-royal-50 border border-royal-100 text-royal-800
+                                     px-2.5 py-1 rounded font-medium">
+                            ~10 min
+                        </span>
+                        </div>
+                    </div>
+
+                    <a th:href="@{/tools}"
+                       class="mt-6 inline-flex items-center justify-center gap-2 w-full
+                          px-5 py-3 rounded-xl text-sm font-bold
+                          bg-gold-500 text-royal-950
+                          hover:bg-gold-400 hover:shadow-lg hover:shadow-gold-500/25
+                          hover:scale-[1.02] active:scale-100
+                          focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2
+                          transition-all duration-300 ease-out">
+                        Explore &amp; Take Test
+                        <span aria-hidden="true" class="transition-transform duration-300 group-hover:translate-x-0.5">➔</span>
+                    </a>
+                </article>
+
+                <!-- Card 2 — Career Interest Test -->
+                <article class="bg-white border border-slate-200/60 rounded-2xl p-6
+                            flex flex-col justify-between
+                            shadow-sm hover:shadow-md hover:border-gold-500/40
+                            transition-all duration-300 group">
+
+                    <div>
+                    <span class="text-xs font-semibold tracking-[0.15em] uppercase text-gold-600">
+                        Vocational
+                    </span>
+                        <h3 class="mt-2 text-lg font-bold text-royal-950">
+                            Career Interest Test
+                        </h3>
+                        <p class="mt-3 text-sm leading-relaxed text-slate-600">
+                            RIASEC-based interest mapping that surfaces the top two career
+                            pathways aligned to a learner's interests.
+                        </p>
+
+                        <div class="mt-4 flex flex-wrap gap-2 text-xs">
+                        <span class="bg-royal-50 border border-royal-100 text-royal-800
+                                     px-2.5 py-1 rounded font-medium">
+                            18 items
+                        </span>
+                            <span class="bg-royal-50 border border-royal-100 text-royal-800
+                                     px-2.5 py-1 rounded font-medium">
+                            ~8 min
+                        </span>
+                        </div>
+                    </div>
+
+                    <a th:href="@{/tools}"
+                       class="mt-6 inline-flex items-center justify-center gap-2 w-full
+                          px-5 py-3 rounded-xl text-sm font-bold
+                          bg-gold-500 text-royal-950
+                          hover:bg-gold-400 hover:shadow-lg hover:shadow-gold-500/25
+                          hover:scale-[1.02] active:scale-100
+                          focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2
+                          transition-all duration-300 ease-out">
+                        Explore &amp; Take Test
+                        <span aria-hidden="true" class="transition-transform duration-300 group-hover:translate-x-0.5">➔</span>
+                    </a>
+                </article>
+
+                <!-- Card 3 — Introvert / Extrovert -->
+                <article class="bg-white border border-slate-200/60 rounded-2xl p-6
+                            flex flex-col justify-between
+                            shadow-sm hover:shadow-md hover:border-gold-500/40
+                            transition-all duration-300 group">
+
+                    <div>
+                    <span class="text-xs font-semibold tracking-[0.15em] uppercase text-gold-600">
+                        Social Orientation
+                    </span>
+                        <h3 class="mt-2 text-lg font-bold text-royal-950">
+                            Introvert / Extrovert
+                        </h3>
+                        <p class="mt-3 text-sm leading-relaxed text-slate-600">
+                            A single-scale percentage split measuring how strongly a
+                            respondent leans toward extroversion or introversion.
+                        </p>
+
+                        <div class="mt-4 flex flex-wrap gap-2 text-xs">
+                        <span class="bg-royal-50 border border-royal-100 text-royal-800
+                                     px-2.5 py-1 rounded font-medium">
+                            20 items
+                        </span>
+                            <span class="bg-royal-50 border border-royal-100 text-royal-800
+                                     px-2.5 py-1 rounded font-medium">
+                            ~7 min
+                        </span>
+                        </div>
+                    </div>
+
+                    <a th:href="@{/tools}"
+                       class="mt-6 inline-flex items-center justify-center gap-2 w-full
+                          px-5 py-3 rounded-xl text-sm font-bold
+                          bg-gold-500 text-royal-950
+                          hover:bg-gold-400 hover:shadow-lg hover:shadow-gold-500/25
+                          hover:scale-[1.02] active:scale-100
+                          focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2
+                          transition-all duration-300 ease-out">
+                        Explore &amp; Take Test
+                        <span aria-hidden="true" class="transition-transform duration-300 group-hover:translate-x-0.5">➔</span>
+                    </a>
+                </article>
+
+                <!-- Card 4 — Reasoning / IQ -->
+                <article class="bg-white border border-slate-200/60 rounded-2xl p-6
+                            flex flex-col justify-between
+                            shadow-sm hover:shadow-md hover:border-gold-500/40
+                            transition-all duration-300 group">
+
+                    <div>
+                    <span class="text-xs font-semibold tracking-[0.15em] uppercase text-gold-600">
+                        Cognitive
+                    </span>
+                        <h3 class="mt-2 text-lg font-bold text-royal-950">
+                            Reasoning &amp; IQ Test
+                        </h3>
+                        <p class="mt-3 text-sm leading-relaxed text-slate-600">
+                            A right-answer scored assessment of abstract reasoning and
+                            problem-solving ability, reported as an overall score.
+                        </p>
+
+                    <div class="mt-4 flex flex-wrap gap-2 text-xs">
+                    <span class="bg-royal-50 border border-royal-100 text-royal-800 px-2.5 py-1 rounded font-medium">
+                            44 items
+                    </span>
+                            <span class="bg-royal-50 border border-royal-100 text-royal-800 px-2.5 py-1 rounded font-medium">
+                                   20 min
+                            </span>
+                    </div>
+                    </div>
+
+                    <a th:href="@{/tools}"
+                       class="mt-6 inline-flex items-center justify-center gap-2 w-full
+                          px-5 py-3 rounded-xl text-sm font-bold
+                          bg-gold-500 text-royal-950
+                          hover:bg-gold-400 hover:shadow-lg hover:shadow-gold-500/25
+                          hover:scale-[1.02] active:scale-100
+                          focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2
+                          transition-all duration-300 ease-out">
+                        Explore &amp; Take Test
+                        <span aria-hidden="true" class="transition-transform duration-300 group-hover:translate-x-0.5">➔</span>
+                    </a>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ============================================================
+      SECTION 3 — PROFESSIONAL AFFILIATIONS
+      Infinite conveyor-belt marquee. Duplicated track for seamless loop.
+      Pauses on hover. Logos desaturate by default, colorize on hover.
+      ============================================================ -->
+    <section class="bg-slate-100 border-y border-slate-200 overflow-hidden">
+
+        <!-- Header -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-16">
+            <p class="text-center text-xs font-semibold tracking-[0.2em] uppercase text-slate-500">
+                Boards, Chapters &amp; Professional Bodies
+            </p>
+            <h2 class="mt-3 text-center text-2xl sm:text-3xl font-bold tracking-tight text-royal-950">
+                Professional Affiliations
+            </h2>
+            <div class="w-16 h-0.5 bg-gold-500 mx-auto mt-5"></div>
+        </div>
+
+        <!-- Marquee viewport -->
+        <div class="relative py-12 sm:py-14">
+            <!-- Soft edge fades so logos dissolve into the ribbon rather than cut off -->
+            <div class="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 z-10
+                    bg-gradient-to-r from-slate-100 to-transparent"></div>
+            <div class="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 z-10
+                    bg-gradient-to-l from-slate-100 to-transparent"></div>
+
+            <!-- Scrolling track: two identical halves create a seamless loop -->
+            <div class="affiliations-track flex w-max items-center gap-10 sm:gap-14">
+
+                <!-- ===== First half ===== -->
+                <a href="https://policesacco.com" target="_blank" rel="noopener noreferrer"
+                   class="affiliation-logo group shrink-0 flex items-center justify-center
+                      h-20 w-40 sm:h-24 sm:w-48 rounded-xl bg-white ring-1 ring-slate-200
+                      px-4 py-3 shadow-sm
+                      grayscale opacity-60
+                      hover:grayscale-0 hover:opacity-100 hover:ring-gold-500/60 hover:shadow-md
+                      focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500
+                      transition-all duration-500 ease-out">
+                    <img src="/images/affiliations/kenya-police-dt-sacco.png"
+                         alt="Kenya National Police DT Sacco"
+                         class="max-h-full max-w-full object-contain">
+                </a>
+
+                <a href="https://www.kepsa.or.ke" target="_blank" rel="noopener noreferrer"
+                   class="affiliation-logo group shrink-0 flex items-center justify-center
+                      h-20 w-40 sm:h-24 sm:w-48 rounded-xl bg-white ring-1 ring-slate-200
+                      px-4 py-3 shadow-sm
+                      grayscale opacity-60
+                      hover:grayscale-0 hover:opacity-100 hover:ring-gold-500/60 hover:shadow-md
+                      focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500
+                      transition-all duration-500 ease-out">
+                    <img src="/images/affiliations/kepsa.png"
+                         alt="Kenya Private Sector Alliance"
+                         class="max-h-full max-w-full object-contain">
+                </a>
+
+                <a href="https://www.kra.go.ke" target="_blank" rel="noopener noreferrer"
+                   class="affiliation-logo group shrink-0 flex items-center justify-center
+                      h-20 w-40 sm:h-24 sm:w-48 rounded-xl bg-white ring-1 ring-slate-200
+                      px-4 py-3 shadow-sm
+                      grayscale opacity-60
+                      hover:grayscale-0 hover:opacity-100 hover:ring-gold-500/60 hover:shadow-md
+                      focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500
+                      transition-all duration-500 ease-out">
+                    <img src="/images/affiliations/kra.png"
+                         alt="Kenya Revenue Authority"
+                         class="max-h-full max-w-full object-contain">
+                </a>
+
+                <a href="https://www.enwealth.com" target="_blank" rel="noopener noreferrer"
+                   class="affiliation-logo group shrink-0 flex items-center justify-center
+                      h-20 w-40 sm:h-24 sm:w-48 rounded-xl bg-white ring-1 ring-slate-200
+                      px-4 py-3 shadow-sm
+                      grayscale opacity-60
+                      hover:grayscale-0 hover:opacity-100 hover:ring-gold-500/60 hover:shadow-md
+                      focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500
+                      transition-all duration-500 ease-out">
+                    <img src="/images/affiliations/enwealth.png"
+                         alt="Enwealth"
+                         class="max-h-full max-w-full object-contain">
+                </a>
+
+                <a href="https://www.unicef.org" target="_blank" rel="noopener noreferrer"
+                   class="affiliation-logo group shrink-0 flex items-center justify-center
+                      h-20 w-40 sm:h-24 sm:w-48 rounded-xl bg-white ring-1 ring-slate-200
+                      px-4 py-3 shadow-sm
+                      grayscale opacity-60
+                      hover:grayscale-0 hover:opacity-100 hover:ring-gold-500/60 hover:shadow-md
+                      focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500
+                      transition-all duration-500 ease-out">
+                    <img src="/images/affiliations/unicef.png"
+                         alt="UNICEF"
+                         class="max-h-full max-w-full object-contain">
+                </a>
+
+                <a href="https://www.ilo.org" target="_blank" rel="noopener noreferrer"
+                   class="affiliation-logo group shrink-0 flex items-center justify-center
+                      h-20 w-40 sm:h-24 sm:w-48 rounded-xl bg-white ring-1 ring-slate-200
+                      px-4 py-3 shadow-sm
+                      grayscale opacity-60
+                      hover:grayscale-0 hover:opacity-100 hover:ring-gold-500/60 hover:shadow-md
+                      focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500
+                      transition-all duration-500 ease-out">
+                    <img src="/images/affiliations/ilo.png"
+                         alt="International Labour Organization"
+                         class="max-h-full max-w-full object-contain">
+                </a>
+
+                <a href="https://www.lutheranworld.org" target="_blank" rel="noopener noreferrer"
+                   class="affiliation-logo group shrink-0 flex items-center justify-center
+                      h-20 w-40 sm:h-24 sm:w-48 rounded-xl bg-white ring-1 ring-slate-200
+                      px-4 py-3 shadow-sm
+                      grayscale opacity-60
+                      hover:grayscale-0 hover:opacity-100 hover:ring-gold-500/60 hover:shadow-md
+                      focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500
+                      transition-all duration-500 ease-out">
+                    <img src="/images/affiliations/lutheran-world-federation.png"
+                         alt="The Lutheran World Federation"
+                         class="max-h-full max-w-full object-contain">
+                </a>
+
+                <a href="https://kibu.ac.ke" target="_blank" rel="noopener noreferrer"
+                   class="affiliation-logo group shrink-0 flex items-center justify-center
+                      h-20 w-40 sm:h-24 sm:w-48 rounded-xl bg-white ring-1 ring-slate-200
+                      px-4 py-3 shadow-sm
+                      grayscale opacity-60
+                      hover:grayscale-0 hover:opacity-100 hover:ring-gold-500/60 hover:shadow-md
+                      focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500
+                      transition-all duration-500 ease-out">
+                    <img src="/images/affiliations/kibabii-university.jpg"
+                         alt="Kibabii University"
+                         class="max-h-full max-w-full object-contain">
+                </a>
+
+                <a href="https://www.mmust.ac.ke" target="_blank" rel="noopener noreferrer"
+                   class="affiliation-logo group shrink-0 flex items-center justify-center
+                      h-20 w-40 sm:h-24 sm:w-48 rounded-xl bg-white ring-1 ring-slate-200
+                      px-4 py-3 shadow-sm
+                      grayscale opacity-60
+                      hover:grayscale-0 hover:opacity-100 hover:ring-gold-500/60 hover:shadow-md
+                      focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500
+                      transition-all duration-500 ease-out">
+                    <img src="/images/affiliations/masinde-muliro-university.jpg"
+                         alt="Masinde Muliro University"
+                         class="max-h-full max-w-full object-contain">
+                </a>
+
+                <a href="https://au.ac.ke" target="_blank" rel="noopener noreferrer"
+                   class="affiliation-logo group shrink-0 flex items-center justify-center
+                      h-20 w-40 sm:h-24 sm:w-48 rounded-xl bg-white ring-1 ring-slate-200
+                      px-4 py-3 shadow-sm
+                      grayscale opacity-60
+                      hover:grayscale-0 hover:opacity-100 hover:ring-gold-500/60 hover:shadow-md
+                      focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500
+                      transition-all duration-500 ease-out">
+                    <img src="/images/affiliations/alupe-university.jpg"
+                         alt="Alupe University"
+                         class="max-h-full max-w-full object-contain">
+                </a>
+
+                <a href="https://www.kessha.or.ke" target="_blank" rel="noopener noreferrer"
+                   class="affiliation-logo group shrink-0 flex items-center justify-center
+                      h-20 w-40 sm:h-24 sm:w-48 rounded-xl bg-white ring-1 ring-slate-200
+                      px-4 py-3 shadow-sm
+                      grayscale opacity-60
+                      hover:grayscale-0 hover:opacity-100 hover:ring-gold-500/60 hover:shadow-md
+                      focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500
+                      transition-all duration-500 ease-out">
+                    <img src="/images/affiliations/kessha.jpg"
+                         alt="Kenya Secondary Schools Heads Association"
+                         class="max-h-full max-w-full object-contain">
+                </a>
+
+                <a href="https://www.focuskenya.org" target="_blank" rel="noopener noreferrer"
+                   class="affiliation-logo group shrink-0 flex items-center justify-center
+                      h-20 w-40 sm:h-24 sm:w-48 rounded-xl bg-white ring-1 ring-slate-200
+                      px-4 py-3 shadow-sm
+                      grayscale opacity-60
+                      hover:grayscale-0 hover:opacity-100 hover:ring-gold-500/60 hover:shadow-md
+                      focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500
+                      transition-all duration-500 ease-out">
+                    <img src="/images/affiliations/focus-kenya.png"
+                         alt="Focus Kenya"
+                         class="max-h-full max-w-full object-contain">
+                </a>
+
+                <a href="https://www.ackenya.org" target="_blank" rel="noopener noreferrer"
+                   class="affiliation-logo group shrink-0 flex items-center justify-center
+                      h-20 w-40 sm:h-24 sm:w-48 rounded-xl bg-white ring-1 ring-slate-200
+                      px-4 py-3 shadow-sm
+                      grayscale opacity-60
+                      hover:grayscale-0 hover:opacity-100 hover:ring-gold-500/60 hover:shadow-md
+                      focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500
+                      transition-all duration-500 ease-out">
+                    <img src="/images/affiliations/anglican-church-of-kenya.png"
+                         alt="The Anglican Church of Kenya"
+                         class="max-h-full max-w-full object-contain">
+                </a>
+
+                <!-- ===== Second half (mirror of the first, aria-hidden for screen readers) ===== -->
+                <a href="https://policesacco.com" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"
+                   class="affiliation-logo group shrink-0 flex items-center justify-center
+                      h-20 w-40 sm:h-24 sm:w-48 rounded-xl bg-white ring-1 ring-slate-200
+                      px-4 py-3 shadow-sm
+                      grayscale opacity-60
+                      hover:grayscale-0 hover:opacity-100 hover:ring-gold-500/60 hover:shadow-md
+                      transition-all duration-500 ease-out">
+                    <img src="/images/affiliations/kenya-police-dt-sacco.png"
+                         alt="" class="max-h-full max-w-full object-contain">
+                </a>
+
+                <a href="https://www.kepsa.or.ke" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"
+                   class="affiliation-logo group shrink-0 flex items-center justify-center
+                      h-20 w-40 sm:h-24 sm:w-48 rounded-xl bg-white ring-1 ring-slate-200
+                      px-4 py-3 shadow-sm
+                      grayscale opacity-60
+                      hover:grayscale-0 hover:opacity-100 hover:ring-gold-500/60 hover:shadow-md
+                      transition-all duration-500 ease-out">
+                    <img src="/images/affiliations/kepsa.png"
+                         alt="" class="max-h-full max-w-full object-contain">
+                </a>
+
+                <a href="https://www.kra.go.ke" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"
+                   class="affiliation-logo group shrink-0 flex items-center justify-center
+                      h-20 w-40 sm:h-24 sm:w-48 rounded-xl bg-white ring-1 ring-slate-200
+                      px-4 py-3 shadow-sm
+                      grayscale opacity-60
+                      hover:grayscale-0 hover:opacity-100 hover:ring-gold-500/60 hover:shadow-md
+                      transition-all duration-500 ease-out">
+                    <img src="/images/affiliations/kra.png"
+                         alt="" class="max-h-full max-w-full object-contain">
+                </a>
+
+                <a href="https://www.enwealth.com" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"
+                   class="affiliation-logo group shrink-0 flex items-center justify-center
+                      h-20 w-40 sm:h-24 sm:w-48 rounded-xl bg-white ring-1 ring-slate-200
+                      px-4 py-3 shadow-sm
+                      grayscale opacity-60
+                      hover:grayscale-0 hover:opacity-100 hover:ring-gold-500/60 hover:shadow-md
+                      transition-all duration-500 ease-out">
+                    <img src="/images/affiliations/enwealth.png"
+                         alt="" class="max-h-full max-w-full object-contain">
+                </a>
+
+                <a href="https://www.unicef.org" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"
+                   class="affiliation-logo group shrink-0 flex items-center justify-center
+                      h-20 w-40 sm:h-24 sm:w-48 rounded-xl bg-white ring-1 ring-slate-200
+                      px-4 py-3 shadow-sm
+                      grayscale opacity-60
+                      hover:grayscale-0 hover:opacity-100 hover:ring-gold-500/60 hover:shadow-md
+                      transition-all duration-500 ease-out">
+                    <img src="/images/affiliations/unicef.png"
+                         alt="" class="max-h-full max-w-full object-contain">
+                </a>
+
+                <a href="https://www.ilo.org" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"
+                   class="affiliation-logo group shrink-0 flex items-center justify-center
+                      h-20 w-40 sm:h-24 sm:w-48 rounded-xl bg-white ring-1 ring-slate-200
+                      px-4 py-3 shadow-sm
+                      grayscale opacity-60
+                      hover:grayscale-0 hover:opacity-100 hover:ring-gold-500/60 hover:shadow-md
+                      transition-all duration-500 ease-out">
+                    <img src="/images/affiliations/ilo.png"
+                         alt="" class="max-h-full max-w-full object-contain">
+                </a>
+
+                <a href="https://www.lutheranworld.org" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"
+                   class="affiliation-logo group shrink-0 flex items-center justify-center
+                      h-20 w-40 sm:h-24 sm:w-48 rounded-xl bg-white ring-1 ring-slate-200
+                      px-4 py-3 shadow-sm
+                      grayscale opacity-60
+                      hover:grayscale-0 hover:opacity-100 hover:ring-gold-500/60 hover:shadow-md
+                      transition-all duration-500 ease-out">
+                    <img src="/images/affiliations/lutheran-world-federation.png"
+                         alt="" class="max-h-full max-w-full object-contain">
+                </a>
+
+                <a href="https://kibu.ac.ke" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"
+                   class="affiliation-logo group shrink-0 flex items-center justify-center
+                      h-20 w-40 sm:h-24 sm:w-48 rounded-xl bg-white ring-1 ring-slate-200
+                      px-4 py-3 shadow-sm
+                      grayscale opacity-60
+                      hover:grayscale-0 hover:opacity-100 hover:ring-gold-500/60 hover:shadow-md
+                      transition-all duration-500 ease-out">
+                    <img src="/images/affiliations/kibabii-university.jpg"
+                         alt="" class="max-h-full max-w-full object-contain">
+                </a>
+
+                <a href="https://mmust.ac.ke" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"
+                   class="affiliation-logo group shrink-0 flex items-center justify-center
+                      h-20 w-40 sm:h-24 sm:w-48 rounded-xl bg-white ring-1 ring-slate-200
+                      px-4 py-3 shadow-sm
+                      grayscale opacity-60
+                      hover:grayscale-0 hover:opacity-100 hover:ring-gold-500/60 hover:shadow-md
+                      transition-all duration-500 ease-out">
+                    <img src="/images/affiliations/masinde-muliro-university.jpg"
+                         alt="" class="max-h-full max-w-full object-contain">
+                </a>
+
+                <a href="https://au.ac.ke" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"
+                   class="affiliation-logo group shrink-0 flex items-center justify-center
+                      h-20 w-40 sm:h-24 sm:w-48 rounded-xl bg-white ring-1 ring-slate-200
+                      px-4 py-3 shadow-sm
+                      grayscale opacity-60
+                      hover:grayscale-0 hover:opacity-100 hover:ring-gold-500/60 hover:shadow-md
+                      transition-all duration-500 ease-out">
+                    <img src="/images/affiliations/alupe-university.jpg"
+                         alt="" class="max-h-full max-w-full object-contain">
+                </a>
+
+                <a href="https://www.kessha.or.ke" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"
+                   class="affiliation-logo group shrink-0 flex items-center justify-center
+                      h-20 w-40 sm:h-24 sm:w-48 rounded-xl bg-white ring-1 ring-slate-200
+                      px-4 py-3 shadow-sm
+                      grayscale opacity-60
+                      hover:grayscale-0 hover:opacity-100 hover:ring-gold-500/60 hover:shadow-md
+                      transition-all duration-500 ease-out">
+                    <img src="/images/affiliations/kessha.jpg"
+                         alt="" class="max-h-full max-w-full object-contain">
+                </a>
+
+                <a href="https://www.focuskenya.org" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"
+                   class="affiliation-logo group shrink-0 flex items-center justify-center
+                      h-20 w-40 sm:h-24 sm:w-48 rounded-xl bg-white ring-1 ring-slate-200
+                      px-4 py-3 shadow-sm
+                      grayscale opacity-60
+                      hover:grayscale-0 hover:opacity-100 hover:ring-gold-500/60 hover:shadow-md
+                      transition-all duration-500 ease-out">
+                    <img src="/images/affiliations/focus-kenya.png"
+                         alt="" class="max-h-full max-w-full object-contain">
+                </a>
+
+                <a href="https://www.ackenya.org" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"
+                   class="affiliation-logo group shrink-0 flex items-center justify-center
+                      h-20 w-40 sm:h-24 sm:w-48 rounded-xl bg-white ring-1 ring-slate-200
+                      px-4 py-3 shadow-sm
+                      grayscale opacity-60
+                      hover:grayscale-0 hover:opacity-100 hover:ring-gold-500/60 hover:shadow-md
+                      transition-all duration-500 ease-out">
+                    <img src="/images/affiliations/anglican-church-of-kenya.png"
+                         alt="" class="max-h-full max-w-full object-contain">
+                </a>
+
+            </div>
+        </div>
+
+        <!-- Marquee animation: defined here so it lives with the section -->
+        <style>
+            .affiliations-track {
+                animation: affiliations-marquee 60s linear infinite;
+            }
+            /* Pause the belt while the user is inspecting a logo */
+            .affiliations-track:hover {
+                animation-play-state: paused;
+            }
+            @keyframes affiliations-marquee {
+                from { transform: translateX(0); }
+                to   { transform: translateX(-50%); }
+            }
+            /* Respect users who prefer reduced motion */
+            @media (prefers-reduced-motion: reduce) {
+                .affiliations-track {
+                    animation: none;
+                }
+            }
+        </style>
+
+    </section>
+
+
+    <!-- ============================================================
+         SECTION 4: CONTACT
+         ============================================================ -->
+    <section class="bg-royal-950 text-white"
+             aria-labelledby="contact-heading">
+
+        <div class="mx-auto max-w-7xl px-4 py-16
+                    sm:px-6 sm:py-20
+                    lg:px-8">
+
+            <!-- Section heading -->
+            <div class="mb-12 text-center lg:mb-16">
+
+                <span class="text-xs font-semibold uppercase
+                             tracking-[0.2em] text-gold-500">
+                    Get in Touch
+                </span>
+
+                <h2 id="contact-heading"
+                    class="mt-3 text-3xl font-bold tracking-tight
+                           text-white sm:text-4xl">
+                    Office Hours &amp; Direct Channels
+                </h2>
+
+                <div class="mx-auto mt-6 h-0.5 w-16 bg-gold-500"
+                     aria-hidden="true">
+                </div>
+
+            </div>
+
+
+            <!-- Contact grid -->
+            <div class="grid grid-cols-1 gap-10
+                        text-center md:grid-cols-3 md:text-left
+                        lg:gap-12">
+
+                <!-- Campus -->
+                <div>
+
+                    <div class="mb-5 inline-flex h-11 w-11 items-center
+                                justify-center rounded-lg bg-white/5
+                                text-gold-500"
+                         aria-hidden="true">
+
+                        <svg class="h-5 w-5"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.75"
+                             viewBox="0 0 24 24">
+
+                            <path stroke-linecap="round"
+                                  stroke-linejoin="round"
+                                  d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
+
+                            <path stroke-linecap="round"
+                                  stroke-linejoin="round"
+                                  d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
+                        </svg>
+
+                    </div>
+
+                    <h3 class="mb-4 text-sm font-bold uppercase
+                               tracking-[0.15em] text-gold-500">
+                        Campus Workspace
+                    </h3>
+
+                    <address class="space-y-1 text-sm not-italic
+                                    leading-relaxed text-white/75">
+
+                        <p class="font-semibold text-white">
+                            Directorate of Career Services
+                        </p>
+
+                        <p>Library Building, Careers Office</p>
+                        <p>Kibabii University Main Campus</p>
+
+                        <p class="pt-2 text-white/60">
+                            Walk-in advising: Mon&ndash;Thu, 09:00&ndash;15:00
+                        </p>
+
+                    </address>
+                </div>
+
+
+                <!-- Direct contact -->
+                <div>
+
+                    <div class="mb-5 inline-flex h-11 w-11 items-center
+                                justify-center rounded-lg bg-white/5
+                                text-gold-500"
+                         aria-hidden="true">
+
+                        <svg class="h-5 w-5"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.75"
+                             viewBox="0 0 24 24">
+
+                            <path stroke-linecap="round"
+                                  stroke-linejoin="round"
+                                  d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/>
+                        </svg>
+
+                    </div>
+
+                    <h3 class="mb-4 text-sm font-bold uppercase
+                               tracking-[0.15em] text-gold-500">
+                        Direct Channels
+                    </h3>
+
+                    <ul class="space-y-3 text-sm">
+
+                        <li>
+                            <a href="mailto:rwafula@kibu.ac.ke"
+                               class="block rounded py-2 text-white/75
+                                      transition-colors duration-300
+                                      hover:text-gold-400
+                                      focus:outline-none
+                                      focus-visible:ring-2
+                                      focus-visible:ring-gold-500">
+                                rwafula@kibu.ac.ke
+                            </a>
+
+                            <span class="block text-xs text-white/40">
+                                Primary academic correspondence
+                            </span>
+                        </li>
+
+
+                        <li>
+                            <a href="tel:+254721868874"
+                               class="block rounded py-2 text-white/75
+                                      transition-colors duration-300
+                                      hover:text-gold-400
+                                      focus:outline-none
+                                      focus-visible:ring-2
+                                      focus-visible:ring-gold-500">
+                                +(254) 72186-8874
+                            </a>
+
+                            <span class="block text-xs text-white/40">
+                                Personal line
+                            </span>
+                        </li>
+
+
+                        <li>
+                            <a href="tel:+254735305426"
+                               class="block rounded py-2 text-white/75
+                                      transition-colors duration-300
+                                      hover:text-gold-400
+                                      focus:outline-none
+                                      focus-visible:ring-2
+                                      focus-visible:ring-gold-500">
+                                +(254) 73530-5426
+                            </a>
+
+                            <span class="block text-xs text-white/40">
+                                Personal line
+                            </span>
+                        </li>
+
+                    </ul>
+                </div>
+
+
+                <!-- Digital profiles -->
+                <div>
+
+                    <div class="mb-5 inline-flex h-11 w-11 items-center
+                                justify-center rounded-lg bg-white/5
+                                text-gold-500"
+                         aria-hidden="true">
+
+                        <svg class="h-5 w-5"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.75"
+                             viewBox="0 0 24 24">
+
+                            <path stroke-linecap="round"
+                                  stroke-linejoin="round"
+                                  d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"/>
+                        </svg>
+
+                    </div>
+
+                    <h3 class="mb-4 text-sm font-bold uppercase
+                               tracking-[0.15em] text-gold-500">
+                        Digital Directory
+                    </h3>
+
+                    <ul class="space-y-1 text-sm">
+
+                        <li>
+                            <a href="https://www.linkedin.com/in/wafula-robert-5a908478"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="group inline-flex items-center gap-2
+                                      rounded py-2.5 text-white/75
+                                      transition-colors duration-300
+                                      hover:text-gold-400
+                                      focus:outline-none
+                                      focus-visible:ring-2
+                                      focus-visible:ring-gold-500">
+
+                                LinkedIn Profile
+
+                                <svg class="h-3.5 w-3.5 opacity-50
+                                            transition-all duration-300
+                                            group-hover:translate-x-0.5
+                                            group-hover:opacity-100"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     stroke-width="2.5"
+                                     viewBox="0 0 24 24"
+                                     aria-hidden="true">
+
+                                    <path stroke-linecap="round"
+                                          stroke-linejoin="round"
+                                          d="M13.5 6H18m0 0v4.5M18 6l-7.5 7.5"/>
+                                </svg>
+
+                            </a>
+                        </li>
+
+
+                        <li>
+                            <a href="https://www.researchgate.net"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="group inline-flex items-center gap-2
+                                      rounded py-2.5 text-white/75
+                                      transition-colors duration-300
+                                      hover:text-gold-400
+                                      focus:outline-none
+                                      focus-visible:ring-2
+                                      focus-visible:ring-gold-500">
+
+                                ResearchGate Profile
+
+                                <svg class="h-3.5 w-3.5 opacity-50
+                                            transition-all duration-300
+                                            group-hover:translate-x-0.5
+                                            group-hover:opacity-100"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     stroke-width="2.5"
+                                     viewBox="0 0 24 24"
+                                     aria-hidden="true">
+
+                                    <path stroke-linecap="round"
+                                          stroke-linejoin="round"
+                                          d="M13.5 6H18m0 0v4.5M18 6l-7.5 7.5"/>
+                                </svg>
+
+                            </a>
+                        </li>
+
+
+                        <li>
+                            <a href="https://kibu.ac.ke/profiles/staff/wafula-robert-wekesa"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="group inline-flex items-center gap-2
+                                      rounded py-2.5 text-white/75
+                                      transition-colors duration-300
+                                      hover:text-gold-400
+                                      focus:outline-none
+                                      focus-visible:ring-2
+                                      focus-visible:ring-gold-500">
+
+                                University Faculty Directory
+
+                                <svg class="h-3.5 w-3.5 opacity-50
+                                            transition-all duration-300
+                                            group-hover:translate-x-0.5
+                                            group-hover:opacity-100"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     stroke-width="2.5"
+                                     viewBox="0 0 24 24"
+                                     aria-hidden="true">
+
+                                    <path stroke-linecap="round"
+                                          stroke-linejoin="round"
+                                          d="M13.5 6H18m0 0v4.5M18 6l-7.5 7.5"/>
+                                </svg>
+
+                            </a>
+                        </li>
+
+                    </ul>
+
+
+                    <!-- Appointment -->
+                    <a th:href="@{/contact}"
+                       class="mt-6 inline-flex w-full items-center
+                              justify-center rounded-lg bg-gold-500
+                              px-6 py-3.5 text-sm font-semibold
+                              text-royal-950
+                              transition-all duration-300
+                              hover:bg-gold-400
+                              hover:shadow-lg
+                              hover:shadow-gold-500/25
+                              focus:outline-none
+                              focus-visible:ring-2
+                              focus-visible:ring-gold-500
+                              focus-visible:ring-offset-2
+                              focus-visible:ring-offset-royal-950
+                              sm:w-auto">
+                        Request an Appointment
+                    </a>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+</div>
+
+</body>
+</html>

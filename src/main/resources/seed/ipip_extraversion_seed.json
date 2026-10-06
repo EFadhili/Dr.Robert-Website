@@ -1,0 +1,50 @@
+{
+  "testCode": "IPIP_EXTRAVERSION_20",
+  "testName": "Introvert / Extrovert Test",
+  "description": "Based on the IPIP Extraversion Scale, drawn from the IPIP Big-Five Factor Markers (100-item representation).",
+  "source": {
+    "name": "IPIP Extraversion Scale (20-item, from the 100-item Big-Five Factor Markers)",
+    "publisher": "International Personality Item Pool (IPIP), originated by Lewis R. Goldberg",
+    "url": "https://ipip.ori.org",
+    "license": "Public Domain - items and scales may be used for any purpose without permission or fee",
+    "adaptationNote": "Item wording is verbatim from the official IPIP item pool. No adaptation made to item text."
+  },
+  "instructionText": "Rate how accurately each statement describes you, from Very Inaccurate to Very Accurate.",
+  "responseScale": {
+    "type": "likert-5",
+    "values": [1, 2, 3, 4, 5],
+    "labels": [
+      "Very Inaccurate",
+      "Moderately Inaccurate",
+      "Neither Accurate Nor Inaccurate",
+      "Moderately Accurate",
+      "Very Accurate"
+    ]
+  },
+  "dimensions": ["EXTRAVERSION"],
+  "scoringStrategy": "single-scale-percentage",
+  "scoringNote": "Reverse-scored items are recoded as (6 - rating) before summing. Sum all 20 recoded ratings (range 20-100). Extroversion% = (sum - 20) / (100 - 20) * 100. Introversion% = 100 - Extroversion%.",
+  "reportRule": "Report as a single percentage split, e.g. '65% Extroverted / 35% Introverted'.",
+  "questions": [
+    { "order": 1,  "prompt": "Am the life of the party.", "dimension": "EXTRAVERSION", "reverseScored": false },
+    { "order": 2,  "prompt": "Feel comfortable around people.", "dimension": "EXTRAVERSION", "reverseScored": false },
+    { "order": 3,  "prompt": "Start conversations.", "dimension": "EXTRAVERSION", "reverseScored": false },
+    { "order": 4,  "prompt": "Talk to a lot of different people at parties.", "dimension": "EXTRAVERSION", "reverseScored": false },
+    { "order": 5,  "prompt": "Don't mind being the center of attention.", "dimension": "EXTRAVERSION", "reverseScored": false },
+    { "order": 6,  "prompt": "Make friends easily.", "dimension": "EXTRAVERSION", "reverseScored": false },
+    { "order": 7,  "prompt": "Take charge.", "dimension": "EXTRAVERSION", "reverseScored": false },
+    { "order": 8,  "prompt": "Know how to captivate people.", "dimension": "EXTRAVERSION", "reverseScored": false },
+    { "order": 9,  "prompt": "Feel at ease with people.", "dimension": "EXTRAVERSION", "reverseScored": false },
+    { "order": 10, "prompt": "Am skilled in handling social situations.", "dimension": "EXTRAVERSION", "reverseScored": false },
+    { "order": 11, "prompt": "Don't talk a lot.", "dimension": "EXTRAVERSION", "reverseScored": true },
+    { "order": 12, "prompt": "Keep in the background.", "dimension": "EXTRAVERSION", "reverseScored": true },
+    { "order": 13, "prompt": "Have little to say.", "dimension": "EXTRAVERSION", "reverseScored": true },
+    { "order": 14, "prompt": "Don't like to draw attention to myself.", "dimension": "EXTRAVERSION", "reverseScored": true },
+    { "order": 15, "prompt": "Am quiet around strangers.", "dimension": "EXTRAVERSION", "reverseScored": true },
+    { "order": 16, "prompt": "Find it difficult to approach others.", "dimension": "EXTRAVERSION", "reverseScored": true },
+    { "order": 17, "prompt": "Bottle up my feelings.", "dimension": "EXTRAVERSION", "reverseScored": true },
+    { "order": 18, "prompt": "Am a very private person.", "dimension": "EXTRAVERSION", "reverseScored": true },
+    { "order": 19, "prompt": "Wait for others to lead the way.", "dimension": "EXTRAVERSION", "reverseScored": true },
+    { "order": 20, "prompt": "Often feel uncomfortable around others.", "dimension": "EXTRAVERSION", "reverseScored": true }
+  ]
+}

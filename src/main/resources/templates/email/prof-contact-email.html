@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>New Client Intake</title>
+</head>
+<body style="margin:0; padding:20px; background:#f1f5f9;
+             font-family:Arial, sans-serif;">
+
+<div style="max-width:600px; margin:0 auto; background:#ffffff;
+                padding:30px; border-radius:8px;
+                border-left:4px solid #d4af37;
+                border-top:1px solid #e2e8f0;">
+
+  <!-- Intent badge -->
+  <span style="display:inline-block;
+                     background:#1e2d8a; color:#ffffff;
+                     font-size:11px; font-weight:800;
+                     letter-spacing:1.5px; text-transform:uppercase;
+                     padding:6px 14px; border-radius:20px;
+                     margin-bottom:18px;"
+        th:text="${inquiryIntent}">
+            STUDENT CAREER SCREENING
+        </span>
+
+  <h1 style="font-size:20px; color:#0f172a; font-weight:800;
+                   margin:0 0 6px 0;">
+    New Client Intake Received
+  </h1>
+
+  <p style="font-size:13px; color:#64748b; margin:0 0 20px 0;">
+    Filed via the portfolio contact form.
+  </p>
+
+  <!-- Meta -->
+  <div style="border-top:1px solid #e2e8f0;
+                    border-bottom:1px solid #e2e8f0;
+                    padding:16px 0; margin-bottom:20px;">
+    <div style="font-size:14px; font-weight:700; color:#0f172a;"
+         th:text="${userName}">Jane Wanjiru Otieno</div>
+    <div style="font-size:13px; color:#64748b; margin-top:4px;"
+         th:text="${userEmail}">jane@example.com</div>
+    <div style="font-size:13px; color:#64748b; margin-top:2px;"
+         th:text="${userPhone}">+254 712 345 678</div>
+  </div>
+
+  <!-- Message box -->
+  <div style="background:#f1f5f9; border-radius:6px;
+                    padding:18px 20px; margin-bottom:20px;">
+    <div style="font-size:11px; font-weight:700; color:#64748b;
+                        letter-spacing:2px; text-transform:uppercase;
+                        margin-bottom:10px;">
+      Message Brief
+    </div>
+    <div style="font-size:14px; font-style:italic; color:#475569;
+                        line-height:1.7; white-space:pre-wrap;"
+         th:text="${userMessage}">
+      Message content goes here.
+    </div>
+  </div>
+
+  <p style="font-size:12px; color:#94a3b8; margin:0;">
+    Reply directly to this email to respond to the client. Their
+    address is set as the reply-to.
+  </p>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Professor Portfolio — Research, Publications, and Academic Services">
+
+    <!-- Dynamic Title: child template <title> | default layout title -->
+    <title layout:title-pattern="$CONTENT_TITLE | $LAYOUT_TITLE">Dr. Robert Wafula, PhD</title>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+          rel="stylesheet">
+
+    <!-- Tailwind CSS v4 — Play CDN (development only) -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Theme Tokens: Royal Blue · Metallic Gold · White -->
+    <style type="text/tailwindcss">
+        @theme {
+            /* Typography */
+            --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+            /* Royal Blue palette */
+            --color-royal-50:  #eff4ff;
+            --color-royal-100: #dbe6fe;
+            --color-royal-200: #bfd3fe;
+            --color-royal-300: #93b4fd;
+            --color-royal-400: #6090fa;
+            --color-royal-500: #3b6df6;
+            --color-royal-600: #254ceb;
+            --color-royal-700: #1d38d8;
+            --color-royal-800: #1e30af;
+            --color-royal-900: #1e2d8a;
+            --color-royal-950: #141c54;
+
+            /* Metallic Gold palette */
+            --color-gold-100: #fbf3d4;
+            --color-gold-200: #f5e39f;
+            --color-gold-300: #f0d98c;
+            --color-gold-400: #e5c463;
+            --color-gold-500: #d4af37;
+            --color-gold-600: #b8962e;
+            --color-gold-700: #927424;
+            --color-gold-800: #6e571b;
+            --color-gold-900: #4a3a11;
+        }
+
+        /* Base element styling */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: var(--font-sans);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+    </style>
+</head>
+
+<body class="bg-white text-slate-800 antialiased flex flex-col min-h-screen">
+
+<!-- ============================================================
+     NAVBAR FRAGMENT
+     ============================================================ -->
+<nav th:fragment="navbar"
+     class="sticky top-0 z-50 w-full bg-royal-900/95 backdrop-blur-md shadow-lg shadow-royal-950/20 border-b border-gold-500/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+
+            <!-- Logo -->
+            <a th:href="@{/}"
+               class="flex items-baseline text-white text-xl font-bold tracking-tight
+                          hover:text-gold-400 transition-colors duration-300">
+                Dr. Robert Wafula, PhD<span class="text-gold-500 text-3xl leading-none ml-0.5"></span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center gap-1">
+
+                <!-- Home -->
+                <a th:href="@{/}"
+                   class="px-4 py-2 rounded-md text-sm font-medium text-white
+                              hover:text-gold-400 hover:bg-white/5
+                              transition-colors duration-300">
+                    Home
+                </a>
+
+                <!-- Services -->
+                <a th:href="@{/services}"
+                   class="px-4 py-2 rounded-md text-sm font-medium text-white
+                              hover:text-gold-400 hover:bg-white/5
+                              transition-colors duration-300">
+                    Services
+                </a>
+
+                <!-- Assessment Tools -->
+                <a th:href="@{/tools}"
+                   class="px-4 py-2 rounded-md text-sm font-medium text-white
+                              hover:text-gold-400 hover:bg-white/5
+                              transition-colors duration-300">
+                    Assessment Tools
+                </a>
+
+
+                <!-- Publications & CV -->
+                <a th:href="@{/publications}"
+                   class="px-4 py-2 rounded-md text-sm font-medium text-white
+                              hover:text-gold-400 hover:bg-white/5
+                              transition-colors duration-300">
+                    Publications &amp; CV
+                </a>
+
+                <!-- About Dropdown -->
+                <div class="relative group">
+                    <button type="button"
+                            class="flex items-center gap-1 px-4 py-2 rounded-md text-sm font-medium text-white
+                                       group-hover:text-gold-400 group-hover:bg-white/5
+                                       transition-colors duration-300">
+                        About
+                        <svg class="w-3.5 h-3.5 mt-0.5 transition-transform duration-300 group-hover:rotate-180"
+                             fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+
+                    <!-- Dropdown Panel -->
+                    <div class="absolute left-0 top-full pt-2 invisible opacity-0 translate-y-1
+                                    group-hover:visible group-hover:opacity-100 group-hover:translate-y-0
+                                    transition-all duration-200 ease-out">
+                        <div class="w-52 bg-white rounded-lg shadow-xl ring-1 ring-royal-900/10 overflow-hidden">
+                            <div class="h-1 bg-gradient-to-r from-royal-800 via-gold-500 to-royal-800"></div>
+                            <a th:href="@{/about/bio}"
+                               class="block px-4 py-2.5 text-sm font-medium text-slate-700
+                                          hover:text-royal-800 hover:bg-royal-50
+                                          border-l-2 border-transparent hover:border-gold-500
+                                          transition-all duration-200">
+                                Bio
+                            </a>
+                            <a th:href="@{/about/awards}"
+                               class="block px-4 py-2.5 text-sm font-medium text-slate-700
+                                          hover:text-royal-800 hover:bg-royal-50
+                                          border-l-2 border-transparent hover:border-gold-500
+                                          transition-all duration-200">
+                                Awards
+                            </a>
+                            <a th:href="@{/about/outreach}"
+                               class="block px-4 py-2.5 text-sm font-medium text-slate-700
+                                          hover:text-royal-800 hover:bg-royal-50
+                                          border-l-2 border-transparent hover:border-gold-500
+                                          transition-all duration-200">
+                                Outreach Gallery
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <a th:href="@{/support}"
+                   class="px-4 py-2 rounded-md text-sm font-medium text-white
+           hover:text-gold-400 hover:bg-white/5
+          transition-colors duration-300">
+                    Support
+                </a>
+
+                <!-- Contact -->
+                <a th:href="@{/contact}"
+                   class="ml-2 px-5 py-2 rounded-md text-sm font-semibold
+                              bg-gold-500 text-royal-950
+                              hover:bg-gold-400 hover:shadow-lg hover:shadow-gold-500/30
+                              transition-all duration-300">
+                    Contact
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button type="button"
+                    id="mobile-menu-button"
+                    aria-expanded="false"
+                    aria-controls="mobile-menu"
+                    aria-label="Toggle navigation menu"
+                    class="md:hidden inline-flex items-center justify-center p-2 rounded-md
+                               text-white hover:text-gold-400 hover:bg-white/5
+                               transition-colors duration-300">
+                <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor"
+                     stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                          d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+                <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor"
+                     stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                          d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Menu Panel -->
+    <div id="mobile-menu" class="md:hidden hidden border-t border-gold-500/20 bg-royal-950">
+        <div class="px-4 py-3 space-y-1">
+            <a th:href="@{/}"
+               class="block px-3 py-2.5 rounded-md text-sm font-medium text-white
+                          hover:text-gold-400 hover:bg-white/5 transition-colors duration-300">Home</a>
+            <a th:href="@{/services}"
+               class="block px-3 py-2.5 rounded-md text-sm font-medium text-white
+                          hover:text-gold-400 hover:bg-white/5 transition-colors duration-300">Services</a>
+            <a th:href="@{/tools}"
+               class="block px-3 py-2.5 rounded-md text-sm font-medium text-white
+                          hover:text-gold-400 hover:bg-white/5 transition-colors duration-300">Assessment Tools</a>
+            <a th:href="@{/publications}"
+               class="block px-3 py-2.5 rounded-md text-sm font-medium text-white
+                          hover:text-gold-400 hover:bg-white/5 transition-colors duration-300">Publications &amp; CV</a>
+
+            <!-- Mobile About submenu -->
+            <div>
+                <button type="button"
+                        class="w-full flex items-center justify-between px-3 py-2.5 rounded-md text-sm font-medium
+                                   text-white hover:text-gold-400 hover:bg-white/5 transition-colors duration-300"
+                        onclick="document.getElementById('mobile-about').classList.toggle('hidden'); this.querySelector('svg').classList.toggle('rotate-180');">
+                    About
+                    <svg class="w-4 h-4 transition-transform duration-300" fill="none" stroke="currentColor"
+                         stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                    </svg>
+                </button>
+                <div id="mobile-about" class="hidden pl-4 mt-1 space-y-1 border-l border-gold-500/30">
+                    <a th:href="@{/about/bio}"
+                       class="block px-3 py-2 rounded-md text-sm text-white/90
+                                  hover:text-gold-400 hover:bg-white/5 transition-colors duration-300">Bio</a>
+                    <a th:href="@{/about/awards}"
+                       class="block px-3 py-2 rounded-md text-sm text-white/90
+                                  hover:text-gold-400 hover:bg-white/5 transition-colors duration-300">Awards</a>
+                    <a th:href="@{/about/outreach}"
+                       class="block px-3 py-2 rounded-md text-sm text-white/90
+                                  hover:text-gold-400 hover:bg-white/5 transition-colors duration-300">Outreach Gallery</a>
+                </div>
+            </div>
+
+            <a th:href="@{/support}"
+               class="px-4 py-2 rounded-md text-sm font-medium text-white
+          hover:text-gold-400 hover:bg-white/5
+          transition-colors duration-300">
+                Support
+            </a>
+
+            <a th:href="@{/contact}"
+               class="block mt-2 px-3 py-2.5 rounded-md text-sm font-semibold text-center
+                          bg-gold-500 text-royal-950 hover:bg-gold-400 transition-colors duration-300">
+                Contact
+            </a>
+
+        </div>
+    </div>
+</nav>
+
+<!-- ============================================================
+     MAIN CONTENT — Child pages inject here via layout:fragment
+     ============================================================ -->
+<main class="flex-1 w-full">
+    <div layout:fragment="content">
+        <!-- Default content is intentionally empty; child templates override this block. -->
+    </div>
+</main>
+
+<!-- ============================================================
+     FOOTER FRAGMENT
+     ============================================================ -->
+<footer th:fragment="footer"
+        class="bg-royal-950 text-white border-t border-gold-500/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+
+        <!-- Top gold rule -->
+        <div class="w-16 h-0.5 bg-gold-500 mx-auto mb-6"></div>
+
+        <!-- Academic directory links -->
+        <div class="flex flex-wrap justify-center items-center gap-x-6 gap-y-3 text-sm mb-6">
+            <a href="https://scholar.google.com" target="_blank" rel="noopener noreferrer"
+               class="text-white/70 hover:text-gold-400 transition-colors duration-300">
+                Google Scholar
+            </a>
+            <span class="text-white/20">•</span>
+            <a href="https://orcid.org" target="_blank" rel="noopener noreferrer"
+               class="text-white/70 hover:text-gold-400 transition-colors duration-300">
+                ORCID
+            </a>
+            <span class="text-white/20">•</span>
+            <a href="https://www.researchgate.net" target="_blank" rel="noopener noreferrer"
+               class="text-white/70 hover:text-gold-400 transition-colors duration-300">
+                ResearchGate
+            </a>
+            <span class="text-white/20">•</span>
+            <a href="https://www.linkedin.com/in/wafula-robert-5a908478/" target="_blank" rel="noopener noreferrer"
+               class="text-white/70 hover:text-gold-400 transition-colors duration-300">
+                LinkedIn
+            </a>
+            <span class="text-white/20">•</span>
+            <a href="https://www.scopus.com" target="_blank" rel="noopener noreferrer"
+               class="text-white/70 hover:text-gold-400 transition-colors duration-300">
+                Scopus
+            </a>
+        </div>
+
+        <!-- Copyright -->
+        <p class="text-center text-xs text-white/50 tracking-wide">
+            © <span th:text="${#dates.year(#dates.createNow())}">2025</span>
+            Dr. Robert Wafula, PhD<span class="text-gold-500 font-bold"></span>
+            &nbsp;·&nbsp; All rights reserved.
+        </p>
+    </div>
+</footer>
+
+<!-- ============================================================
+     MOBILE MENU TOGGLE — Minimal vanilla JS, no build tools
+     ============================================================ -->
+<script>
+    (function () {
+        const btn   = document.getElementById('mobile-menu-button');
+        const menu  = document.getElementById('mobile-menu');
+        const open  = document.getElementById('icon-open');
+        const close = document.getElementById('icon-close');
+        if (!btn || !menu) return;
+
+        btn.addEventListener('click', () => {
+            const isOpen = !menu.classList.contains('hidden');
+            menu.classList.toggle('hidden');
+            open.classList.toggle('hidden', !isOpen ? true : false);
+            close.classList.toggle('hidden', !isOpen ? false : true);
+            btn.setAttribute('aria-expanded', String(!isOpen));
+        });
+    })();
+</script>
+
+</body>
+</html>

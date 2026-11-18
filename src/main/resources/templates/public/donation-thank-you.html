@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      lang="en"
+      layout:decorate="~{layout/base-layout}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You</title>
+</head>
+<body>
+
+<div layout:fragment="content">
+
+    <section class="py-20 px-4 sm:px-6 bg-slate-50/60">
+        <div class="max-w-2xl mx-auto text-center">
+
+            <!-- Success badge -->
+            <div class="inline-flex items-center justify-center w-16 h-16
+                        rounded-full bg-gold-100 text-gold-600 mb-6">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5"
+                     viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                          d="M4.5 12.75l6 6 9-13.5"/>
+                </svg>
+            </div>
+
+            <span class="text-xs font-semibold tracking-[0.2em] uppercase text-gold-600">
+                Contribution Received
+            </span>
+
+            <h1 class="mt-4 text-3xl sm:text-4xl font-extrabold tracking-tight text-royal-950">
+                Thank You for Your Support
+            </h1>
+
+            <div class="w-16 h-0.5 bg-gold-500 mx-auto mt-6 mb-6"></div>
+
+            <p class="text-base leading-relaxed text-slate-600 mb-8">
+                Your contribution has been received and recorded. A formal
+                acknowledgement receipt has been sent to your email address
+                on file. The Office of Career Services will follow up in
+                writing within two working days.
+            </p>
+
+            <div class="bg-white border-l-4 border-gold-500 rounded-r-2xl
+                        p-6 sm:p-8 text-left mb-10 shadow-sm">
+                <div class="text-xs font-semibold uppercase tracking-wider text-gold-600 mb-2">
+                    Impact
+                </div>
+                <p class="text-sm leading-relaxed text-slate-600">
+                    Every contribution flows directly into one of three
+                    programmes — the University Endowment Fund, the Orphans
+                    Mentorship &amp; Care programme, or the Community Mentorship
+                    Clinics. Annual impact reports are published to donors on
+                    request.
+                </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                <a th:href="@{/}"
+                   class="inline-flex items-center justify-center gap-2
+                          px-8 py-4 rounded-xl text-sm font-bold
+                          bg-royal-900 text-white
+                          hover:bg-royal-800 hover:text-gold-400
+                          focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2
+                          transition-all duration-300">
+                    Return Home
+                </a>
+                <a th:href="@{/support}"
+                   class="inline-flex items-center justify-center gap-2
+                          px-8 py-4 rounded-xl text-sm font-bold
+                          bg-white text-royal-900 ring-2 ring-royal-800/20
+                          hover:ring-gold-500 hover:text-gold-600
+                          focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500
+                          transition-all duration-300">
+                    Support Another Fund
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+</div>
+</body>
+</html>

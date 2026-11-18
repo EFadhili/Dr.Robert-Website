@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * A single assessment tool (Temperament, Career Interest, Introvert/Extrovert, IQ/Reasoning, ...).
+ * A single assessment tool (Temperament, Career Interest, Introvert/Extrovert, Reasoning, ...).
  * Deliberately named AssessmentTest, not Test, to avoid clashing with JUnit and to read clearly
  * in a testing-adjacent codebase.
  * <p>

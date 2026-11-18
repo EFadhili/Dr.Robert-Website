@@ -27,15 +27,20 @@
   <section class="py-12 px-4 sm:px-6">
     <div class="max-w-2xl mx-auto">
 
+      <!-- Order summary -->
       <div class="bg-white border border-slate-200 rounded-2xl p-6 mb-8">
-        <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">
+        <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2"
+             th:text="${paymentType == 'DONATION'} ? 'You are supporting' : 'Order'">
           Order
         </div>
         <div class="text-lg font-bold text-royal-950"
              th:text="${testName}">Assessment</div>
+        <div class="mt-1 text-xs text-slate-500"
+             th:text="${testDescription}"></div>
         <div class="mt-4 flex items-baseline justify-between
                             pt-4 border-t border-slate-100">
-                    <span class="text-sm font-bold uppercase tracking-wider text-royal-950">
+                    <span class="text-sm font-bold uppercase tracking-wider text-royal-950"
+                          th:text="${paymentType == 'DONATION'} ? 'Donation Amount' : 'Total Due'">
                         Total Due
                     </span>
           <span class="text-2xl font-black text-royal-950"
@@ -49,6 +54,7 @@
         <span id="errorMessage"></span>
       </div>
 
+      <!-- Method picker -->
       <div id="methodPicker" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 
         <button type="button" id="choose-mpesa"
@@ -91,21 +97,39 @@
 
       </div>
 
+      <!-- M-Pesa panel -->
       <div id="mpesaPanel"
            class="hidden mt-6 bg-white border border-slate-200 rounded-2xl p-6">
+
         <label for="mpesaPhone" class="block text-sm font-semibold text-royal-950 mb-2">
           M-Pesa Phone Number
         </label>
-        <input type="tel" id="mpesaPhone"
-               th:value="${pending != null ? pending.takerPhone() : ''}"
-               placeholder="+254712345678"
-               class="border border-slate-300 p-3 rounded-xl bg-white w-full
-                              text-slate-700 text-sm
-                              focus:border-royal-500 focus:ring-1 focus:ring-royal-500
-                              focus:outline-none transition-colors duration-200">
+
+        <div class="flex items-stretch rounded-xl border border-slate-300 bg-white
+                            overflow-hidden
+                            focus-within:border-royal-500 focus-within:ring-1 focus-within:ring-royal-500
+                            transition-colors duration-200">
+                    <span class="inline-flex items-center px-4
+                                 bg-slate-50 border-r border-slate-300
+                                 text-sm font-semibold text-slate-600 select-none">
+                        +254
+                    </span>
+          <input type="tel"
+                 id="mpesaPhone"
+                 inputmode="numeric"
+                 autocomplete="tel-national"
+                 maxlength="9"
+                 placeholder="712345678"
+                 th:attr="data-prefill=${pending != null and pending.payerPhone() != null
+                                                   ? pending.payerPhone() : ''}"
+                 class="flex-1 p-3 bg-white text-slate-700 text-sm placeholder-slate-400
+                                  focus:outline-none">
+        </div>
+
         <p class="mt-2 text-xs text-slate-400">
-          You'll receive an STK push. Enter your PIN to confirm.
+          Enter the 9-digit number after +254, e.g. 712345678.
         </p>
+
         <button type="button" id="pay-mpesa"
                 class="mt-5 w-full inline-flex items-center justify-center gap-2
                                bg-royal-900 text-white font-bold py-4 rounded-xl text-sm
@@ -116,15 +140,16 @@
         </button>
       </div>
 
+      <!-- PayPal panel -->
       <div id="paypalPanel"
            class="hidden mt-6 bg-white border border-slate-200 rounded-2xl p-6">
-        <p class="text-sm text-slate-600 mb-5">
+        <p class="text-sm text-slate-600 mb-3">
           You'll be redirected to PayPal to complete the payment securely.
           Once approved, you'll return here automatically.
         </p>
         <p class="text-xs text-slate-400 mb-5">
-          PayPal charges in USD. The equivalent amount is shown on the PayPal
-          checkout page.
+          PayPal charges in USD. The equivalent amount is shown on the
+          PayPal checkout page.
         </p>
         <button type="button" id="pay-paypal"
                 class="w-full inline-flex items-center justify-center gap-2
@@ -136,6 +161,7 @@
         </button>
       </div>
 
+      <!-- Pending state (STK push sent) -->
       <div id="pendingPanel"
            class="hidden mt-6 bg-royal-50 border border-royal-200
                         rounded-2xl p-6 text-center">
@@ -155,10 +181,11 @@
     (function () {
       'use strict';
 
-      const TEST_CODE = /*[[${testCode}]]*/ '';
-      const NAME      = /*[[${pending != null ? pending.takerName()  : ''}]]*/ '';
-      const EMAIL     = /*[[${pending != null ? pending.takerEmail() : ''}]]*/ '';
-      const AMOUNT    = /*[[${testPrice}]]*/ 0;
+      const PAYMENT_TYPE     = /*[[${paymentType}]]*/ 'ASSESSMENT';
+      const TARGET_REFERENCE = /*[[${targetReference}]]*/ '';
+      const AMOUNT           = /*[[${testPrice}]]*/ 0;
+      const NAME             = /*[[${pending != null ? pending.payerName()  : ''}]]*/ '';
+      const EMAIL            = /*[[${pending != null ? pending.payerEmail() : ''}]]*/ '';
 
       const methodPicker = document.getElementById('methodPicker');
       const mpesaPanel   = document.getElementById('mpesaPanel');
@@ -174,6 +201,16 @@
       }
       function clearError() { errorBanner.classList.add('hidden'); }
 
+      // Prefill the 9-digit M-Pesa field from the checkout/support phone.
+      (function prefillMpesaPhone() {
+        const input = document.getElementById('mpesaPhone');
+        if (!input) return;
+        const prefill = input.dataset.prefill || '';
+        if (/^\+254\d{9}$/.test(prefill)) {
+          input.value = prefill.substring(4);
+        }
+      })();
+
       document.getElementById('choose-mpesa').addEventListener('click', () => {
         mpesaPanel.classList.remove('hidden');
         paypalPanel.classList.add('hidden');
@@ -183,26 +220,36 @@
         mpesaPanel.classList.add('hidden');
       });
 
+      // --- M-Pesa ---
       document.getElementById('pay-mpesa').addEventListener('click', async () => {
         clearError();
-        const phone = document.getElementById('mpesaPhone').value.trim();
-        if (!/^\+[1-9]\d{1,14}$/.test(phone)) {
-          showError('Enter a valid phone number in international format, e.g. +254712345678.');
+        const digits = document.getElementById('mpesaPhone').value.trim();
+        if (!/^[0-9]{9}$/.test(digits)) {
+          showError('Enter a valid 9-digit M-Pesa number, e.g. 712345678.');
           return;
         }
+        const fullPhone = '+254' + digits;
 
         try {
           const res = await fetch('/api/v1/payment/initiate', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-              userName: NAME, userEmail: EMAIL, userPhone: phone,
-              amount: AMOUNT, paymentGateway: 'MPESA',
-              paymentType: 'ASSESSMENT', targetReference: TEST_CODE
+              userName: NAME,
+              userEmail: EMAIL,
+              userPhone: fullPhone,
+              amount: AMOUNT,
+              paymentGateway: 'MPESA',
+              paymentType: PAYMENT_TYPE,
+              targetReference: TARGET_REFERENCE
             })
           });
 
           if (!res.ok) {
+            if (res.status === 429) {
+              showError('You are making too many requests. Please wait a minute and try again.');
+              return;
+            }
             const err = await res.json().catch(() => ({}));
             showError(err.error || err.message || 'Could not start payment.');
             return;
@@ -222,36 +269,56 @@
         paypalPanel.classList.add('hidden');
         pendingPanel.classList.remove('hidden');
 
-        const interval = setInterval(async () => {
+        let attempt = 0;
+        const maxAttempts = 20; // Stop after ~4 minutes
+
+        const poll = async () => {
+          if (attempt >= maxAttempts) {
+            pendingPanel.classList.add('hidden');
+            methodPicker.classList.remove('hidden');
+            showError('Payment timed out. Please try again.');
+            return;
+          }
+
           try {
-            const res = await fetch('/api/v1/payment/status/'
-                    + encodeURIComponent(reference));
-            if (!res.ok) return;
-            const data = await res.json();
-
-            if (data.status === 'COMPLETED') {
-              clearInterval(interval);
-              const token = data.bundleToken || data.accessToken;
-              window.location.href = data.bundleToken
-                      ? '/bundle/' + token
-                      : '/test/' + token;
-            } else if (data.status === 'FAILED' || data.status === 'CANCELLED') {
-              clearInterval(interval);
-              pendingPanel.classList.add('hidden');
-              methodPicker.classList.remove('hidden');
-              showError(data.failureReason || 'Payment was not completed.');
+            const res = await fetch('/api/v1/payment/status/' + encodeURIComponent(reference));
+            if (res.ok) {
+              const data = await res.json();
+              if (data.status === 'COMPLETED') {
+                if (PAYMENT_TYPE === 'DONATION') {
+                  window.location.href = '/donation/thank-you';
+                } else {
+                  const token = data.bundleToken || data.accessToken;
+                  window.location.href = data.bundleToken ? '/bundle/' + token : '/test/' + token;
+                }
+                return; // Stop polling
+              } else if (data.status === 'FAILED' || data.status === 'CANCELLED') {
+                pendingPanel.classList.add('hidden');
+                methodPicker.classList.remove('hidden');
+                showError(data.failureReason || 'Payment was not completed.');
+                return; // Stop polling
+              }
             }
-          } catch (e) { /* retry next tick */ }
-        }, 3000);
+          } catch (e) {
+            console.warn('Polling error, retrying...');
+          }
 
-        setTimeout(() => {
-          clearInterval(interval);
-          pendingPanel.classList.add('hidden');
-          methodPicker.classList.remove('hidden');
-          showError('Payment timed out. Please try again.');
-        }, 180000);
+          attempt++;
+          // Exponential backoff: 3s, 5s, 8s, 12s, then 15s max
+          let delay = 3000;
+          if (attempt === 1) delay = 5000;
+          else if (attempt === 2) delay = 8000;
+          else if (attempt === 3) delay = 12000;
+          else if (attempt >= 4) delay = 15000;
+
+          setTimeout(poll, delay);
+        };
+
+        // Start the first poll after 3 seconds
+        setTimeout(poll, 3000);
       }
 
+      // --- PayPal ---
       document.getElementById('pay-paypal').addEventListener('click', async () => {
         clearError();
         try {
@@ -259,14 +326,21 @@
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-              userName: NAME, userEmail: EMAIL,
-              userPhone: /*[[${pending != null ? pending.takerPhone() : ''}]]*/ '',
-              amount: AMOUNT, paymentGateway: 'PAYPAL',
-              paymentType: 'ASSESSMENT', targetReference: TEST_CODE
+              userName: NAME,
+              userEmail: EMAIL,
+              userPhone: /*[[${pending != null ? pending.payerPhone() : ''}]]*/ '',
+              amount: AMOUNT,
+              paymentGateway: 'PAYPAL',
+              paymentType: PAYMENT_TYPE,
+              targetReference: TARGET_REFERENCE
             })
           });
 
           if (!res.ok) {
+            if (res.status === 429) {
+              showError('You are making too many requests. Please wait a minute and try again.');
+              return;
+            }
             const err = await res.json().catch(() => ({}));
             showError(err.error || err.message || 'Could not start PayPal payment.');
             return;

@@ -44,7 +44,7 @@ public class TestPageController {
         } catch (NoSuchElementException ex) {
             model.addAttribute("errorMessage",
                     "We couldn't find an assessment for this link. Please check that you copied "
-                            + "the full URL from your email, or contact the office for assistance.");
+                            + "the full URL from your email, or contact Dr. Robert Wafula for assistance.");
             return "public/test-unavailable";
         } catch (IllegalStateException ex) {
             model.addAttribute("errorMessage", ex.getMessage());

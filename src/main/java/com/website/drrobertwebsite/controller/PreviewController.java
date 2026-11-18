@@ -58,11 +58,6 @@ public class PreviewController {
         return "public/tools";
     }
 
-    @GetMapping("/support")
-    public String support() {
-        return "public/support";
-    }
-
     // ----------------------------------------------------------------
     // Checkout
     // ----------------------------------------------------------------
@@ -118,7 +113,7 @@ public class PreviewController {
             case "TEMPERAMENT" -> "TEMPERAMENT_CBE_ORIGINAL_24";
             case "CAREER"      -> "CAREER_RIASEC_HYBRID_18";
             case "IPIP"        -> "IPIP_EXTRAVERSION_20";
-            case "IQ"          -> "REASONING_MIXED_44";
+            case "IQ"   -> "REASONING_MIXED_44";
             default            -> null;
         };
     }

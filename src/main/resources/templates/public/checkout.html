@@ -103,7 +103,7 @@
                                     <div class="flex items-center justify-between">
                                         <dt class="text-slate-500">Subtotal</dt>
                                         <dd class="font-semibold text-slate-700"
-                                            th:text="'Ksh ' + ${testPrice} ?: 'Ksh 500'">
+                                            th:text="${testPrice != null ? 'Ksh ' + testPrice : 'Ksh 500'}">
                                             Ksh 500
                                         </dd>
                                     </div>
@@ -122,7 +122,7 @@
                                         Total Due
                                     </span>
                                     <span class="text-2xl font-black text-royal-950 tracking-tight"
-                                          th:text="'Ksh ' + ${testPrice} ?: 'Ksh 500'">
+                                          th:text="${testPrice != null ? 'Ksh ' + testPrice : 'Ksh 500'}">
                                         Ksh 500
                                     </span>
                                 </div>
@@ -197,6 +197,7 @@
                               class="space-y-6"
                               novalidate>
 
+                            <!-- Hidden Test Code -->
                             <input type="hidden" th:field="*{testCode}">
 
                             <!-- Full Name -->
@@ -210,7 +211,7 @@
                                        th:field="*{takerName}"
                                        required
                                        autocomplete="name"
-                                       placeholder="e.g. Jane Wanjiru Otieno"
+                                       placeholder="e.g John Doe"
                                        class="border border-slate-300 p-3 rounded-xl bg-white w-full
                                               text-slate-700 text-sm placeholder-slate-400
                                               focus:border-royal-500 focus:ring-1 focus:ring-royal-500

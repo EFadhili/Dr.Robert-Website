@@ -49,7 +49,7 @@ public class ContactController {
 
         redirect.addFlashAttribute("successMessage",
                 "Your appointment request has been sent. A confirmation has been emailed to you, "
-                        + "and the office will be in touch within one business day.");
+                        + "and Dr. Robert Wafula will be in touch.");
         return "redirect:/contact";
     }
 }

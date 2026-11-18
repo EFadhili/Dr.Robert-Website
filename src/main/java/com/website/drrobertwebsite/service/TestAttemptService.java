@@ -192,7 +192,7 @@ public class TestAttemptService {
         }
         if (attempt.getStatus() == AttemptStatus.EXPIRED) {
             throw new IllegalStateException(
-                    "This attempt link has expired. Please contact the office for a new one.");
+                    "This attempt link has expired. Please contact Dr. Robert Wafula for a new one.");
         }
 
         AssessmentTest test = attempt.getAssessmentTest();
@@ -328,7 +328,7 @@ public class TestAttemptService {
         } else if (testCode != null && testCode.startsWith("TEMPERAMENT")) {
             dominantTemperament = toDisplayTemperament(result.topDimensions());
         }
-        // IPIP and IQ leave all three null -- template renders "—" via its fallbacks
+        // IPIP and Cognitive leave all three null -- template renders "—" via its fallbacks
 
         return new AssessmentReportDto(
                 testCode,

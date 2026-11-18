@@ -8,7 +8,7 @@ import org.springframework.stereotype.Component;
 import java.util.List;
 
 /**
- * Handles the IQ/Reasoning test: each item is right (rawValue = 1) or wrong (rawValue = 0),
+ * Handles the Reasoning test: each item is right (rawValue = 1) or wrong (rawValue = 0),
  * with no dimensions and no reverse-scoring. Produces a single DimensionScore with
  * dimension = "OVERALL".
  * <p>

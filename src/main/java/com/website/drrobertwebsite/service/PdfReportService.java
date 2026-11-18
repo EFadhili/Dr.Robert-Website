@@ -9,6 +9,11 @@ import com.website.drrobertwebsite.dto.AttemptResultResponse;
 import com.website.drrobertwebsite.entity.TestAttempt;
 import org.springframework.stereotype.Service;
 
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
+import java.util.concurrent.Semaphore;
+import java.util.concurrent.TimeUnit;
+
 import java.awt.Color;
 import java.io.ByteArrayOutputStream;
 import java.math.BigDecimal;
@@ -37,6 +42,13 @@ public class PdfReportService {
     private static final Color SLATE_MUTED  = new Color(0x64, 0x74, 0x8b);
     private static final Color SLATE_LIGHT  = new Color(0xf1, 0xf5, 0xf9);
     private static final Color ROYAL_SOFT   = new Color(0xef, 0xf4, 0xff);
+    private final Semaphore pdfSemaphore;
+
+    public PdfReportService(@Value("${app.pdf.max-concurrent:3}") int maxConcurrent) {
+        this.pdfSemaphore = new Semaphore(maxConcurrent);
+    }
+
+
 
     private static final DateTimeFormatter DATE_FMT =
             DateTimeFormatter.ofPattern("d MMMM yyyy, HH:mm")
@@ -65,7 +77,14 @@ public class PdfReportService {
         ByteArrayOutputStream out = new ByteArrayOutputStream();
         Document doc = new Document(PageSize.A4, 48, 48, 54, 54);
 
+        boolean acquired = false;
         try {
+            // Wait up to 15 seconds for a free slot to generate the PDF
+            acquired = pdfSemaphore.tryAcquire(15, TimeUnit.SECONDS);
+            if (!acquired) {
+                throw new IllegalStateException("Server is currently busy generating reports. Please try again later.");
+            }
+
             PdfWriter.getInstance(doc, out);
             doc.open();
 
@@ -78,8 +97,17 @@ public class PdfReportService {
 
             doc.close();
             return out.toByteArray();
+
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new IllegalStateException("PDF generation interrupted", e);
         } catch (DocumentException e) {
             throw new IllegalStateException("Failed to build PDF report", e);
+        } finally {
+            // ALWAYS release the permit so other threads can generate their PDFs
+            if (acquired) {
+                pdfSemaphore.release();
+            }
         }
     }
 
@@ -246,8 +274,7 @@ public class PdfReportService {
                         + "The Talent GPS System and is intended solely for the named "
                         + "recipient. Percentages and pathway assignments are derived from "
                         + "published scoring frameworks; they do not constitute a clinical "
-                        + "diagnosis. For interpretation, book a session with the Office "
-                        + "of Career Services.", small);
+                        + "diagnosis. For interpretation, book a session with Dr. Robert Wafula", small);
         note.setSpacingBefore(40);
         doc.add(note);
     }

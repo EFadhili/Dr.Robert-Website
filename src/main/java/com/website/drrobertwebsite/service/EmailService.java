@@ -76,7 +76,7 @@ public class EmailService {
         return """
             Dear %s,
 
-            Thank you for reaching out to the Office of Career Services. This is a
+            Thank you for reaching out to Dr. Robert Wafula. This is a
             confirmation that we have received your appointment request.
 
             == REQUEST SUMMARY ==============================
@@ -91,11 +91,11 @@ public class EmailService {
             ==================================================
 
             == WHAT HAPPENS NEXT =============================
-            Your request has been forwarded to the Office of Career Services. You
+            Your request has been forwarded to Dr. Robert Wafula. You
             will receive a response with a proposed appointment slot within one
             business day.
 
-            If your matter is urgent, you may reach the office directly:
+            If your matter is urgent, you may reach Dr. Robert Wafula directly:
 
               Email : rwafula@kibu.ac.ke
               Phone : +254 721 868 874
@@ -105,8 +105,7 @@ public class EmailService {
             Please keep this email as a record of your request. You may quote
             the reference number above in any follow-up correspondence.
 
-            — Office of Career Services
-              Kibabii University
+            — Dr. Robert Wafula
             """.formatted(
                 form.getFullName(),
                 reference,

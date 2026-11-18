@@ -8,7 +8,7 @@ package com.website.drrobertwebsite.entity;
  * normalized to a percentage of its own maximum. A test with a single dimension (like IPIP)
  * is just the one-dimension case of the same math.
  * <p>
- * BINARY_CORRECT_COUNT covers the IQ/Reasoning test: each item is simply right or wrong.
+ * BINARY_CORRECT_COUNT covers the Reasoning test: each item is simply right or wrong.
  */
 public enum ScoringStrategyType {
     DIMENSIONAL_PERCENTAGE,

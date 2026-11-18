@@ -5,6 +5,7 @@ import com.website.drrobertwebsite.dto.AttemptResultResponse;
 import com.website.drrobertwebsite.dto.ContactForm;
 import com.website.drrobertwebsite.entity.AttemptStatus;
 import com.website.drrobertwebsite.entity.TestAttempt;
+import com.website.drrobertwebsite.payment.PaymentTransaction;
 import com.website.drrobertwebsite.repository.TestAttemptRepository;
 import jakarta.mail.internet.MimeMessage;
 import org.slf4j.Logger;
@@ -70,7 +71,7 @@ public class EmailMailerService {
     // CONTACT FORM
     // ================================================================
 
-    @Async
+    @Async("emailTaskExecutor")
     public void sendContactEmails(ContactForm form) {
         sendContactToOffice(form);
         sendContactToUser(form);
@@ -134,13 +135,13 @@ public class EmailMailerService {
      * Entry point from the submission controller. Decides between single
      * delivery and bundle aggregation, then dispatches accordingly.
      *
-     * @param attempt the just-submitted attempt
-     * @param report  the scored report for that attempt
+     * @param attempt        the just-submitted attempt
+     * @param report         the scored report for that attempt
      * @param profileContext the caller's resolved profile (report +
-     *        test code + other tests if bundle) -- assembled by the
-     *        controller because it already has the DTO in hand
+     *                       test code + other tests if bundle) -- assembled by the
+     *                       controller because it already has the DTO in hand
      */
-    @Async
+    @Async("emailTaskExecutor")
     public void sendAssessmentEmails(TestAttempt attempt,
                                      AssessmentReportDto report,
                                      AssessmentEmailContext profileContext) {
@@ -219,7 +220,7 @@ public class EmailMailerService {
                 .filter(s -> !s.isBlank())
                 .collect(Collectors.joining(" | "));
 
-        String pdfName = "Talent-GPS-Complete-Bundle-Report.pdf";
+        String pdfName = "Complete-Bundle-Assessment-Report.pdf";
 
         dispatchUserAssessmentEmail(attempt,
                 assignedPathway, summaryMetrics,
@@ -317,10 +318,12 @@ public class EmailMailerService {
     // Helpers
     // ----------------------------------------------------------------
 
-    /** Wraps the raw {@code getReport()} call so we don't need the
-     *  TestAttemptService reference inside this service. The controller
-     *  layer populates these in the {@link AssessmentEmailContext}, and
-     *  the bundle path assembles them by calling the same report source. */
+    /**
+     * Wraps the raw {@code getReport()} call so we don't need the
+     * TestAttemptService reference inside this service. The controller
+     * layer populates these in the {@link AssessmentEmailContext}, and
+     * the bundle path assembles them by calling the same report source.
+     */
     private AssessmentReportDto bundleReportFor(TestAttempt a) {
         // The controller passes fully-built reports in the context. For
         // bundle aggregation we do NOT re-query the report service here to
@@ -344,9 +347,9 @@ public class EmailMailerService {
     private String humanIntent(String key) {
         return switch (key) {
             case "career-screening" -> "Student Career Screening Follow-up";
-            case "counseling"       -> "Private Counseling/Therapy Appointment";
-            case "corporate"        -> "Corporate Consultation / Speaking Request";
-            default                 -> "General Enquiry";
+            case "counseling" -> "Private Counseling/Therapy Appointment";
+            case "corporate" -> "Corporate Consultation / Speaking Request";
+            default -> "General Enquiry";
         };
     }
 
@@ -382,7 +385,7 @@ public class EmailMailerService {
                             r.getRawScore(),
                             r.getMaxPossible(),
                             r.getPercentage()))
-                            .toList();
+                    .toList();
 
             return new AssessmentReportDto(
                     a.getAssessmentTest().getTestCode(),
@@ -392,7 +395,8 @@ public class EmailMailerService {
                     List.of());
         }
     }
-    @Async
+
+    @Async("emailTaskExecutor")
     public void sendAccessLinkEmail(TestAttempt attempt, String testName) {
         try {
             MimeMessage mime = mailSender.createMimeMessage();
@@ -403,16 +407,16 @@ public class EmailMailerService {
             helper.setTo(attempt.getTakerEmail());
             helper.setSubject("Your Assessment Access Link — " + testName);
             helper.setText("""
-                Hello %s,
-
-                Your payment has been received. Here is your private access link:
-
-                %s
-
-                Please do not share this link. Anyone who has it can view your results.
-
-                — Office of Career Services
-                """.formatted(attempt.getTakerName(), accessUrl), false);
+                    Hello %s,
+                    
+                    Your payment has been received. Here is your private access link:
+                    
+                    %s
+                    
+                    Please do not share this link. Anyone who has it can view your results.
+                    
+                    —Dr. Robert Wafula
+                    """.formatted(attempt.getTakerName(), accessUrl), false);
             mailSender.send(mime);
             log.info("Access link email sent to {}", attempt.getTakerEmail());
         } catch (Exception e) {
@@ -420,7 +424,7 @@ public class EmailMailerService {
         }
     }
 
-    @Async
+    @Async("emailTaskExecutor")
     public void sendBundleAccessLinkEmail(String bundleToken, String takerName, String takerEmail) {
         try {
             MimeMessage mime = mailSender.createMimeMessage();
@@ -429,24 +433,56 @@ public class EmailMailerService {
 
             helper.setFrom(senderEmail);
             helper.setTo(takerEmail);
-            helper.setSubject("Your Complete Talent GPS System — Access Link");
+            helper.setSubject("Your Complete Assessments — Access Link");
             helper.setText("""
-                Hello %s,
-
-                Your payment for the Complete Talent GPS System has been received.
-                Your private bundle link is:
-
-                %s
-
-                From this link you can take all four assessments in sequence.
-                Progress is saved after each submission.
-
-                — Office of Career Services
-                """.formatted(takerName, bundleUrl), false);
+                    Hello %s,
+                    
+                    Your payment for the Complete Bundle Assessments has been received.
+                    Your private bundle link is:
+                    
+                    %s
+                    
+                    From this link you can take all four assessments in sequence.
+                    Progress is saved after each submission.
+                    
+                    —Dr. Robert Wafula
+                    """.formatted(takerName, bundleUrl), false);
             mailSender.send(mime);
             log.info("Bundle access link email sent to {}", takerEmail);
         } catch (Exception e) {
             log.warn("Failed to send bundle access link email: {}", e.getMessage(), e);
+        }
+    }
+
+    @Async("emailTaskExecutor")
+    public void sendDonationThankYou(PaymentTransaction tx, String fundDisplayName) {
+        try {
+            MimeMessage mime = mailSender.createMimeMessage();
+            MimeMessageHelper helper = new MimeMessageHelper(mime, false, "UTF-8");
+
+            helper.setFrom(senderEmail);
+            helper.setTo(tx.getUserEmail());
+            helper.setCc(officeEmail);
+            helper.setSubject("Thank You for Supporting the " + fundDisplayName);
+            helper.setText("""
+                    Hello %s,
+                    
+                    Thank you for your generous contribution of Ksh %s to the %s.
+                    
+                    Your donation reference is %s. A formal acknowledgement receipt
+                    will follow within two working days.
+                    
+                    —Dr. Robert Wafula
+                    """.formatted(
+                    tx.getUserName(),
+                    tx.getAmount().toPlainString(),
+                    fundDisplayName,
+                    tx.getPaymentReference()), false);
+            mailSender.send(mime);
+
+            log.info("Donation thank-you email sent to {}", tx.getUserEmail());
+        } catch (Exception e) {
+            log.warn("Failed to send donation thank-you email: {}", e.getMessage(), e);
         }
     }
 }

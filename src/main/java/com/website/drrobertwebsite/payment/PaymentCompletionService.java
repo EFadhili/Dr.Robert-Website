@@ -94,9 +94,18 @@ public class PaymentCompletionService {
     }
 
     private String completeDonation(PaymentTransaction tx) {
+        String fundDisplay = switch (tx.getTargetReference()) {
+            case "STUDENT"   -> "Student Interventions & Holiday Coaching";
+            case "ORPHANAGE" -> "Orphanage & Family Care";
+            case "MATERIAL"  -> "Material & Training Support";
+            case "ENDOWMENT" -> "Institutional Foundations (Endowment & Clinics)";
+            default          -> "Talent GPS Support Fund";
+        };
+
+        emailMailerService.sendDonationThankYou(tx, fundDisplay);
+
         log.info("Donation completed. ref={} target={}",
                 tx.getPaymentReference(), tx.getTargetReference());
-        // Wire a donation-thank-you email later when the template is ready.
         return "/donation/thank-you";
     }
 
